@@ -1,0 +1,13 @@
+-l
+-y
+-d3
+-i
+-V1
+-W2
+-n
+-t
+-f
+-r
+-I".\Header\10.0.22000.0\um,.\Header\10.0.22000.0\shared,.\Header\10.0.22000.0\ucrt,.\Header\10.0.22000.0\winrt"
+-o".\Include\10.0.22000.0"
+".\Header\10.0.22000.0\h2incX_MasterInclude.h"

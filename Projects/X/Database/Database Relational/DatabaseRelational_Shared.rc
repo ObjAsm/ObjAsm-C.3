@@ -1,0 +1,44 @@
+//RC-file created by Inc2RC from DatabaseRelational_Shared.inc on 2026-12-06,  1:55:01.52
+
+#define APP_TITLE "Relational Database"
+#define ABOUT_TEXT "ObjAsm Relational Database Example"
+#define COPYRIGHT "G. Friedrich   December 2026"
+#define VER_FILEVERSION 1,0,0,0
+#define VER_FILEVERSION_STR "1.0"
+#define VER_PRODUCTVERSION 1,0,0,0
+#define VER_PRODUCTVERSION_STR "1.0"
+#define BUILD_NUMBER 4
+#define BUILD_DATE_STR "2026-12-06"
+#define BUILD_BITNESS 64
+#define BUILD_MODE RLS
+#define IDD_DLG_MAIN 1000
+#define IDC_LV_CUST 1001
+#define IDC_EDT_CNAME 1002
+#define IDC_EDT_CEMAIL 1003
+#define IDC_BTN_CADD 1004
+#define IDC_BTN_CDEL 1005
+#define IDC_LV_ORD 1011
+#define IDC_BTN_OADD 1012
+#define IDC_BTN_ODEL 1013
+#define IDC_LV_ITEM 1021
+#define IDC_CBO_IPROD 1022
+#define IDC_EDT_IQTY 1023
+#define IDC_BTN_IADD 1024
+#define IDC_BTN_IDEL 1025
+#define IDC_LV_PROD 1031
+#define IDC_EDT_PCODE 1032
+#define IDC_EDT_PNAME 1033
+#define IDC_EDT_PPRICE 1034
+#define IDC_BTN_PADD 1035
+#define IDC_BTN_PDEL 1036
+#define IDC_BTN_PCODE 1037
+#define IDC_TXT_TX 1041
+#define IDC_BTN_TBEGIN 1042
+#define IDC_BTN_TCOMMIT 1043
+#define IDC_BTN_TROLLBACK 1044
+#define IDC_BTN_TESTS 1051
+#define IDC_BTN_VALIDATE 1052
+#define IDC_BTN_RESET 1053
+#define IDC_LST_LOG 1061
+#define BUILD_BIN_FORMAT EXE
+#define BUILD_BIN_SUFFIX_STR ""

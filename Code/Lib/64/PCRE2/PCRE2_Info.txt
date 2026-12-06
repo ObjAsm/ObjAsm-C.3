@@ -1,0 +1,5 @@
+Version: PCRE2 10.49 ANSI (8 bit) & WIDE (16 bit)
+Target: x64, Win64, Release
+Files: PCRE2_1049SA.lib / PCRE2_1049SW.lib = static, PCRE2_1049A / PCRE2_1049W = DLL + import lib
+Project: AddedSoftware\PCRE2\pcre2-10.49\VS2022\PCRE2.sln
+Source: https://github.com/PCRE2Project/pcre2

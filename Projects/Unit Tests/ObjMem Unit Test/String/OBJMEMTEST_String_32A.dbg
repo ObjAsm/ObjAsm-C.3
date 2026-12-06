@@ -1,0 +1,904 @@
+Test group: ANSI and WIDE strings
+StrLengthA test 1: Pass
+StrLengthW test 2: Pass
+StrLengthA test 3: Pass
+StrLengthW test 4: Pass
+StrLengthA test 5: Pass
+StrLengthW test 6: Pass
+StrCompA test x: Pass
+StrCompW test x: Pass
+StrCompA test x: Pass
+StrCompW test x: Pass
+StrCompA test x: Pass
+StrCompW test x: Pass
+StrICompA test 1: Pass
+StrICompW test 2: Pass
+StrICompA test 3: Pass
+StrICompW test 4: Pass
+StrCopyA test 1: Pass
+StrCopyW test 2: Pass
+StrCopyA test 3: Pass
+StrCopyW test 4: Pass
+StrCatA test 1: Pass
+StrCatW test 2: Pass
+StrCatA test 3: Pass
+StrCatW test 4: Pass
+StrPosA test 1: Pass
+StrPosW test 2: Pass
+StrPosA test 3: Pass
+StrPosW test 4: Pass
+StrPosA test 5: Pass
+StrPosW test 6: Pass
+StrPosA test 7: Pass
+StrPosW test 8: Pass
+StrCPosA test 1: Pass
+StrCPosW test 2: Pass
+StrCPosA test 3: Pass
+StrCPosW test 4: Pass
+StrCPosA test 5: Pass
+StrCPosW test 6: Pass
+StrLScanA test 1: Pass
+StrLScanW test 2: Pass
+StrLScanA test 3: Pass
+StrLScanW test x: Pass
+StrLScanA test x: Pass
+StrLScanW test x: Pass
+StrRScanA test 1: Pass
+StrRScanW test 2: Pass
+StrRScanA test 3: Pass
+StrRScanW test 4: Pass
+StrRScanA test 5: Pass
+StrRScanW test 6: Pass
+StrLeftA test 1: Pass
+StrLeftW test 2: Pass
+StrLeftA test 3: Pass
+StrLeftW test 4: Pass
+StrLeftA test 5: Pass
+StrLeftA test 6: Pass
+StrLeftW test 7: Pass
+StrLeftW test 8: Pass
+StrRightA test 1: Pass
+StrRightW test 2: Pass
+StrRightA test 3: Pass
+StrRightW test 4: Pass
+StrRightA test 5: Pass
+StrRightA test 6: Pass
+StrRightW test 7: Pass
+StrRightW test 8: Pass
+StrMidA test 1: Pass
+StrMidW test 2: Pass
+StrMidA test 3: Pass
+StrMidW test 4: Pass
+StrMidA test 5: Pass
+StrMidA test 6: Pass
+StrMidW test 7: Pass
+StrMidW test 8: Pass
+StrMidA test 9: Pass
+StrMidA test 10: Pass
+StrMidW test 11: Pass
+StrMidW test 12: Pass
+StrUpperA test 1: Pass
+StrUpperW test 2: Pass
+StrUpperA test 3: Pass
+StrUpperW test 4: Pass
+StrLowerA test 1: Pass
+StrLowerW test 2: Pass
+StrLowerA test 3: Pass
+StrLowerW test 4: Pass
+StrTitleA test 1: Pass
+StrTitleW test 2: Pass
+StrTitleA test 3: Pass
+StrTitleW test 4: Pass
+StrLTrimA test 1: Pass
+StrLTrimW test 2: Pass
+StrLTrimA test 3: Pass
+StrLTrimW test 4: Pass
+StrRTrimA test 1: Pass
+StrRTrimW test 2: Pass
+StrRTrimA test 3: Pass
+StrRTrimW test 4: Pass
+StrLRTrimA test 1: Pass
+StrLRTrimW test 2: Pass
+StrLRTrimA test 3: Pass
+StrLRTrimW test 4: Pass
+StrStartsWithA test 1: Pass
+StrStartsWithW test 2: Pass
+StrStartsWithA test 3: Pass
+StrStartsWithW test 4: Pass
+StrStartsWithA test 5: Pass
+StrStartsWithW test 6: Pass
+StrStartsWithA test 7: Pass
+StrStartsWithW test 8: Pass
+StrStartsWithA test 9: Pass
+StrStartsWithW test 10: Pass
+StrEndsWithA test 1: Pass
+StrEndsWithW test 2: Pass
+StrEndsWithA test 3: Pass
+StrEndsWithW test 4: Pass
+StrEndsWithA test 5: Pass
+StrEndsWithW test 6: Pass
+StrEndsWithA test 7: Pass
+StrEndsWithW test 8: Pass
+StrFillChrA test 1: Pass
+StrFillChrW test 2: Pass
+StrFillChrA test 3: Pass
+StrFillChrW test 4: Pass
+StrRepChrA test 1: Pass
+StrRepChrW test 2: Pass
+StrRepChrA test 3: Pass
+StrRepChrW test 4: Pass
+StrNewA test 1: Pass
+StrNewW test 2: Pass
+StrNewA test 3: Pass
+StrNewW test 4: Pass
+StrNewA test 5: Pass
+StrNewW test 6: Pass
+StrReplaceA test 1: Pass
+StrReplaceW test 2: Pass
+StrAllocA test 1: Pass
+StrAllocW test 2: Pass
+StrAllocA test 3: Pass
+StrAllocW test 4: Pass
+StrCNewA test 1: Pass
+StrCNewW test 2: Pass
+StrCNewA test 3: Pass
+StrCNewW test 4: Pass
+StrSizeA test 1: Pass
+StrSizeW test 2: Pass
+StrSizeA test 3: Pass
+StrSizeW test 4: Pass
+StrCLengthA test 1: Pass
+StrCLengthW test 2: Pass
+StrCLengthA test 3: Pass
+StrCLengthW test 4: Pass
+StrEndA test 1: Pass
+StrEndW test 2: Pass
+StrEndA test 3: Pass
+StrEndW test 4: Pass
+StrMoveW test 1: Pass
+StrMoveW test 2: Pass
+StrECopyA test 1: Pass
+StrECopyA test 2: Pass
+StrECopyW test 3: Pass
+StrECopyW test 4: Pass
+StrECopyA test 5: Pass
+StrECopyW test 6: Pass
+StrCECopyA test 1: Pass
+StrCECopyA test 2: Pass
+StrCECopyW test 3: Pass
+StrCECopyW test 4: Pass
+StrCECopyA test 5: Pass
+StrCECopyW test 6: Pass
+StrCCopyA test 1: Pass
+StrCCopyW test 2: Pass
+StrCCopyA test 3: Pass
+StrCCopyW test 4: Pass
+StrCatCharA test 1: Pass
+StrCatCharW test 2: Pass
+StrCatCharA test 3: Pass
+StrCatCharW test 4: Pass
+StrECatCharA test 1: Pass
+StrECatCharA test 2: Pass
+StrECatCharW test 3: Pass
+StrECatCharW test 4: Pass
+StrECatCharA test 5: Pass
+StrECatCharA test 6: Pass
+StrECatCharW test 7: Pass
+StrECatCharW test 8: Pass
+StrCCatCharA test 1: Pass
+StrCCatCharW test 2: Pass
+StrCCatCharA test 3: Pass
+StrCCatCharW test 4: Pass
+StrECatA test 1: Pass
+StrECatA test 2: Pass
+StrECatW test 3: Pass
+StrECatW test 4: Pass
+StrECatA test 5: Pass
+StrECatA test 6: Pass
+StrECatW test 7: Pass
+StrECatW test 8: Pass
+StrCCatA test 1: Pass
+StrCCatW test 2: Pass
+StrCCatA test 3: Pass
+StrCCatW test 4: Pass
+StrCECatA test 1: Pass
+StrCECatA test 2: Pass
+StrCECatW test 3: Pass
+StrCECatW test 4: Pass
+StrCECatA test 5: Pass
+StrCECatA test 6: Pass
+StrCECatW test 7: Pass
+StrCECatW test 8: Pass
+StrCCompA test 1: Pass
+StrCCompW test 1: Pass
+StrCCompA test 2: Pass
+StrCCompA test 3: Pass
+StrCCompW test 4: Pass
+StrCCompA test 5: Pass
+StrCCompW test 6: Pass
+StrCICompA test 1: Pass
+StrCICompW test 2: Pass
+StrCICompA test 3: Pass
+StrCICompW test 4: Pass
+StrCScanA test 1: Pass
+StrCScanW test 2: Pass
+StrCScanA test 3: Pass
+StrCScanW test 4: Pass
+StrCScanA test 5: Pass
+StrCScanW test 6: Pass
+StrFilterA test 1: Pass
+StrFilterW test 2: Pass
+StrIFilterA test 3: Pass
+StrIFilterW test 4: Pass
+StrFilterA test 5: Pass
+StrFilterW test 6: Pass
+StrIFilterA test 7: Pass
+StrIFilterW test 8: Pass
+StrFilterA test 9: Pass
+StrFilterW test 10: Pass
+StrIFilterA test 11: Pass
+StrIFilterW test 12: Pass
+StrLengthA_SCL aligned len 0 ofs 0: Pass
+StrLengthA_SCL aligned len 1 ofs 0: Pass
+StrLengthA_SCL aligned len 7 ofs 0: Pass
+StrLengthA_SCL aligned len 8 ofs 0: Pass
+StrLengthA_SCL aligned len 15 ofs 0: Pass
+StrLengthA_SCL aligned len 16 ofs 0: Pass
+StrLengthA_SCL aligned len 17 ofs 0: Pass
+StrLengthA_SCL aligned len 31 ofs 0: Pass
+StrLengthA_SCL aligned len 32 ofs 0: Pass
+StrLengthA_SCL aligned len 33 ofs 0: Pass
+StrLengthA_SCL aligned len 63 ofs 0: Pass
+StrLengthA_SCL misaligned len 0 ofs 1: Pass
+StrLengthA_SCL misaligned len 3 ofs 1: Pass
+StrLengthA_SCL misaligned len 17 ofs 1: Pass
+StrLengthA_SCL misaligned len 0 ofs 2: Pass
+StrLengthA_SCL misaligned len 3 ofs 2: Pass
+StrLengthA_SCL misaligned len 17 ofs 2: Pass
+StrLengthA_SCL misaligned len 0 ofs 3: Pass
+StrLengthA_SCL misaligned len 3 ofs 3: Pass
+StrLengthA_SCL misaligned len 17 ofs 3: Pass
+StrLengthA_SCL misaligned len 0 ofs 4: Pass
+StrLengthA_SCL misaligned len 3 ofs 4: Pass
+StrLengthA_SCL misaligned len 17 ofs 4: Pass
+StrLengthA_SCL misaligned len 0 ofs 5: Pass
+StrLengthA_SCL misaligned len 3 ofs 5: Pass
+StrLengthA_SCL misaligned len 17 ofs 5: Pass
+StrLengthA_SCL misaligned len 0 ofs 6: Pass
+StrLengthA_SCL misaligned len 3 ofs 6: Pass
+StrLengthA_SCL misaligned len 17 ofs 6: Pass
+StrLengthA_SCL misaligned len 0 ofs 7: Pass
+StrLengthA_SCL misaligned len 3 ofs 7: Pass
+StrLengthA_SCL misaligned len 17 ofs 7: Pass
+StrLengthA_SCL misaligned len 0 ofs 9: Pass
+StrLengthA_SCL misaligned len 3 ofs 9: Pass
+StrLengthA_SCL misaligned len 17 ofs 9: Pass
+StrLengthA_SCL misaligned len 0 ofs 13: Pass
+StrLengthA_SCL misaligned len 3 ofs 13: Pass
+StrLengthA_SCL misaligned len 17 ofs 13: Pass
+StrLengthA_SCL misaligned len 0 ofs 15: Pass
+StrLengthA_SCL misaligned len 3 ofs 15: Pass
+StrLengthA_SCL misaligned len 17 ofs 15: Pass
+StrLengthA_SCL pageend len 0 ofs 0: Pass
+StrLengthA_SCL pageend len 1 ofs 0: Pass
+StrLengthA_SCL pageend len 2 ofs 0: Pass
+StrLengthA_SCL pageend len 3 ofs 0: Pass
+StrLengthA_SCL pageend len 7 ofs 0: Pass
+StrLengthA_SCL pageend len 8 ofs 0: Pass
+StrLengthA_SCL pageend len 15 ofs 0: Pass
+StrLengthA_SCL pageend len 16 ofs 0: Pass
+StrLengthA_SCL pageend len 31 ofs 0: Pass
+StrLengthA_SCL pageend len 32 ofs 0: Pass
+StrLengthA_SCL pageend len 63 ofs 0: Pass
+StrLengthW_SCL aligned len 0 ofs 0: Pass
+StrLengthW_SCL aligned len 1 ofs 0: Pass
+StrLengthW_SCL aligned len 7 ofs 0: Pass
+StrLengthW_SCL aligned len 8 ofs 0: Pass
+StrLengthW_SCL aligned len 15 ofs 0: Pass
+StrLengthW_SCL aligned len 16 ofs 0: Pass
+StrLengthW_SCL aligned len 17 ofs 0: Pass
+StrLengthW_SCL aligned len 31 ofs 0: Pass
+StrLengthW_SCL aligned len 32 ofs 0: Pass
+StrLengthW_SCL aligned len 33 ofs 0: Pass
+StrLengthW_SCL aligned len 63 ofs 0: Pass
+StrLengthW_SCL misaligned len 0 ofs 2: Pass
+StrLengthW_SCL misaligned len 3 ofs 2: Pass
+StrLengthW_SCL misaligned len 17 ofs 2: Pass
+StrLengthW_SCL misaligned len 0 ofs 4: Pass
+StrLengthW_SCL misaligned len 3 ofs 4: Pass
+StrLengthW_SCL misaligned len 17 ofs 4: Pass
+StrLengthW_SCL misaligned len 0 ofs 6: Pass
+StrLengthW_SCL misaligned len 3 ofs 6: Pass
+StrLengthW_SCL misaligned len 17 ofs 6: Pass
+StrLengthW_SCL misaligned len 0 ofs 10: Pass
+StrLengthW_SCL misaligned len 3 ofs 10: Pass
+StrLengthW_SCL misaligned len 17 ofs 10: Pass
+StrLengthW_SCL misaligned len 0 ofs 14: Pass
+StrLengthW_SCL misaligned len 3 ofs 14: Pass
+StrLengthW_SCL misaligned len 17 ofs 14: Pass
+StrLengthW_SCL pageend len 0 ofs 0: Pass
+StrLengthW_SCL pageend len 1 ofs 0: Pass
+StrLengthW_SCL pageend len 2 ofs 0: Pass
+StrLengthW_SCL pageend len 3 ofs 0: Pass
+StrLengthW_SCL pageend len 7 ofs 0: Pass
+StrLengthW_SCL pageend len 8 ofs 0: Pass
+StrLengthW_SCL pageend len 15 ofs 0: Pass
+StrLengthW_SCL pageend len 16 ofs 0: Pass
+StrLengthW_SCL pageend len 31 ofs 0: Pass
+StrLengthW_SCL pageend len 32 ofs 0: Pass
+StrLengthW_SCL pageend len 63 ofs 0: Pass
+StrSizeA_SCL aligned len 0 ofs 0: Pass
+StrSizeA_SCL aligned len 1 ofs 0: Pass
+StrSizeA_SCL aligned len 7 ofs 0: Pass
+StrSizeA_SCL aligned len 8 ofs 0: Pass
+StrSizeA_SCL aligned len 15 ofs 0: Pass
+StrSizeA_SCL aligned len 16 ofs 0: Pass
+StrSizeA_SCL aligned len 17 ofs 0: Pass
+StrSizeA_SCL aligned len 31 ofs 0: Pass
+StrSizeA_SCL aligned len 32 ofs 0: Pass
+StrSizeA_SCL aligned len 33 ofs 0: Pass
+StrSizeA_SCL aligned len 63 ofs 0: Pass
+StrSizeA_SCL misaligned len 0 ofs 1: Pass
+StrSizeA_SCL misaligned len 3 ofs 1: Pass
+StrSizeA_SCL misaligned len 17 ofs 1: Pass
+StrSizeA_SCL misaligned len 0 ofs 2: Pass
+StrSizeA_SCL misaligned len 3 ofs 2: Pass
+StrSizeA_SCL misaligned len 17 ofs 2: Pass
+StrSizeA_SCL misaligned len 0 ofs 3: Pass
+StrSizeA_SCL misaligned len 3 ofs 3: Pass
+StrSizeA_SCL misaligned len 17 ofs 3: Pass
+StrSizeA_SCL misaligned len 0 ofs 4: Pass
+StrSizeA_SCL misaligned len 3 ofs 4: Pass
+StrSizeA_SCL misaligned len 17 ofs 4: Pass
+StrSizeA_SCL misaligned len 0 ofs 5: Pass
+StrSizeA_SCL misaligned len 3 ofs 5: Pass
+StrSizeA_SCL misaligned len 17 ofs 5: Pass
+StrSizeA_SCL misaligned len 0 ofs 6: Pass
+StrSizeA_SCL misaligned len 3 ofs 6: Pass
+StrSizeA_SCL misaligned len 17 ofs 6: Pass
+StrSizeA_SCL misaligned len 0 ofs 7: Pass
+StrSizeA_SCL misaligned len 3 ofs 7: Pass
+StrSizeA_SCL misaligned len 17 ofs 7: Pass
+StrSizeA_SCL misaligned len 0 ofs 9: Pass
+StrSizeA_SCL misaligned len 3 ofs 9: Pass
+StrSizeA_SCL misaligned len 17 ofs 9: Pass
+StrSizeA_SCL misaligned len 0 ofs 13: Pass
+StrSizeA_SCL misaligned len 3 ofs 13: Pass
+StrSizeA_SCL misaligned len 17 ofs 13: Pass
+StrSizeA_SCL misaligned len 0 ofs 15: Pass
+StrSizeA_SCL misaligned len 3 ofs 15: Pass
+StrSizeA_SCL misaligned len 17 ofs 15: Pass
+StrSizeA_SCL pageend len 0 ofs 0: Pass
+StrSizeA_SCL pageend len 1 ofs 0: Pass
+StrSizeA_SCL pageend len 2 ofs 0: Pass
+StrSizeA_SCL pageend len 3 ofs 0: Pass
+StrSizeA_SCL pageend len 7 ofs 0: Pass
+StrSizeA_SCL pageend len 8 ofs 0: Pass
+StrSizeA_SCL pageend len 15 ofs 0: Pass
+StrSizeA_SCL pageend len 16 ofs 0: Pass
+StrSizeA_SCL pageend len 31 ofs 0: Pass
+StrSizeA_SCL pageend len 32 ofs 0: Pass
+StrSizeA_SCL pageend len 63 ofs 0: Pass
+StrSizeW_SCL aligned len 0 ofs 0: Pass
+StrSizeW_SCL aligned len 1 ofs 0: Pass
+StrSizeW_SCL aligned len 7 ofs 0: Pass
+StrSizeW_SCL aligned len 8 ofs 0: Pass
+StrSizeW_SCL aligned len 15 ofs 0: Pass
+StrSizeW_SCL aligned len 16 ofs 0: Pass
+StrSizeW_SCL aligned len 17 ofs 0: Pass
+StrSizeW_SCL aligned len 31 ofs 0: Pass
+StrSizeW_SCL aligned len 32 ofs 0: Pass
+StrSizeW_SCL aligned len 33 ofs 0: Pass
+StrSizeW_SCL aligned len 63 ofs 0: Pass
+StrSizeW_SCL misaligned len 0 ofs 2: Pass
+StrSizeW_SCL misaligned len 3 ofs 2: Pass
+StrSizeW_SCL misaligned len 17 ofs 2: Pass
+StrSizeW_SCL misaligned len 0 ofs 4: Pass
+StrSizeW_SCL misaligned len 3 ofs 4: Pass
+StrSizeW_SCL misaligned len 17 ofs 4: Pass
+StrSizeW_SCL misaligned len 0 ofs 6: Pass
+StrSizeW_SCL misaligned len 3 ofs 6: Pass
+StrSizeW_SCL misaligned len 17 ofs 6: Pass
+StrSizeW_SCL misaligned len 0 ofs 10: Pass
+StrSizeW_SCL misaligned len 3 ofs 10: Pass
+StrSizeW_SCL misaligned len 17 ofs 10: Pass
+StrSizeW_SCL misaligned len 0 ofs 14: Pass
+StrSizeW_SCL misaligned len 3 ofs 14: Pass
+StrSizeW_SCL misaligned len 17 ofs 14: Pass
+StrSizeW_SCL pageend len 0 ofs 0: Pass
+StrSizeW_SCL pageend len 1 ofs 0: Pass
+StrSizeW_SCL pageend len 2 ofs 0: Pass
+StrSizeW_SCL pageend len 3 ofs 0: Pass
+StrSizeW_SCL pageend len 7 ofs 0: Pass
+StrSizeW_SCL pageend len 8 ofs 0: Pass
+StrSizeW_SCL pageend len 15 ofs 0: Pass
+StrSizeW_SCL pageend len 16 ofs 0: Pass
+StrSizeW_SCL pageend len 31 ofs 0: Pass
+StrSizeW_SCL pageend len 32 ofs 0: Pass
+StrSizeW_SCL pageend len 63 ofs 0: Pass
+StrLengthA_SSE2 aligned len 0 ofs 0: Pass
+StrLengthA_SSE2 aligned len 1 ofs 0: Pass
+StrLengthA_SSE2 aligned len 7 ofs 0: Pass
+StrLengthA_SSE2 aligned len 8 ofs 0: Pass
+StrLengthA_SSE2 aligned len 15 ofs 0: Pass
+StrLengthA_SSE2 aligned len 16 ofs 0: Pass
+StrLengthA_SSE2 aligned len 17 ofs 0: Pass
+StrLengthA_SSE2 aligned len 31 ofs 0: Pass
+StrLengthA_SSE2 aligned len 32 ofs 0: Pass
+StrLengthA_SSE2 aligned len 33 ofs 0: Pass
+StrLengthA_SSE2 aligned len 63 ofs 0: Pass
+StrLengthA_SSE2 misaligned len 0 ofs 1: Pass
+StrLengthA_SSE2 misaligned len 3 ofs 1: Pass
+StrLengthA_SSE2 misaligned len 17 ofs 1: Pass
+StrLengthA_SSE2 misaligned len 0 ofs 2: Pass
+StrLengthA_SSE2 misaligned len 3 ofs 2: Pass
+StrLengthA_SSE2 misaligned len 17 ofs 2: Pass
+StrLengthA_SSE2 misaligned len 0 ofs 3: Pass
+StrLengthA_SSE2 misaligned len 3 ofs 3: Pass
+StrLengthA_SSE2 misaligned len 17 ofs 3: Pass
+StrLengthA_SSE2 misaligned len 0 ofs 4: Pass
+StrLengthA_SSE2 misaligned len 3 ofs 4: Pass
+StrLengthA_SSE2 misaligned len 17 ofs 4: Pass
+StrLengthA_SSE2 misaligned len 0 ofs 5: Pass
+StrLengthA_SSE2 misaligned len 3 ofs 5: Pass
+StrLengthA_SSE2 misaligned len 17 ofs 5: Pass
+StrLengthA_SSE2 misaligned len 0 ofs 6: Pass
+StrLengthA_SSE2 misaligned len 3 ofs 6: Pass
+StrLengthA_SSE2 misaligned len 17 ofs 6: Pass
+StrLengthA_SSE2 misaligned len 0 ofs 7: Pass
+StrLengthA_SSE2 misaligned len 3 ofs 7: Pass
+StrLengthA_SSE2 misaligned len 17 ofs 7: Pass
+StrLengthA_SSE2 misaligned len 0 ofs 9: Pass
+StrLengthA_SSE2 misaligned len 3 ofs 9: Pass
+StrLengthA_SSE2 misaligned len 17 ofs 9: Pass
+StrLengthA_SSE2 misaligned len 0 ofs 13: Pass
+StrLengthA_SSE2 misaligned len 3 ofs 13: Pass
+StrLengthA_SSE2 misaligned len 17 ofs 13: Pass
+StrLengthA_SSE2 misaligned len 0 ofs 15: Pass
+StrLengthA_SSE2 misaligned len 3 ofs 15: Pass
+StrLengthA_SSE2 misaligned len 17 ofs 15: Pass
+StrLengthA_SSE2 pageend len 0 ofs 0: Pass
+StrLengthA_SSE2 pageend len 1 ofs 0: Pass
+StrLengthA_SSE2 pageend len 2 ofs 0: Pass
+StrLengthA_SSE2 pageend len 3 ofs 0: Pass
+StrLengthA_SSE2 pageend len 7 ofs 0: Pass
+StrLengthA_SSE2 pageend len 8 ofs 0: Pass
+StrLengthA_SSE2 pageend len 15 ofs 0: Pass
+StrLengthA_SSE2 pageend len 16 ofs 0: Pass
+StrLengthA_SSE2 pageend len 31 ofs 0: Pass
+StrLengthA_SSE2 pageend len 32 ofs 0: Pass
+StrLengthA_SSE2 pageend len 63 ofs 0: Pass
+StrLengthW_SSE2 aligned len 0 ofs 0: Pass
+StrLengthW_SSE2 aligned len 1 ofs 0: Pass
+StrLengthW_SSE2 aligned len 7 ofs 0: Pass
+StrLengthW_SSE2 aligned len 8 ofs 0: Pass
+StrLengthW_SSE2 aligned len 15 ofs 0: Pass
+StrLengthW_SSE2 aligned len 16 ofs 0: Pass
+StrLengthW_SSE2 aligned len 17 ofs 0: Pass
+StrLengthW_SSE2 aligned len 31 ofs 0: Pass
+StrLengthW_SSE2 aligned len 32 ofs 0: Pass
+StrLengthW_SSE2 aligned len 33 ofs 0: Pass
+StrLengthW_SSE2 aligned len 63 ofs 0: Pass
+StrLengthW_SSE2 misaligned len 0 ofs 2: Pass
+StrLengthW_SSE2 misaligned len 3 ofs 2: Pass
+StrLengthW_SSE2 misaligned len 17 ofs 2: Pass
+StrLengthW_SSE2 misaligned len 0 ofs 4: Pass
+StrLengthW_SSE2 misaligned len 3 ofs 4: Pass
+StrLengthW_SSE2 misaligned len 17 ofs 4: Pass
+StrLengthW_SSE2 misaligned len 0 ofs 6: Pass
+StrLengthW_SSE2 misaligned len 3 ofs 6: Pass
+StrLengthW_SSE2 misaligned len 17 ofs 6: Pass
+StrLengthW_SSE2 misaligned len 0 ofs 10: Pass
+StrLengthW_SSE2 misaligned len 3 ofs 10: Pass
+StrLengthW_SSE2 misaligned len 17 ofs 10: Pass
+StrLengthW_SSE2 misaligned len 0 ofs 14: Pass
+StrLengthW_SSE2 misaligned len 3 ofs 14: Pass
+StrLengthW_SSE2 misaligned len 17 ofs 14: Pass
+StrLengthW_SSE2 pageend len 0 ofs 0: Pass
+StrLengthW_SSE2 pageend len 1 ofs 0: Pass
+StrLengthW_SSE2 pageend len 2 ofs 0: Pass
+StrLengthW_SSE2 pageend len 3 ofs 0: Pass
+StrLengthW_SSE2 pageend len 7 ofs 0: Pass
+StrLengthW_SSE2 pageend len 8 ofs 0: Pass
+StrLengthW_SSE2 pageend len 15 ofs 0: Pass
+StrLengthW_SSE2 pageend len 16 ofs 0: Pass
+StrLengthW_SSE2 pageend len 31 ofs 0: Pass
+StrLengthW_SSE2 pageend len 32 ofs 0: Pass
+StrLengthW_SSE2 pageend len 63 ofs 0: Pass
+StrSizeA_SSE2 aligned len 0 ofs 0: Pass
+StrSizeA_SSE2 aligned len 1 ofs 0: Pass
+StrSizeA_SSE2 aligned len 7 ofs 0: Pass
+StrSizeA_SSE2 aligned len 8 ofs 0: Pass
+StrSizeA_SSE2 aligned len 15 ofs 0: Pass
+StrSizeA_SSE2 aligned len 16 ofs 0: Pass
+StrSizeA_SSE2 aligned len 17 ofs 0: Pass
+StrSizeA_SSE2 aligned len 31 ofs 0: Pass
+StrSizeA_SSE2 aligned len 32 ofs 0: Pass
+StrSizeA_SSE2 aligned len 33 ofs 0: Pass
+StrSizeA_SSE2 aligned len 63 ofs 0: Pass
+StrSizeA_SSE2 misaligned len 0 ofs 1: Pass
+StrSizeA_SSE2 misaligned len 3 ofs 1: Pass
+StrSizeA_SSE2 misaligned len 17 ofs 1: Pass
+StrSizeA_SSE2 misaligned len 0 ofs 2: Pass
+StrSizeA_SSE2 misaligned len 3 ofs 2: Pass
+StrSizeA_SSE2 misaligned len 17 ofs 2: Pass
+StrSizeA_SSE2 misaligned len 0 ofs 3: Pass
+StrSizeA_SSE2 misaligned len 3 ofs 3: Pass
+StrSizeA_SSE2 misaligned len 17 ofs 3: Pass
+StrSizeA_SSE2 misaligned len 0 ofs 4: Pass
+StrSizeA_SSE2 misaligned len 3 ofs 4: Pass
+StrSizeA_SSE2 misaligned len 17 ofs 4: Pass
+StrSizeA_SSE2 misaligned len 0 ofs 5: Pass
+StrSizeA_SSE2 misaligned len 3 ofs 5: Pass
+StrSizeA_SSE2 misaligned len 17 ofs 5: Pass
+StrSizeA_SSE2 misaligned len 0 ofs 6: Pass
+StrSizeA_SSE2 misaligned len 3 ofs 6: Pass
+StrSizeA_SSE2 misaligned len 17 ofs 6: Pass
+StrSizeA_SSE2 misaligned len 0 ofs 7: Pass
+StrSizeA_SSE2 misaligned len 3 ofs 7: Pass
+StrSizeA_SSE2 misaligned len 17 ofs 7: Pass
+StrSizeA_SSE2 misaligned len 0 ofs 9: Pass
+StrSizeA_SSE2 misaligned len 3 ofs 9: Pass
+StrSizeA_SSE2 misaligned len 17 ofs 9: Pass
+StrSizeA_SSE2 misaligned len 0 ofs 13: Pass
+StrSizeA_SSE2 misaligned len 3 ofs 13: Pass
+StrSizeA_SSE2 misaligned len 17 ofs 13: Pass
+StrSizeA_SSE2 misaligned len 0 ofs 15: Pass
+StrSizeA_SSE2 misaligned len 3 ofs 15: Pass
+StrSizeA_SSE2 misaligned len 17 ofs 15: Pass
+StrSizeA_SSE2 pageend len 0 ofs 0: Pass
+StrSizeA_SSE2 pageend len 1 ofs 0: Pass
+StrSizeA_SSE2 pageend len 2 ofs 0: Pass
+StrSizeA_SSE2 pageend len 3 ofs 0: Pass
+StrSizeA_SSE2 pageend len 7 ofs 0: Pass
+StrSizeA_SSE2 pageend len 8 ofs 0: Pass
+StrSizeA_SSE2 pageend len 15 ofs 0: Pass
+StrSizeA_SSE2 pageend len 16 ofs 0: Pass
+StrSizeA_SSE2 pageend len 31 ofs 0: Pass
+StrSizeA_SSE2 pageend len 32 ofs 0: Pass
+StrSizeA_SSE2 pageend len 63 ofs 0: Pass
+StrSizeW_SSE2 aligned len 0 ofs 0: Pass
+StrSizeW_SSE2 aligned len 1 ofs 0: Pass
+StrSizeW_SSE2 aligned len 7 ofs 0: Pass
+StrSizeW_SSE2 aligned len 8 ofs 0: Pass
+StrSizeW_SSE2 aligned len 15 ofs 0: Pass
+StrSizeW_SSE2 aligned len 16 ofs 0: Pass
+StrSizeW_SSE2 aligned len 17 ofs 0: Pass
+StrSizeW_SSE2 aligned len 31 ofs 0: Pass
+StrSizeW_SSE2 aligned len 32 ofs 0: Pass
+StrSizeW_SSE2 aligned len 33 ofs 0: Pass
+StrSizeW_SSE2 aligned len 63 ofs 0: Pass
+StrSizeW_SSE2 misaligned len 0 ofs 2: Pass
+StrSizeW_SSE2 misaligned len 3 ofs 2: Pass
+StrSizeW_SSE2 misaligned len 17 ofs 2: Pass
+StrSizeW_SSE2 misaligned len 0 ofs 4: Pass
+StrSizeW_SSE2 misaligned len 3 ofs 4: Pass
+StrSizeW_SSE2 misaligned len 17 ofs 4: Pass
+StrSizeW_SSE2 misaligned len 0 ofs 6: Pass
+StrSizeW_SSE2 misaligned len 3 ofs 6: Pass
+StrSizeW_SSE2 misaligned len 17 ofs 6: Pass
+StrSizeW_SSE2 misaligned len 0 ofs 10: Pass
+StrSizeW_SSE2 misaligned len 3 ofs 10: Pass
+StrSizeW_SSE2 misaligned len 17 ofs 10: Pass
+StrSizeW_SSE2 misaligned len 0 ofs 14: Pass
+StrSizeW_SSE2 misaligned len 3 ofs 14: Pass
+StrSizeW_SSE2 misaligned len 17 ofs 14: Pass
+StrSizeW_SSE2 pageend len 0 ofs 0: Pass
+StrSizeW_SSE2 pageend len 1 ofs 0: Pass
+StrSizeW_SSE2 pageend len 2 ofs 0: Pass
+StrSizeW_SSE2 pageend len 3 ofs 0: Pass
+StrSizeW_SSE2 pageend len 7 ofs 0: Pass
+StrSizeW_SSE2 pageend len 8 ofs 0: Pass
+StrSizeW_SSE2 pageend len 15 ofs 0: Pass
+StrSizeW_SSE2 pageend len 16 ofs 0: Pass
+StrSizeW_SSE2 pageend len 31 ofs 0: Pass
+StrSizeW_SSE2 pageend len 32 ofs 0: Pass
+StrSizeW_SSE2 pageend len 63 ofs 0: Pass
+StrLengthA_AVX aligned len 0 ofs 0: Pass
+StrLengthA_AVX aligned len 1 ofs 0: Pass
+StrLengthA_AVX aligned len 7 ofs 0: Pass
+StrLengthA_AVX aligned len 8 ofs 0: Pass
+StrLengthA_AVX aligned len 15 ofs 0: Pass
+StrLengthA_AVX aligned len 16 ofs 0: Pass
+StrLengthA_AVX aligned len 17 ofs 0: Pass
+StrLengthA_AVX aligned len 31 ofs 0: Pass
+StrLengthA_AVX aligned len 32 ofs 0: Pass
+StrLengthA_AVX aligned len 33 ofs 0: Pass
+StrLengthA_AVX aligned len 63 ofs 0: Pass
+StrLengthA_AVX misaligned len 0 ofs 1: Pass
+StrLengthA_AVX misaligned len 3 ofs 1: Pass
+StrLengthA_AVX misaligned len 17 ofs 1: Pass
+StrLengthA_AVX misaligned len 0 ofs 2: Pass
+StrLengthA_AVX misaligned len 3 ofs 2: Pass
+StrLengthA_AVX misaligned len 17 ofs 2: Pass
+StrLengthA_AVX misaligned len 0 ofs 3: Pass
+StrLengthA_AVX misaligned len 3 ofs 3: Pass
+StrLengthA_AVX misaligned len 17 ofs 3: Pass
+StrLengthA_AVX misaligned len 0 ofs 4: Pass
+StrLengthA_AVX misaligned len 3 ofs 4: Pass
+StrLengthA_AVX misaligned len 17 ofs 4: Pass
+StrLengthA_AVX misaligned len 0 ofs 5: Pass
+StrLengthA_AVX misaligned len 3 ofs 5: Pass
+StrLengthA_AVX misaligned len 17 ofs 5: Pass
+StrLengthA_AVX misaligned len 0 ofs 6: Pass
+StrLengthA_AVX misaligned len 3 ofs 6: Pass
+StrLengthA_AVX misaligned len 17 ofs 6: Pass
+StrLengthA_AVX misaligned len 0 ofs 7: Pass
+StrLengthA_AVX misaligned len 3 ofs 7: Pass
+StrLengthA_AVX misaligned len 17 ofs 7: Pass
+StrLengthA_AVX misaligned len 0 ofs 9: Pass
+StrLengthA_AVX misaligned len 3 ofs 9: Pass
+StrLengthA_AVX misaligned len 17 ofs 9: Pass
+StrLengthA_AVX misaligned len 0 ofs 13: Pass
+StrLengthA_AVX misaligned len 3 ofs 13: Pass
+StrLengthA_AVX misaligned len 17 ofs 13: Pass
+StrLengthA_AVX misaligned len 0 ofs 15: Pass
+StrLengthA_AVX misaligned len 3 ofs 15: Pass
+StrLengthA_AVX misaligned len 17 ofs 15: Pass
+StrLengthA_AVX pageend len 0 ofs 0: Pass
+StrLengthA_AVX pageend len 1 ofs 0: Pass
+StrLengthA_AVX pageend len 2 ofs 0: Pass
+StrLengthA_AVX pageend len 3 ofs 0: Pass
+StrLengthA_AVX pageend len 7 ofs 0: Pass
+StrLengthA_AVX pageend len 8 ofs 0: Pass
+StrLengthA_AVX pageend len 15 ofs 0: Pass
+StrLengthA_AVX pageend len 16 ofs 0: Pass
+StrLengthA_AVX pageend len 31 ofs 0: Pass
+StrLengthA_AVX pageend len 32 ofs 0: Pass
+StrLengthA_AVX pageend len 63 ofs 0: Pass
+StrLengthW_AVX aligned len 0 ofs 0: Pass
+StrLengthW_AVX aligned len 1 ofs 0: Pass
+StrLengthW_AVX aligned len 7 ofs 0: Pass
+StrLengthW_AVX aligned len 8 ofs 0: Pass
+StrLengthW_AVX aligned len 15 ofs 0: Pass
+StrLengthW_AVX aligned len 16 ofs 0: Pass
+StrLengthW_AVX aligned len 17 ofs 0: Pass
+StrLengthW_AVX aligned len 31 ofs 0: Pass
+StrLengthW_AVX aligned len 32 ofs 0: Pass
+StrLengthW_AVX aligned len 33 ofs 0: Pass
+StrLengthW_AVX aligned len 63 ofs 0: Pass
+StrLengthW_AVX misaligned len 0 ofs 2: Pass
+StrLengthW_AVX misaligned len 3 ofs 2: Pass
+StrLengthW_AVX misaligned len 17 ofs 2: Pass
+StrLengthW_AVX misaligned len 0 ofs 4: Pass
+StrLengthW_AVX misaligned len 3 ofs 4: Pass
+StrLengthW_AVX misaligned len 17 ofs 4: Pass
+StrLengthW_AVX misaligned len 0 ofs 6: Pass
+StrLengthW_AVX misaligned len 3 ofs 6: Pass
+StrLengthW_AVX misaligned len 17 ofs 6: Pass
+StrLengthW_AVX misaligned len 0 ofs 10: Pass
+StrLengthW_AVX misaligned len 3 ofs 10: Pass
+StrLengthW_AVX misaligned len 17 ofs 10: Pass
+StrLengthW_AVX misaligned len 0 ofs 14: Pass
+StrLengthW_AVX misaligned len 3 ofs 14: Pass
+StrLengthW_AVX misaligned len 17 ofs 14: Pass
+StrLengthW_AVX pageend len 0 ofs 0: Pass
+StrLengthW_AVX pageend len 1 ofs 0: Pass
+StrLengthW_AVX pageend len 2 ofs 0: Pass
+StrLengthW_AVX pageend len 3 ofs 0: Pass
+StrLengthW_AVX pageend len 7 ofs 0: Pass
+StrLengthW_AVX pageend len 8 ofs 0: Pass
+StrLengthW_AVX pageend len 15 ofs 0: Pass
+StrLengthW_AVX pageend len 16 ofs 0: Pass
+StrLengthW_AVX pageend len 31 ofs 0: Pass
+StrLengthW_AVX pageend len 32 ofs 0: Pass
+StrLengthW_AVX pageend len 63 ofs 0: Pass
+StrSizeA_AVX aligned len 0 ofs 0: Pass
+StrSizeA_AVX aligned len 1 ofs 0: Pass
+StrSizeA_AVX aligned len 7 ofs 0: Pass
+StrSizeA_AVX aligned len 8 ofs 0: Pass
+StrSizeA_AVX aligned len 15 ofs 0: Pass
+StrSizeA_AVX aligned len 16 ofs 0: Pass
+StrSizeA_AVX aligned len 17 ofs 0: Pass
+StrSizeA_AVX aligned len 31 ofs 0: Pass
+StrSizeA_AVX aligned len 32 ofs 0: Pass
+StrSizeA_AVX aligned len 33 ofs 0: Pass
+StrSizeA_AVX aligned len 63 ofs 0: Pass
+StrSizeA_AVX misaligned len 0 ofs 1: Pass
+StrSizeA_AVX misaligned len 3 ofs 1: Pass
+StrSizeA_AVX misaligned len 17 ofs 1: Pass
+StrSizeA_AVX misaligned len 0 ofs 2: Pass
+StrSizeA_AVX misaligned len 3 ofs 2: Pass
+StrSizeA_AVX misaligned len 17 ofs 2: Pass
+StrSizeA_AVX misaligned len 0 ofs 3: Pass
+StrSizeA_AVX misaligned len 3 ofs 3: Pass
+StrSizeA_AVX misaligned len 17 ofs 3: Pass
+StrSizeA_AVX misaligned len 0 ofs 4: Pass
+StrSizeA_AVX misaligned len 3 ofs 4: Pass
+StrSizeA_AVX misaligned len 17 ofs 4: Pass
+StrSizeA_AVX misaligned len 0 ofs 5: Pass
+StrSizeA_AVX misaligned len 3 ofs 5: Pass
+StrSizeA_AVX misaligned len 17 ofs 5: Pass
+StrSizeA_AVX misaligned len 0 ofs 6: Pass
+StrSizeA_AVX misaligned len 3 ofs 6: Pass
+StrSizeA_AVX misaligned len 17 ofs 6: Pass
+StrSizeA_AVX misaligned len 0 ofs 7: Pass
+StrSizeA_AVX misaligned len 3 ofs 7: Pass
+StrSizeA_AVX misaligned len 17 ofs 7: Pass
+StrSizeA_AVX misaligned len 0 ofs 9: Pass
+StrSizeA_AVX misaligned len 3 ofs 9: Pass
+StrSizeA_AVX misaligned len 17 ofs 9: Pass
+StrSizeA_AVX misaligned len 0 ofs 13: Pass
+StrSizeA_AVX misaligned len 3 ofs 13: Pass
+StrSizeA_AVX misaligned len 17 ofs 13: Pass
+StrSizeA_AVX misaligned len 0 ofs 15: Pass
+StrSizeA_AVX misaligned len 3 ofs 15: Pass
+StrSizeA_AVX misaligned len 17 ofs 15: Pass
+StrSizeA_AVX pageend len 0 ofs 0: Pass
+StrSizeA_AVX pageend len 1 ofs 0: Pass
+StrSizeA_AVX pageend len 2 ofs 0: Pass
+StrSizeA_AVX pageend len 3 ofs 0: Pass
+StrSizeA_AVX pageend len 7 ofs 0: Pass
+StrSizeA_AVX pageend len 8 ofs 0: Pass
+StrSizeA_AVX pageend len 15 ofs 0: Pass
+StrSizeA_AVX pageend len 16 ofs 0: Pass
+StrSizeA_AVX pageend len 31 ofs 0: Pass
+StrSizeA_AVX pageend len 32 ofs 0: Pass
+StrSizeA_AVX pageend len 63 ofs 0: Pass
+StrSizeW_AVX aligned len 0 ofs 0: Pass
+StrSizeW_AVX aligned len 1 ofs 0: Pass
+StrSizeW_AVX aligned len 7 ofs 0: Pass
+StrSizeW_AVX aligned len 8 ofs 0: Pass
+StrSizeW_AVX aligned len 15 ofs 0: Pass
+StrSizeW_AVX aligned len 16 ofs 0: Pass
+StrSizeW_AVX aligned len 17 ofs 0: Pass
+StrSizeW_AVX aligned len 31 ofs 0: Pass
+StrSizeW_AVX aligned len 32 ofs 0: Pass
+StrSizeW_AVX aligned len 33 ofs 0: Pass
+StrSizeW_AVX aligned len 63 ofs 0: Pass
+StrSizeW_AVX misaligned len 0 ofs 2: Pass
+StrSizeW_AVX misaligned len 3 ofs 2: Pass
+StrSizeW_AVX misaligned len 17 ofs 2: Pass
+StrSizeW_AVX misaligned len 0 ofs 4: Pass
+StrSizeW_AVX misaligned len 3 ofs 4: Pass
+StrSizeW_AVX misaligned len 17 ofs 4: Pass
+StrSizeW_AVX misaligned len 0 ofs 6: Pass
+StrSizeW_AVX misaligned len 3 ofs 6: Pass
+StrSizeW_AVX misaligned len 17 ofs 6: Pass
+StrSizeW_AVX misaligned len 0 ofs 10: Pass
+StrSizeW_AVX misaligned len 3 ofs 10: Pass
+StrSizeW_AVX misaligned len 17 ofs 10: Pass
+StrSizeW_AVX misaligned len 0 ofs 14: Pass
+StrSizeW_AVX misaligned len 3 ofs 14: Pass
+StrSizeW_AVX misaligned len 17 ofs 14: Pass
+StrSizeW_AVX pageend len 0 ofs 0: Pass
+StrSizeW_AVX pageend len 1 ofs 0: Pass
+StrSizeW_AVX pageend len 2 ofs 0: Pass
+StrSizeW_AVX pageend len 3 ofs 0: Pass
+StrSizeW_AVX pageend len 7 ofs 0: Pass
+StrSizeW_AVX pageend len 8 ofs 0: Pass
+StrSizeW_AVX pageend len 15 ofs 0: Pass
+StrSizeW_AVX pageend len 16 ofs 0: Pass
+StrSizeW_AVX pageend len 31 ofs 0: Pass
+StrSizeW_AVX pageend len 32 ofs 0: Pass
+StrSizeW_AVX pageend len 63 ofs 0: Pass
+StrLength/StrSize guard page release: Pass
+StrReplaceA test 3: Pass
+StrReplaceA test 4: Pass
+StrReplaceA test 5: Pass
+StrReplaceA test 6: Pass
+StrReplaceA test 7: Pass
+StrReplaceA test 8: Pass
+StrReplaceW test 3: Pass
+StrReplaceW test 4: Pass
+StrReplaceW test 5: Pass
+StrReplaceW test 6: Pass
+StrReplaceW test 7: Pass
+StrReplaceW test 8: Pass
+StrReplaceWithCopyA test 1: Pass
+StrReplaceWithCopyA test 2: Pass
+StrReplaceWithCopyA test 3: Pass
+StrReplaceWithCopyA test 4: Pass
+StrReplaceWithCopyA test 5: Pass
+StrReplaceWithCopyA test 6: Pass
+StrReplaceWithCopyA test 7: Pass
+StrReplaceWithCopyW test 1: Pass
+StrReplaceWithCopyW test 2: Pass
+StrReplaceWithCopyW test 3: Pass
+StrReplaceWithCopyW test 4: Pass
+StrReplaceWithCopyW test 5: Pass
+StrReplaceWithCopyW test 6: Pass
+StrReplaceWithCopyW test 7: Pass
+ParseA test 1: Pass
+ParseA test 2: Pass
+ParseA test 3: Pass
+ParseA test 4: Pass
+ParseA test 5: Pass
+ParseA test 6: Pass
+ParseA test 7: Pass
+ParseA test 8: Pass
+ParseA test 9: Pass
+ParseA test 10: Pass
+ParseW test 1: Pass
+ParseW test 2: Pass
+ParseW test 3: Pass
+ParseW test 4: Pass
+ParseW test 5: Pass
+ParseW test 6: Pass
+ParseW test 7: Pass
+ParseW test 8: Pass
+ParseW test 9: Pass
+ParseW test 10: Pass
+StrDispose test 1: Pass
+StrDispose test 2: Pass
+StrDispose test 3: Pass
+StrDispose test 4: Pass
+StrAllocA_UEFI: skipped - UEFI only, not callable on Windows
+StrAllocW_UEFI: skipped - UEFI only, not callable on Windows
+StrNewA_UEFI: skipped - UEFI only, not callable on Windows
+StrNewW_UEFI: skipped - UEFI only, not callable on Windows
+StrCNewA_UEFI: skipped - UEFI only, not callable on Windows
+StrCNewW_UEFI: skipped - UEFI only, not callable on Windows
+StrDispose_UEFI: skipped - UEFI only, not callable on Windows
+StrUpper, StrLower, StrSize and StrLength
+StrUpperA_SCL lengths and offsets at page start: Pass
+StrUpperA_SCL lengths and offsets at guard page: Pass
+StrUpperA_SCL all characters: Pass
+StrUpperA_SCL sentence: Pass
+StrUpperW_SCL lengths and offsets at page start: Pass
+StrUpperW_SCL lengths and offsets at guard page: Pass
+StrUpperW_SCL all characters: Pass
+StrUpperW_SCL sentence: Pass
+StrLowerA_SCL lengths and offsets at page start: Pass
+StrLowerA_SCL lengths and offsets at guard page: Pass
+StrLowerA_SCL all characters: Pass
+StrLowerA_SCL sentence: Pass
+StrLowerW_SCL lengths and offsets at page start: Pass
+StrLowerW_SCL lengths and offsets at guard page: Pass
+StrLowerW_SCL all characters: Pass
+StrLowerW_SCL sentence: Pass
+StrUpperA_SSE2 lengths and offsets at page start: Pass
+StrUpperA_SSE2 lengths and offsets at guard page: Pass
+StrUpperA_SSE2 all characters: Pass
+StrUpperA_SSE2 sentence: Pass
+StrUpperW_SSE2 lengths and offsets at page start: Pass
+StrUpperW_SSE2 lengths and offsets at guard page: Pass
+StrUpperW_SSE2 all characters: Pass
+StrUpperW_SSE2 sentence: Pass
+StrLowerA_SSE2 lengths and offsets at page start: Pass
+StrLowerA_SSE2 lengths and offsets at guard page: Pass
+StrLowerA_SSE2 all characters: Pass
+StrLowerA_SSE2 sentence: Pass
+StrLowerW_SSE2 lengths and offsets at page start: Pass
+StrLowerW_SSE2 lengths and offsets at guard page: Pass
+StrLowerW_SSE2 all characters: Pass
+StrLowerW_SSE2 sentence: Pass
+StrUpperA_AVX2 lengths and offsets at page start: Pass
+StrUpperA_AVX2 lengths and offsets at guard page: Pass
+StrUpperA_AVX2 all characters: Pass
+StrUpperA_AVX2 sentence: Pass
+StrUpperW_AVX2 lengths and offsets at page start: Pass
+StrUpperW_AVX2 lengths and offsets at guard page: Pass
+StrUpperW_AVX2 all characters: Pass
+StrUpperW_AVX2 sentence: Pass
+StrLowerA_AVX2 lengths and offsets at page start: Pass
+StrLowerA_AVX2 lengths and offsets at guard page: Pass
+StrLowerA_AVX2 all characters: Pass
+StrLowerA_AVX2 sentence: Pass
+StrLowerW_AVX2 lengths and offsets at page start: Pass
+StrLowerW_AVX2 lengths and offsets at guard page: Pass
+StrLowerW_AVX2 all characters: Pass
+StrLowerW_AVX2 sentence: Pass
+StrSizeA_SSE2 lengths and offsets at guard page: Pass
+StrLengthA_SSE2 lengths and offsets at guard page: Pass
+StrSizeA_SSE2 sentence: Pass
+StrSizeW_SSE2 lengths and offsets at guard page: Pass
+StrLengthW_SSE2 lengths and offsets at guard page: Pass
+StrSizeW_SSE2 sentence: Pass
+StrSizeA_AVX lengths and offsets at guard page: Pass
+StrLengthA_AVX lengths and offsets at guard page: Pass
+StrSizeA_AVX sentence: Pass
+StrSizeW_AVX lengths and offsets at guard page: Pass
+StrLengthW_AVX lengths and offsets at guard page: Pass
+StrSizeW_AVX sentence: Pass
+StrUpperA_SCL selected: Pass
+StrUpperW_SCL selected: Pass
+StrLowerA_SCL selected: Pass
+StrLowerW_SCL selected: Pass
+StrUpper base name: Pass
+StrLower base name: Pass
+Test summary
+dTestPass = 890, Passed checks
+dTestFail = 0, Failed checks
+dTestSkip = 7, Skipped procedures
+RESULT: ALL PASSED

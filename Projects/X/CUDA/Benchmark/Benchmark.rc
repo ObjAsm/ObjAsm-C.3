@@ -1,0 +1,34 @@
+// ==================================================================================================
+// Title:      Benchmark.rc
+// Author:     G. Friedrich
+// Version:    See Benchmark.asm
+// Purpose:    ObjAsm CUDA benchmark demo resources.
+// ==================================================================================================
+
+
+#include "Resource.h"               //Windows resource definitions
+#include "Benchmark_Shared.rc"     //Application shared definitions
+#include "VER\Version.rc"           //Application version definition
+#include "MFT\Manifest_Invoker.rc"  //Application manifest definition
+
+LANGUAGE LANG_NEUTRAL, SUBLANG_NEUTRAL
+
+
+// Icons -------------------------------------------------------------------------------------------
+ICON_APP  ICON DISCARDABLE "ICO\OA.ico"
+
+
+// Dialogs -----------------------------------------------------------------------------------------
+IDD_DLG_MAIN DIALOGEX 0, 0, 400, 340
+STYLE DS_CENTER | DS_SETFONT | WS_POPUP | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX | WS_VISIBLE
+CAPTION "CUDA Benchmark - CPU versus GPU"
+FONT 9, "Consolas", 400, 0
+BEGIN
+  EDITTEXT IDC_EDT_INFO, 4, 4, 392, 312, ES_MULTILINE | ES_READONLY | ES_AUTOVSCROLL | WS_VSCROLL | WS_TABSTOP
+  DEFPUSHBUTTON "&Run again", IDC_BTN_RUN, 290, 321, 50, 14
+  PUSHBUTTON "Close", IDCANCEL, 346, 321, 50, 14
+END
+
+
+// PTX ---------------------------------------------------------------------------------------------
+BASIC PTX "..\Common\Kernels\Basic.ptx"

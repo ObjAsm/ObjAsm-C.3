@@ -1,0 +1,138 @@
+ObjAsm manual setup:
+
+AUTOMATED INSTALLATION (recommended):
+============================================================================
+
+Run "...\ObjAsm\Build\Tools\OA_INST.cmd" for an interactive guided installation.
+It checks that Visual Studio and the Windows SDK are installed, downloads UASM,
+sets the environment variables, registers DebugCenter and asks before the
+optional compilation steps (steps 5 to 11 below).
+Visual Studio, the Windows SDK, the ObjAsm package and the optional EFI toolkit
+must be installed by you first (steps 1 to 4).
+
+
+MANUAL INSTALLATION:
+============================================================================
+
+If you prefer to install manually, follow these instructions:
+
+
+Prerequisites (skip to point 4 if you already have the proper tool chain)
+============================================================================
+
+1. Get Visual Studio (2017 or later, the Community edition is sufficient) from
+   https://www.visualstudio.com/ and install it.
+   Select the workload "Desktop development with C++" in the installer. It
+   provides link.exe and lib.exe, which are required: ObjAsm does not include
+   a linker of its own.
+
+2. Get the Windows SDK from
+   https://developer.microsoft.com/en-us/windows/downloads/windows-sdk/
+   and install it. This provides the resource compiler (rc.exe), midl.exe,
+   and other build utilities.
+
+3. (Optional) For UEFI development get the EFI Toolkit 2.0 (EFI_Toolkit_2.0.0.1.zip) from
+   https://sourceforge.net/projects/efi-toolkit/files/Official%20Releases/
+   It is no longer maintained. ObjAsm uses its fwimage.exe to convert a DLL
+   into an EFI image and expects it in
+   %EFI_TOOLKIT_PATH%\build\tools\bin\fwimage.exe (see step 6).
+   For UASM and UEFI, follow the instructions from
+   http://www.terraspace.co.uk/UASM%20UEFI%20Guide.pdf
+
+
+ObjAsm Installation
+============================================================================
+
+4. Get the ObjAsm package from http://objasm.x10host.com and install it.
+   Depending on the installation drive and subdirectory, the OBJASM_PATH
+   environment variable must be adjusted (see step 6).
+
+5. Get the most recent UASM64.exe and UASM32.exe:
+
+   AUTOMATIC (recommended):
+     Run "...\ObjAsm\Build\Tools\Assembler\Download_UASM.cmd"
+     This script lists the versions available on terraspace.co.uk and GitHub.
+     Press Enter to take the newest one or type the number of another one.
+     UASM32.exe and UASM64.exe are then downloaded and installed.
+     To skip the list, pass the version, e.g. "Download_UASM.cmd 260" for 2.60.
+
+   MANUAL:
+     Download from http://www.terraspace.co.uk/uasm.html
+     and place UASM32.exe and UASM64.exe in the
+     "...\ObjAsm\Build\Tools\Assembler" directory.
+
+6. Create or update the following environment variables:
+
+     (REQUIRED) OBJASM_PATH = C:\ObjAsm
+                Set this to your actual ObjAsm installation root directory.
+
+     (OPTIONAL) OBJASM_VS_PATH = C:\Program Files\Microsoft Visual Studio\2022\Community
+                Selects the Visual Studio installation to use if you have more
+                than one. If it is not set, the latest one is used.
+                OA_INST.cmd sets it only if you choose an installation other than
+                the latest one, and removes it if you choose the latest one.
+
+     (OPTIONAL) EFI_TOOLKIT_PATH = D:\EFI_Toolkit_2.0
+                Only needed for UEFI development.
+
+   Note: The MSVS_PATH and WINKIT_PATH variables are NO LONGER required.
+   The build script OA_SET.cmd now auto-detects Visual Studio and the
+   Windows SDK at runtime (see step 7).
+
+   Open a new command window for the environment variables to take effect.
+   Programs that are already running must be restarted.
+
+7. OA_SET.cmd - Automatic Tool Detection (no manual path editing needed)
+
+   The file "...\ObjAsm\Build\OA_SET.cmd" now dynamically detects:
+     - Visual Studio installation path (OBJASM_VS_PATH if set, otherwise via
+       vswhere.exe, which ships with VS 2017+), including devenv.exe
+     - The latest MSVC toolset version (link.exe, lib.exe)
+     - Windows SDK installation path and version (via registry), which provides
+       rc.exe, midl.exe and uicc.exe
+
+   You do NOT need to manually edit paths in OA_SET.cmd anymore.
+   It will automatically find the correct tools regardless of your VS edition
+   (Community, Professional, Enterprise) or version (2017, 2019, 2022, etc.).
+
+   If detection fails, OA_SET.cmd prints a clear error message indicating
+   what is missing.
+
+8. Register DebugCenter.exe by running it once:
+   "...\ObjAsm\Projects\X\DebugCenter\DebugCenter.exe"
+
+9. (Optional) Compile the ObjMem library:
+   "...\ObjAsm\Code\ObjMem\MakeObjMem3264.cmd"
+
+10. (Optional) Compile the objects:
+    "...\ObjAsm\Code\Objects\Build\MakeObjects3264AW.cmd"
+
+11. (Optional) Compile the Examples and Projects:
+    "...\ObjAsm\Examples\MakeAll.cmd"
+    "...\ObjAsm\Projects\MakeAll.cmd"
+
+
+Troubleshooting
+============================================================================
+
+- If OA_SET.cmd reports "vswhere.exe not found":
+  Ensure Visual Studio 2017 or later is installed. The VS Installer places
+  vswhere.exe at: %ProgramFiles(x86)%\Microsoft Visual Studio\Installer\
+
+- If OA_SET.cmd reports "No MSVC toolset found":
+  Open the Visual Studio Installer, choose Modify and add the workload
+  "Desktop development with C++".
+
+- If OA_SET.cmd reports "OBJASM_VS_PATH is set but invalid":
+  The variable does not point to a Visual Studio installation. Correct or
+  delete it, or run OA_INST.cmd again. Until then the latest one is used.
+
+- If OA_SET.cmd reports "Windows SDK not found":
+  Install the Windows 10/11 SDK from the link in step 2, or via the
+  Visual Studio Installer (Workloads > Desktop development with C++).
+
+- If OA_SET.cmd reports "OBJASM_PATH environment variable is not set":
+  Set the environment variable as described in step 6.
+
+
+December 2026

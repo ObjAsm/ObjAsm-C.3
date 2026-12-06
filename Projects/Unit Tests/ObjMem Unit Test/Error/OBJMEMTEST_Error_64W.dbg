@@ -1,0 +1,49 @@
+Test group: Errors and exceptions
+Err2StrA test 1: Pass
+Err2StrA test 2: Pass
+Err2StrA test 3: Pass
+Err2StrA test 4: Pass
+Err2StrA test 5: Pass
+Err2StrW test 1: Pass
+Err2StrW test 2: Pass
+Err2StrW test 3: Pass
+Err2StrW test 4: Pass
+Err2StrW test 5: Pass
+NetErr2StrA test 1: Pass
+NetErr2StrA test 2: Pass
+NetErr2StrA test 3: Pass
+NetErr2StrA test 4: Pass
+NetErr2StrA test 5: Pass
+NetErr2StrW test 1: Pass
+NetErr2StrW test 2: Pass
+NetErr2StrW test 3: Pass
+NetErr2StrW test 4: Pass
+DllErr2StrA test 1: Pass
+DllErr2StrA test 2: Pass
+DllErr2StrA test 3: Pass
+DllErr2StrW test 1: Pass
+DllErr2StrW test 2: Pass
+DllErr2StrW test 3: Pass
+GetExceptionStrA test 1: Pass
+GetExceptionStrA test 2: Pass
+GetExceptionStrA test 3: Pass
+GetExceptionStrA test 4: Pass
+GetExceptionStrA test 5: Pass
+GetExceptionStrA test 6: Pass
+GetExceptionStrW test 1: Pass
+GetExceptionStrW test 2: Pass
+GetExceptionStrW test 3: Pass
+GetExceptionStrW test 4: Pass
+SetExceptionMessageA: skipped - installs a global unhandled exception filter
+SetExceptionMessageW: skipped - installs a global unhandled exception filter
+EHandler: skipped - SEH language handler, only callable by the OS dispatcher
+StkGrdCallback: skipped - shows a modal MessageBox / may exit the process
+ErrorMessageBoxA: skipped - user interaction (MessageBox)
+ErrorMessageBoxW: skipped - user interaction (MessageBox)
+UefiGetErrStrA: skipped - UEFI only
+UefiGetErrStrW: skipped - UEFI only
+Test summary
+dTestPass = 35, Passed checks
+dTestFail = 0, Failed checks
+dTestSkip = 8, Skipped procedures
+RESULT: ALL PASSED

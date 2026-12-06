@@ -1,0 +1,58 @@
+Test group: Memory
+MemZero test 1: Pass
+MemZero test 2: Pass
+MemZero test 3: Pass
+MemClone test 1: Pass
+MemClone test 2: Pass
+MemClone test 3: Pass
+MemComp test 1: Pass
+MemComp test 2: Pass
+MemComp test 3: Pass
+MemComp test 4: Pass
+MemShift test 1: Pass
+MemShift test 2: Pass
+MemShift test 3: Pass
+MemShift test 4: Pass
+MemSwap test 1: Pass
+MemSwap test 2: Pass
+MemSwap test 3: Pass
+MemSwap test 4: Pass
+MemSwap test 5: Pass
+MemFillB test 1: Pass
+MemFillW test 2: Pass
+MemFillB test 3: Pass
+MemFillW test 4: Pass
+MemBlockAlloc test 1: Pass
+MemBlockAlloc test 2: Pass
+MemBlockAlloc test 3: Pass
+MemBlockAlloc test 4: Pass
+MemBlockAlloc test 5: Pass
+MemBlockAlloc test 6: Pass
+MemBlockAlloc test 7: Pass
+MemBlockAlloc test 8: Pass
+MemBlockFree test 1: Pass
+MemBlockAlloc test 9: Pass
+MemBlockAlloc test 10: Pass
+MemBlockAlloc test 11: Pass
+MemBlockAlloc test 12: Pass
+MemBlockAlloc test 13: Pass
+MemBlockFree test 2: Pass
+MemBlockClone test 1: Pass
+MemBlockClone test 2: Pass
+MemBlockClone test 3: Pass
+MemBlockClone test 4: Pass
+MemBlockClone test 5: Pass
+MemBlockClone test 6: Pass
+MemBlockClone test 7: Pass
+MemBlockClone test 8: Pass
+MemBlockClone test 9: Pass
+MemBlockClone test 10: Pass
+MemBlockClone test 11: Pass
+MemAlloc_UEFI: skipped - UEFI only, not callable on Windows
+MemFree_UEFI: skipped - UEFI only, not callable on Windows
+MemReAlloc_UEFI: skipped - UEFI only, not callable on Windows
+Test summary
+dTestPass = 49, Passed checks
+dTestFail = 0, Failed checks
+dTestSkip = 3, Skipped procedures
+RESULT: ALL PASSED

@@ -1,0 +1,150 @@
+FIND AND REPLACE
+================
+
+Find        Text or regular expression to search for. The list keeps the
+            recent entries.
+Replace     Text that replaces a match. With "Use RegEx" it can contain
+            references to the parts of the match (see below).
+
+BUTTONS
+-------
+Find          Selects the next match. Press it again to continue.
+Replace       Replaces the selected match and selects the next one.
+              Only available after a successful Find.
+Replace All   Replaces all matches in the scope. Each file is one undo
+              step: Ctrl+Z restores it at once. The number of replaced
+              matches is shown at the end.
+Help          This window.
+Cancel        Closes the dialog (Esc).
+
+SCOPE
+-----
+Current File    The active editor.
+Open Files      All open editors.
+Project Files   All files of the selected project. Files that are not
+                open are opened hidden; changed files stay open, so that
+                they can be saved.
+Solution Files  All files of the solution.
+All Files       Open editors and all files of the solution.
+
+OPTIONS
+-------
+Match Case    Upper and lower case must match exactly.
+Whole Word    The match must be a whole word: no letter, digit or "_"
+              directly before or after it.
+Use RegEx     The Find text is a regular expression (PCRE2 10.49, Perl syntax).
+
+DIRECTION (only for the current file)
+---------
+Down    From the caret (or the selection) to the end of the file.
+Up      From the caret (or the selection) to the beginning of the file.
+All     The whole file, starting at its first line.
+
+The search continues from the caret. If you move the caret between two
+searches, the next search starts at the new position.
+
+
+REGULAR EXPRESSIONS
+===================
+A match never spans lines: "\n" is never found.
+Empty matches (e.g. a lone "^") are skipped.
+
+Characters
+  .         any character
+  \t        TAB
+  \x41      character with the hex code 41 ("A")
+  \.  \\  \(  \[  \$  \^  \*  \+  \?  \|  \{
+            the character itself (escaped)
+
+Classes
+  [abc]     one of a, b or c          [^abc]   none of them
+  [a-z]     a range                   [0-9A-F] a hex digit
+  \d  \D    digit / no digit
+  \w  \W    word character (letter, digit, _) / none
+  \s  \S    white space (space, TAB) / none
+
+Anchors
+  ^         line start                $        line end
+  \b        word boundary             \B       no word boundary
+
+Repetitions (greedy, add ? for lazy: *? +? ??)
+  *         0 or more                 +        1 or more
+  ?         0 or 1                    {n}      exactly n
+  {n,}      n or more                 {n,m}    n to m
+
+Groups and alternatives
+  (abc)     group, captured as $1, $2, ... in the replacement
+  (?:abc)   group, not captured
+  a|b       a or b
+  (?=abc)   followed by abc           (?!abc)  not followed by abc
+  (?<=abc)  preceded by abc           (?<!abc) not preceded by abc
+  (?i)      ignore case from here on
+
+More
+  \p{L}     a Unicode letter, \p{Lu} upper case, \P{L} no letter
+  \x{20AC}  the character with the hex code 20AC (€)
+  \Q...\E   the text in between, taken literally: \Q[xsi].\E
+  \1..\9    the text of group 1..9 again (in the Find text)
+  (?<n>abc) named group, also counted as $1, $2, ...
+  (?>abc)   atomic group: no backtracking into it
+  *+  ++    possessive repetition: no backtracking
+
+REPLACEMENT (with "Use RegEx")
+  $0  \0    the whole match
+  $1..$9    group 1..9 (also \1..\9)
+  $$        a "$"
+  \t        TAB
+  \\        a "\"
+
+EXAMPLES
+--------
+Find:     ^\s*Method\s+\w+\.\w+
+          all method definitions
+
+Find:     \b0[A-F][0-9A-F]*h\b
+          hex numbers that need a leading 0 (e.g. 0FFh)
+
+Find:     ;\s*(TODO|FIXME)
+          TODO and FIXME comments
+
+Find:     \s+$          Replace: (empty)
+          removes trailing blanks (Replace All)
+
+Find:     mov\s+(\w+),\s*0\b
+Replace:  xor $1, $1
+          mov eax, 0  =>  xor eax, eax
+
+Find:     ^(\s*)DbgText\b
+Replace:  $1;DbgText
+          comments out all DbgText lines, keeping the indentation
+
+Find:     \b(\w+)\s+\1\b
+          a doubled word, e.g. "mov mov"
+
+Find:     ^.{101,}
+          lines longer than 100 characters
+
+Find:     "[^"]*"
+          string literals
+
+Find:     [^\x00-\x7F]
+          non-ASCII characters (umlauts, symbols, ...)
+
+Find:     ^[^;]*\bxax\b
+          lines that use xax in code (not only in a comment)
+
+Find:     (?<=\[)\w+(?=\])
+          the register or name inside [ ], e.g. xsi in [xsi]
+
+Find:     \Q[xsi].\E\w+
+          all members accessed through [xsi]
+
+Find:     ^(\s*\w+)\s+equ\s+([^;\s]+)
+Replace:  $1 textequ <$2>
+          X equ 5  =>  X textequ <5>
+
+Find:     mov\s+(\w+),\s*(\w+)
+Replace:  mov $2, $1
+          swaps the two operands
+
+Tip: check the pattern with Find before using Replace All.

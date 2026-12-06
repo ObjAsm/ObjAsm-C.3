@@ -1,0 +1,72 @@
+// ==================================================================================================
+// Title:      DxSkinMeshDemo.rc
+// Author:     G. Friedrich
+// Version:    See DxSkinMeshDemo.asm
+// Purpose:    ObjAsm Direct3D 11 demo 11 resources.
+// ==================================================================================================
+
+
+#include "Resource.h"               //Windows resource definitions
+#include "DxSkinMeshDemo_Shared.rc"        //Application shared definitions
+#include "VER\Version.rc"           //Application version definition
+#include "MFT\Manifest_Invoker.rc"  //Application manifest definition
+
+LANGUAGE LANG_NEUTRAL, SUBLANG_NEUTRAL
+
+
+// Icons -------------------------------------------------------------------------------------------
+ICON_APP  ICON DISCARDABLE "..\Common\Res\DirectX.ico"
+
+
+// Dialogs -----------------------------------------------------------------------------------------
+#include "..\Common\Res\D3D11About.rc"
+#include "..\Common\Res\DX11Setup.rc"
+
+
+// Animation blender (modeless)
+DIALOG_BLENDER DIALOGEX 0, 0, 380, 134
+CAPTION "Animation blender"
+FONT 9, "Segoe UI", 0, 0
+STYLE DS_3DLOOK | WS_CAPTION | WS_SYSMENU | WS_POPUP
+EXSTYLE WS_EX_TOOLWINDOW
+BEGIN
+  CONTROL         "", IDC_LV, "SysListView32", LVS_REPORT | LVS_SINGLESEL | LVS_SHOWSELALWAYS | WS_BORDER | WS_TABSTOP, 6, 6, 262, 122
+  RTEXT           "Priority", -1, 272, 9, 32, 8
+  PUSHBUTTON      "Toggle", IDC_BTN_PRIORITY, 308, 6, 66, 14
+  RTEXT           "Enable", -1, 272, 25, 32, 8
+  PUSHBUTTON      "Toggle", IDC_BTN_ENABLE, 308, 22, 66, 14
+  GROUPBOX        "", -1, 274, 38, 100, 72
+  RTEXT           "Weight", -1, 278, 50, 26, 8
+  EDITTEXT        IDC_EDT_WEIGHT, 308, 48, 60, 12, ES_AUTOHSCROLL
+  RTEXT           "Speed", -1, 278, 66, 26, 8
+  EDITTEXT        IDC_EDT_SPEED, 308, 64, 60, 12, ES_AUTOHSCROLL
+  RTEXT           "Position", -1, 278, 82, 26, 8
+  EDITTEXT        IDC_EDT_POSITION, 308, 80, 60, 12, ES_AUTOHSCROLL
+  PUSHBUTTON      "Update", IDC_BTN_UPDATE, 308, 94, 60, 13
+  PUSHBUTTON      "Close", IDCANCEL, 308, 114, 66, 14
+END
+
+
+
+// Menus -------------------------------------------------------------------------------------------
+MENU_APP MENUEX DISCARDABLE
+BEGIN
+  POPUP "&File",            IDM_FILE,       MFT_STRING, MFS_ENABLED
+  BEGIN
+    MENUITEM "&Open skinned mesh...", IDM_FILE_OPEN,  MFT_STRING, MFS_ENABLED
+    MENUITEM "&Close skinned mesh",   IDM_FILE_CLOSE, MFT_STRING, MFS_ENABLED
+    MENUITEM "",            -1,             MFT_SEPARATOR
+    MENUITEM "&Setup...",   IDM_FILE_SETUP, MFT_STRING, MFS_ENABLED
+    MENUITEM "",            -1,             MFT_SEPARATOR
+    MENUITEM "E&xit\tEsc",  IDM_FILE_EXIT,  MFT_STRING, MFS_ENABLED
+  END
+  POPUP "&View",            IDM_VIEW,       MFT_STRING, MFS_ENABLED
+  BEGIN
+    MENUITEM "&Animation blender", IDM_VIEW_BLENDER, MFT_STRING, MFS_ENABLED
+    MENUITEM "&Z axis up (stand the model up)", IDM_VIEW_ZUP, MFT_STRING, MFS_ENABLED | MFS_CHECKED
+  END
+  POPUP "&Help",            IDM_HELP,       MFT_STRING, MFS_ENABLED
+  BEGIN
+    MENUITEM "&About...",   IDM_HELP_ABOUT, MFT_STRING, MFS_ENABLED
+  END
+END

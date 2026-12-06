@@ -1,0 +1,18 @@
+{
+  "Identification":{
+    "Description":"Assembler Development Environment - Solution file",
+    "Version":"1.0"
+  },
+  "Solution":{
+    "Name":"QR Code Solution",
+    "Zoom":1024
+  },
+  "Groups":[],
+  "Files":[],
+  "Projects":[
+    {
+      "FileName":".\\QR Code.adeprj",
+      "Expanded":true
+    }
+  ]
+}

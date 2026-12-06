@@ -1,0 +1,29 @@
+Building ObjMemTest_BigInt project ...
+
+Test configuration: 64A
+
+Assembling ObjMemTest_BigInt.asm project ... (UASM v2.60)
+OOP Support:    ENABLED
+Platform:       WINDOWS
+User Interface: GRAPHIC
+Binary Format:  EXE
+Bitness:        64
+String Type:    ANSI
+Mode:           DEBUG => LOG, using rbp as stackframe pointer
+Inheritance path: OA_Primer
+Inheritance path: OA_Primer,OA_DesLUT
+Inheritance path: OA_Primer,OA_Stream
+Inheritance path: OA_Primer,OA_Streamable
+Inheritance path: OA_Primer,OA_Streamable,OA_WinPrimer
+Inheritance path: OA_Primer,OA_Streamable,OA_WinPrimer,OA_Button
+Inheritance path: OA_Primer,OA_Streamable,OA_WinPrimer,OA_Button,OA_Hyperlink
+Inheritance path: OA_Primer,OA_Streamable,OA_WinPrimer,OA_Window
+Inheritance path: OA_Primer,OA_Streamable,OA_WinPrimer,OA_Window,OA_Dialog
+Inheritance path: OA_Primer,OA_Streamable,OA_WinPrimer,OA_Window,OA_Dialog,OA_DialogModal
+Inheritance path: OA_Primer,OA_Streamable,OA_WinPrimer,OA_Window,OA_Dialog,OA_DialogModal,OA_DialogAbout
+Inheritance path: OA_Primer,OA_Streamable,OA_WinPrimer,OA_Window,OA_WinApp
+Inheritance path: OA_Primer,OA_Streamable,OA_WinPrimer,OA_Window,OA_WinApp,OA_SdiApp
+ObjMemTest_BigInt.asm: ok
+
+Linking object modules to EXE-file ... (Linker 14.44.35230.0)
+

@@ -1,0 +1,31 @@
+{
+  "Identification":{
+    "Description":"Assembler Development Environment - Solution file",
+    "Version":"1.0"
+  },
+  "Solution":{
+    "Name":"DebugCenter Solution",
+    "Zoom":1024
+  },
+  "Groups":[
+    {
+      "Name":"Scripts",
+      "Expanded":false
+    },
+    {
+      "Name":"Tools",
+      "Expanded":false
+    }
+  ],
+  "Files":[],
+  "Projects":[
+    {
+      "FileName":".\\DebugCenter.adeprj",
+      "Expanded":true
+    },
+    {
+      "FileName":".\\DC_Test\\DC_Test.adeprj",
+      "Expanded":true
+    }
+  ]
+}

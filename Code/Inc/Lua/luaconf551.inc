@@ -1,0 +1,40 @@
+;Include file for Lua 5.5.1, based on luaconf547.inc (h2inc+ version C.2.0)
+;(C) G. Friedrich December 2026
+;Source file: luaconf.h, Lua 5.5.1, 24/07/2026
+
+
+ifdef LUA_DLL_IMPORT
+  LUA_IMPORT_ATTR textequ <DllImport>
+else
+  LUA_IMPORT_ATTR textequ <extern> 
+endif
+
+LUA_INT_INT equ 1
+LUA_INT_LONG equ 2
+LUA_INT_LONGLONG equ 3
+
+LUA_FLOAT_FLOAT equ 1
+LUA_FLOAT_DOUBLE equ 2
+LUA_FLOAT_LONGDOUBLE equ 3
+
+LUALIB_API equ <LUA_API>
+LUAMOD_API equ <LUA_API>
+
+if TARGET_BITNESS eq 32
+  LUA_INTEGER equ <SDWORD>
+  LUA_UNSIGNED equ <DWORD>
+  LUA_MAXINTEGER equ <INT_MAX>
+  LUA_MININTEGER equ <INT_MIN>
+  LUA_MAXUNSIGNED equ <UINT_MAX>
+else
+  LUA_INTEGER equ <SQWORD>
+  LUA_UNSIGNED equ <QWORD>
+  LUA_MAXINTEGER equ <LLONG_MAX>
+  LUA_MININTEGER equ <LLONG_MIN>
+  LUA_MAXUNSIGNED equ <ULLONG_MAX>
+endif
+
+LUA_IDSIZE equ 60
+LUA_KCONTEXT equ POINTER
+LUA_EXTRASPACE equ sizeof(POINTER)
+LUAL_BUFFERSIZE equ (16 * sizeof(POINTER) * sizeof(REAL8))

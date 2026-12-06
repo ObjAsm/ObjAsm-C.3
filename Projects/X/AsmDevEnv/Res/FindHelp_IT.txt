@@ -1,0 +1,153 @@
+TROVA E SOSTITUISCI
+===================
+
+Find        Testo o espressione regolare da cercare. L'elenco contiene
+            le voci recenti.
+Replace     Testo che sostituisce una corrispondenza. Con "Use RegEx" può
+            contenere riferimenti a parti della corrispondenza (vedi sotto).
+
+PULSANTI
+--------
+Find          Seleziona la corrispondenza successiva. Premere di nuovo per
+              continuare.
+Replace       Sostituisce la corrispondenza selezionata e seleziona la
+              successiva. Disponibile solo dopo un Find riuscito.
+Replace All   Sostituisce tutte le corrispondenze nell'ambito. Ogni file è
+              un solo passo di annullamento: Ctrl+Z lo ripristina in una
+              volta. Alla fine viene mostrato il numero di sostituzioni.
+Help          Questa finestra.
+Cancel        Chiude la finestra di dialogo (Esc).
+
+AMBITO (Scope)
+------
+Current File    L'editor attivo.
+Open Files      Tutti gli editor aperti.
+Project Files   Tutti i file del progetto selezionato. I file non aperti
+                vengono aperti nascosti; quelli modificati restano aperti
+                per poterli salvare.
+Solution Files  Tutti i file della soluzione.
+All Files       Gli editor aperti e tutti i file della soluzione.
+
+OPZIONI
+-------
+Match Case    Maiuscole e minuscole devono corrispondere esattamente.
+Whole Word    La corrispondenza deve essere una parola intera: nessuna
+              lettera, cifra o "_" subito prima o dopo.
+Use RegEx     Il testo da cercare è un'espressione regolare (PCRE2 10.49,
+              sintassi Perl).
+
+DIREZIONE (solo per il file corrente)
+---------
+Down    Dal cursore (o dalla selezione) fino alla fine del file.
+Up      Dal cursore (o dalla selezione) fino all'inizio del file.
+All     L'intero file, a partire dalla prima riga.
+
+La ricerca prosegue dal cursore. Se si sposta il cursore tra due
+ricerche, la ricerca successiva parte dalla nuova posizione.
+
+
+ESPRESSIONI REGOLARI
+====================
+Una corrispondenza non supera mai la fine della riga: "\n" non viene
+mai trovato. Le corrispondenze vuote (ad es. un "^" da solo) vengono
+saltate.
+
+Caratteri
+  .         un carattere qualsiasi
+  \t        TAB
+  \x41      carattere con codice esadecimale 41 ("A")
+  \.  \\  \(  \[  \$  \^  \*  \+  \?  \|  \{
+            il carattere stesso (con escape)
+
+Classi
+  [abc]     a, b oppure c             [^abc]   nessuno di essi
+  [a-z]     un intervallo             [0-9A-F] una cifra esadecimale
+  \d  \D    cifra / non cifra
+  \w  \W    carattere di parola (lettera, cifra, _) / nessuno
+  \s  \S    spazio (spazio, TAB) / nessuno
+
+Ancore
+  ^         inizio riga               $        fine riga
+  \b        confine di parola         \B       non confine di parola
+
+Ripetizioni (avide, con ? minime: *? +? ??)
+  *         0 o più                   +        1 o più
+  ?         0 o 1                     {n}      esattamente n
+  {n,}      n o più                   {n,m}    da n a m
+
+Gruppi e alternative
+  (abc)     gruppo, disponibile come $1, $2, ... nella sostituzione
+  (?:abc)   gruppo senza cattura
+  a|b       a oppure b
+  (?=abc)   seguito da abc            (?!abc)  non seguito da abc
+  (?<=abc)  preceduto da abc          (?<!abc) non preceduto da abc
+  (?i)      ignora maiuscole/minuscole da qui in poi
+
+Altro
+  \p{L}     una lettera Unicode, \p{Lu} maiuscola, \P{L} non lettera
+  \x{20AC}  il carattere con codice esadecimale 20AC (€)
+  \Q...\E   il testo racchiuso, preso alla lettera: \Q[xsi].\E
+  \1..\9    di nuovo il testo del gruppo 1..9 (nel testo di Find)
+  (?<n>abc) gruppo con nome, contato anche come $1, $2, ...
+  (?>abc)   gruppo atomico: nessun backtracking al suo interno
+  *+  ++    ripetizione possessiva: nessun backtracking
+
+SOSTITUZIONE (con "Use RegEx")
+  $0  \0    l'intera corrispondenza
+  $1..$9    gruppo 1..9 (anche \1..\9)
+  $$        un "$"
+  \t        TAB
+  \\        un "\"
+
+ESEMPI
+------
+Find:     ^\s*Method\s+\w+\.\w+
+          tutte le definizioni di metodo
+
+Find:     \b0[A-F][0-9A-F]*h\b
+          numeri esadecimali che richiedono uno 0 iniziale (es. 0FFh)
+
+Find:     ;\s*(TODO|FIXME)
+          commenti TODO e FIXME
+
+Find:     \s+$          Replace: (vuoto)
+          rimuove gli spazi a fine riga (Replace All)
+
+Find:     mov\s+(\w+),\s*0\b
+Replace:  xor $1, $1
+          mov eax, 0  =>  xor eax, eax
+
+Find:     ^(\s*)DbgText\b
+Replace:  $1;DbgText
+          commenta tutte le righe DbgText mantenendo il rientro
+
+Find:     \b(\w+)\s+\1\b
+          una parola ripetuta, ad es. "mov mov"
+
+Find:     ^.{101,}
+          righe più lunghe di 100 caratteri
+
+Find:     "[^"]*"
+          stringhe tra virgolette
+
+Find:     [^\x00-\x7F]
+          caratteri non ASCII (accenti, simboli, ...)
+
+Find:     ^[^;]*\bxax\b
+          righe che usano xax nel codice (non solo in un commento)
+
+Find:     (?<=\[)\w+(?=\])
+          il registro o il nome tra [ ], ad es. xsi in [xsi]
+
+Find:     \Q[xsi].\E\w+
+          tutti i membri usati tramite [xsi]
+
+Find:     ^(\s*\w+)\s+equ\s+([^;\s]+)
+Replace:  $1 textequ <$2>
+          X equ 5  =>  X textequ <5>
+
+Find:     mov\s+(\w+),\s*(\w+)
+Replace:  mov $2, $1
+          scambia i due operandi
+
+Suggerimento: verificare il modello con Find prima di usare Replace All.

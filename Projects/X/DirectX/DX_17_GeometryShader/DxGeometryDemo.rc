@@ -1,0 +1,53 @@
+// ==================================================================================================
+// Title:      DxGeometryDemo.rc
+// Author:     G. Friedrich
+// Version:    See DxGeometryDemo.asm
+// Purpose:    ObjAsm Direct3D 11 demo 17 resources.
+// ==================================================================================================
+
+
+#include "Resource.h"               //Windows resource definitions
+#include "DxGeometryDemo_Shared.rc"   //Application shared definitions
+#include "VER\Version.rc"           //Application version definition
+#include "MFT\Manifest_Invoker.rc"  //Application manifest definition
+
+LANGUAGE LANG_NEUTRAL, SUBLANG_NEUTRAL
+
+
+// Icons -------------------------------------------------------------------------------------------
+ICON_APP  ICON DISCARDABLE "..\Common\Res\DirectX.ico"
+
+
+// Dialogs -----------------------------------------------------------------------------------------
+#include "..\Common\Res\D3D11About.rc"
+#include "..\Common\Res\DX11Setup.rc"
+
+
+// Menus -------------------------------------------------------------------------------------------
+MENU_APP MENUEX DISCARDABLE
+BEGIN
+  POPUP "&File",            IDM_FILE,       MFT_STRING, MFS_ENABLED
+  BEGIN
+    MENUITEM "&Setup...",   IDM_FILE_SETUP, MFT_STRING, MFS_ENABLED
+    MENUITEM "",            -1,             MFT_SEPARATOR
+    MENUITEM "E&xit\tEsc",  IDM_FILE_EXIT,  MFT_STRING, MFS_ENABLED
+  END
+  POPUP "&View",            IDM_VIEW,       MFT_STRING, MFS_ENABLED
+  BEGIN
+    MENUITEM "&Shaded\tF2",                IDM_VIEW_SHADED,    MFT_STRING | MFT_RADIOCHECK, MFS_ENABLED
+    MENUITEM "&Exploded\tF2",              IDM_VIEW_EXPLODE,   MFT_STRING | MFT_RADIOCHECK, MFS_ENABLED | MFS_CHECKED
+    MENUITEM "&Wireframe (solid)\tF2",     IDM_VIEW_WIREFRAME, MFT_STRING | MFT_RADIOCHECK, MFS_ENABLED
+    MENUITEM "",                           -1,                 MFT_SEPARATOR
+    MENUITEM "&Normals\tF3",               IDM_VIEW_NORMALS,   MFT_STRING, MFS_ENABLED
+    MENUITEM "S&tars\tF4",                 IDM_VIEW_STARS,     MFT_STRING, MFS_ENABLED | MFS_CHECKED
+    MENUITEM "&Pause\tF5",                 IDM_VIEW_PAUSE,     MFT_STRING, MFS_ENABLED
+  END
+  POPUP "&Help",            IDM_HELP,       MFT_STRING, MFS_ENABLED
+  BEGIN
+    MENUITEM "&About...",   IDM_HELP_ABOUT, MFT_STRING, MFS_ENABLED
+  END
+END
+
+
+// Shaders, compiled at runtime --------------------------------------------------------------------
+SHADER RCDATA "DxGeometryDemo.hlsl"

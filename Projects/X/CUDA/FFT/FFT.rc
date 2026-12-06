@@ -1,0 +1,22 @@
+// ==================================================================================================
+// Title:      FFT.rc
+// Author:     G. Friedrich
+// Version:    See FFT.asm
+// Purpose:    ObjAsm CUDA FFT demo resources.
+// ==================================================================================================
+
+
+#include "Resource.h"               //Windows resource definitions
+#include "FFT_Shared.rc"     //Application shared definitions
+#include "VER\Version.rc"           //Application version definition
+#include "MFT\Manifest_Invoker.rc"  //Application manifest definition
+
+LANGUAGE LANG_NEUTRAL, SUBLANG_NEUTRAL
+
+
+// Icons -------------------------------------------------------------------------------------------
+ICON_APP  ICON DISCARDABLE "ICO\OA.ico"
+
+
+// PTX ---------------------------------------------------------------------------------------------
+FFT PTX "..\\Common\\Kernels\\FFT.ptx"

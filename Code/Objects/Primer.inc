@@ -1,0 +1,170 @@
+; ==================================================================================================
+; Title:      Primer.inc
+; Author:     G. Friedrich
+; Version:    C.1.1
+; Purpose:    ObjAsm support for the Primer base object.
+; Notes:      Version C.1.1, October 2022
+;               - ErrorSet and ErrorReport now return the error value.
+;               - Corrected a bug in ErrorReport.
+;             Version C.1.0, October 2017
+;               - Initial release.
+; ==================================================================================================
+
+
+; --------------------------------------------------------------------------------------------------
+; Object:     Primer
+; Purpose:    This object is at the top of the inheritance tree and defines the common properties
+;             for all descendant objects in the ObjAsm object library.
+; Notes:      The Done destructor MUST always be the first method in the virtual method table (VMT).
+
+Object Primer, PrimerID
+  VirtualMethod     Done                                ;Must be first virtual method!
+  VirtualMethod     Init,           POINTER             ;-> Owner object.
+  VirtualMethod     ErrorClear                          ;Reset dErrorCode
+  VirtualMethod     ErrorReport,    POINTER, DWORD      ;-> Calling object, ErrorCode
+  VirtualMethod     ErrorSet,       DWORD               ;ErrorCode
+
+  DefineVariable    pOwner,         POINTER,    NULL    ;-> Owner object
+  DefineVariable    dErrorCode,     DWORD,      OBJ_OK  ;No error
+  DefineVariable    pErrorCaller,   POINTER,    NULL    ;-> Object that calls ErrorReport
+ObjectEnd
+
+
+; ==================================================================================================
+
+if IMPLEMENT
+
+; --------------------------------------------------------------------------------------------------
+; Method:     Primer.Done
+; Purpose:    Minimal "Done" method.
+; Arguments:  None.
+; Return:     Nothing.
+; Notes:      Since this destructor may be called automatically when the object is disposed, it is
+;             not defined as abstract. This way, it is always present in the VMT in the first slot.
+
+Method Primer.Done
+MethodEnd
+
+; --------------------------------------------------------------------------------------------------
+; Method:     Primer.ErrorClear
+; Purpose:    Recursively calls ErrorClear until the instance that reported the error is reached.
+;             All dErrorCode(s) and pErrorCaller(s) are cleared.
+; Arguments:  None.
+; Return:     Nothing.
+
+Method Primer.ErrorClear, uses xsi
+  SetObject xsi
+  .if [xsi].pErrorCaller != NULL                        ;Stop recursion if caller = NULL
+    .if [xsi].pErrorCaller != xsi                       ;or if caller = pSelf
+      OCall [xsi].pErrorCaller::Primer.ErrorClear
+    .endif
+    m2z [xsi].pErrorCaller
+  .endif
+  mov [xsi].dErrorCode, OBJ_OK
+MethodEnd
+
+; --------------------------------------------------------------------------------------------------
+; Method:     Primer.ErrorReport
+; Purpose:    Error handling method. Sets dErrorCode and propagates the error by invoking the
+;             ErrorSet method of the owner object. The owner may clear the error using ErrorClear.
+; Arguments:  Arg1: -> Instance that invoked the procedure (may be NULL).
+;             Arg2: Error code.
+; Return:     eax = Error code.
+; Note:       The object that reports an error first must set pErrorCaller to pSelf or NULL!
+
+Method Primer.ErrorReport, uses xsi, pErrorCaller:POINTER, dErrorCode:DWORD
+  SetObject xsi
+  OCall xsi.ErrorSet, dErrorCode                        ;On return, eax = Error code
+  m2m [xsi].pErrorCaller, pErrorCaller, xcx
+  .if [xsi].pOwner != NULL
+    OCall [xsi].pOwner::Primer.ErrorReport, xsi, eax
+  .endif
+MethodEnd
+
+; --------------------------------------------------------------------------------------------------
+; Method:     Primer.ErrorSet
+; Purpose:    Sets the error code and takes no further action.
+; Arguments:  Arg1: Error code.
+; Return:     eax = Error code.
+; Note:       If DEBUGGING is enabled, this method outputs diagnostic information.
+
+if DEBUGGING
+
+Method Primer.ErrorSet, uses xbx xdi xsi, dErrorCode:DWORD
+  local Msg[1024]:CHR
+
+  SetObject xsi
+  m2m [xsi].dErrorCode, dErrorCode, eax
+  if TARGET_PLATFORM eq PLATFORM_WINDOWS
+    lea xbx, Msg
+    invoke GetObjectID, xsi
+    mov edi, eax
+
+    ; Output Object ID
+    invoke wsprintfA, xbx, $OfsCStrA("Object ID = %I32ut"), eax
+    invoke DbgOutTextA, xbx, DbgColorError, DbgColorBackground, DBG_EFFECT_NORMAL, \
+                        offset(szDbgObjErr)
+    mov eax, edi
+
+    ; Search the object name using the object ID (xax) and output it if found
+    mov xdi, pObjIDTableStart
+    xor ecx, ecx
+    .while ecx < dObjIDTableCount
+      .if [xdi] == eax
+        invoke wsprintfA, xbx, $OfsCStrA(" (%s)"), POINTER ptr [xdi + sizeof(DWORD)]
+        invoke DbgOutTextA, xbx, DbgColorComment, DbgColorBackground, DBG_EFFECT_NORMAL, \
+                            offset(szDbgObjErr)
+        .break
+      .endif
+      add xdi, sizeof(DWORD) + sizeof(POINTER)          ;Object type ID + PSTRING
+      inc ecx
+    .endw
+
+    ; Output the error code
+    invoke wsprintfA, xbx, $OfsCStrA(", Error Code = %I32ut"), [xsi].dErrorCode
+    invoke DbgOutTextA, xbx, DbgColorError, DbgColorBackground, DBG_EFFECT_NORMAL, \
+                        offset(szDbgObjErr)
+
+    ; Search for error code description and output it if found
+    mov xdi, pObjErrTableStart
+    xor ecx, ecx
+    mov eax, [xsi].dErrorCode
+    .while ecx < dObjErrTableCount
+      .if [xdi] == eax
+        invoke wsprintfA, xbx, $OfsCStrA(" (%s)"), POINTER ptr [xdi + sizeof(DWORD)]
+        invoke DbgOutTextA, xbx, DbgColorComment, DbgColorBackground, DBG_EFFECT_NORMAL, \
+                            offset(szDbgObjErr)
+        .break
+      .endif
+      add xdi, sizeof(DWORD) + sizeof(POINTER)          ;Error ID + PSTRING
+      inc ecx
+    .endw
+
+    invoke DbgOutTextA, offset(bCRLF), DbgColorForeground, DbgColorBackground, \
+                        DBG_EFFECT_NORMAL, offset(szDbgObjErr)
+  endif
+  mov eax, dErrorCode
+MethodEnd
+
+else
+
+Method Primer.ErrorSet,, dErrorCode:DWORD
+  SetObject xcx
+  mrm [xcx].dErrorCode, dErrorCode, eax
+MethodEnd
+
+endif
+
+; --------------------------------------------------------------------------------------------------
+; Method:     Primer.Init
+; Purpose:    Sets the owner of the object.
+; Arguments:  Arg1: -> Owner object.
+; Return:     Nothing.
+
+Method Primer.Init,, pOwner:POINTER
+  SetObject xcx
+  ?mov xdx, pOwner
+  mov [xcx].pOwner, xdx
+MethodEnd
+
+endif

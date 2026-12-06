@@ -1,0 +1,29 @@
+; ==================================================================================================
+; Title:      StrSizeA_AVX.asm
+; Author:     G. Friedrich
+; Version:    C.3.0
+; Notes:      Version C.1.0, October 2017
+;               - Initial release.
+;             Version C.2.0, May 2026
+;               - ~30% faster than C.1.0 on typical workloads.
+;             Version C.3.0, December 2026
+;               - Real AVX code (16 byte aligned blocks).
+; ==================================================================================================
+
+
+% include @Environ(OBJASM_PATH)\\Code\\OA_Setup32.inc
+TARGET_STR_TYPE = STR_TYPE_ANSI
+% include &ObjMemPath&ObjMemWin.cop
+TARGET_CPU_SIMD_FEATURES = CPU_FEATURE_SIMD_AVX
+
+ProcName textequ <StrSizeA_AVX>
+
+; --------------------------------------------------------------------------------------------------
+; Procedure:  StrSizeA_AVX
+; Purpose:    Determine the size of a ANSI string including the ZTC.
+; Arguments:  Arg1: -> ANSI string.
+; Return:     eax = String size in BYTEs including the zero terminating character.
+
+% include &ObjMemPath&Common\StrSize_AVX_TX.inc
+
+end

@@ -1,0 +1,27 @@
+{
+  "Identification":{
+    "Description":"Assembler Development Environment - Solution file",
+    "Version":"1.0"
+  },
+  "Solution":{
+    "Name":"Example08 Solution",
+    "Zoom":1024
+  },
+  "Groups":[
+    {
+      "Name":"Scripts",
+      "Expanded":false
+    },
+    {
+      "Name":"Tools",
+      "Expanded":false
+    }
+  ],
+  "Files":[],
+  "Projects":[
+    {
+      "FileName":".\\Example08.adeprj",
+      "Expanded":true
+    }
+  ]
+}

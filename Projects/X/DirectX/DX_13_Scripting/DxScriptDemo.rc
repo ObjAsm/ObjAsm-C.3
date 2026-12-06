@@ -1,0 +1,64 @@
+// ==================================================================================================
+// Title:      DxScriptDemo.rc
+// Author:     G. Friedrich
+// Version:    See DxScriptDemo.asm
+// Purpose:    ObjAsm Direct3D 11 demo 13 resources.
+// ==================================================================================================
+
+
+#include "Resource.h"               //Windows resource definitions
+#include "DxScriptDemo_Shared.rc"   //Application shared definitions
+#include "VER\Version.rc"           //Application version definition
+#include "MFT\Manifest_Invoker.rc"  //Application manifest definition
+
+LANGUAGE LANG_NEUTRAL, SUBLANG_NEUTRAL
+
+
+// Icons -------------------------------------------------------------------------------------------
+ICON_APP  ICON DISCARDABLE "..\Common\Res\DirectX.ico"
+
+
+// Dialogs -----------------------------------------------------------------------------------------
+#include "..\Common\Res\D3D11About.rc"
+#include "..\Common\Res\DX11Setup.rc"
+
+
+// Lua script window (modeless)
+DIALOG_SCRIPT DIALOGEX 0, 0, 340, 250
+CAPTION "Lua script"
+FONT 9, "Segoe UI", 0, 0
+STYLE DS_3DLOOK | WS_CAPTION | WS_SYSMENU | WS_POPUP
+EXSTYLE WS_EX_TOOLWINDOW | WS_EX_ACCEPTFILES
+BEGIN
+  CONTROL         "", IDC_RED_SCRIPT, "RichEdit20W", ES_MULTILINE | ES_AUTOVSCROLL | ES_AUTOHSCROLL | ES_WANTRETURN | ES_NOHIDESEL | WS_VSCROLL | WS_HSCROLL | WS_BORDER | WS_TABSTOP, 6, 6, 268, 140
+  CONTROL         "", IDC_RED_OUTPUT, "RichEdit20W", ES_MULTILINE | ES_AUTOVSCROLL | ES_READONLY | ES_NOHIDESEL | WS_VSCROLL | WS_BORDER | WS_TABSTOP, 6, 152, 268, 92
+  PUSHBUTTON      "&Load...", IDC_BTN_LOAD, 280, 6, 54, 16
+  PUSHBUTTON      "&Save...", IDC_BTN_SAVE, 280, 26, 54, 16
+  PUSHBUTTON      "&Run", IDC_BTN_RUN, 280, 62, 54, 16
+  PUSHBUTTON      "Sto&p", IDC_BTN_STOP, 280, 82, 54, 16, WS_DISABLED
+  PUSHBUTTON      "Close", IDCANCEL, 280, 228, 54, 16
+END
+
+
+// Menus -------------------------------------------------------------------------------------------
+MENU_APP MENUEX DISCARDABLE
+BEGIN
+  POPUP "&File",            IDM_FILE,       MFT_STRING, MFS_ENABLED
+  BEGIN
+    MENUITEM "&Setup...",   IDM_FILE_SETUP, MFT_STRING, MFS_ENABLED
+    MENUITEM "",            -1,             MFT_SEPARATOR
+    MENUITEM "E&xit\tEsc",  IDM_FILE_EXIT,  MFT_STRING, MFS_ENABLED
+  END
+  POPUP "&View",            IDM_VIEW,       MFT_STRING, MFS_ENABLED
+  BEGIN
+    MENUITEM "&Lua script", IDM_VIEW_SCRIPT, MFT_STRING, MFS_ENABLED
+  END
+  POPUP "&Help",            IDM_HELP,       MFT_STRING, MFS_ENABLED
+  BEGIN
+    MENUITEM "&About...",   IDM_HELP_ABOUT, MFT_STRING, MFS_ENABLED
+  END
+END
+
+
+// Shaders, compiled at runtime --------------------------------------------------------------------
+SHADER RCDATA "DxScriptDemo.hlsl"

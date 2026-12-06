@@ -1,0 +1,53 @@
+// ==================================================================================================
+// Title:      DxShadowDemo.rc
+// Author:     G. Friedrich
+// Version:    See DxShadowDemo.asm
+// Purpose:    ObjAsm Direct3D 11 demo 16 resources.
+// ==================================================================================================
+
+
+#include "Resource.h"               //Windows resource definitions
+#include "DxShadowDemo_Shared.rc"   //Application shared definitions
+#include "VER\Version.rc"           //Application version definition
+#include "MFT\Manifest_Invoker.rc"  //Application manifest definition
+
+LANGUAGE LANG_NEUTRAL, SUBLANG_NEUTRAL
+
+
+// Icons -------------------------------------------------------------------------------------------
+ICON_APP  ICON DISCARDABLE "..\Common\Res\DirectX.ico"
+
+
+// Dialogs -----------------------------------------------------------------------------------------
+#include "..\Common\Res\D3D11About.rc"
+#include "..\Common\Res\DX11Setup.rc"
+
+
+// Menus -------------------------------------------------------------------------------------------
+MENU_APP MENUEX DISCARDABLE
+BEGIN
+  POPUP "&File",            IDM_FILE,       MFT_STRING, MFS_ENABLED
+  BEGIN
+    MENUITEM "&Setup...",   IDM_FILE_SETUP, MFT_STRING, MFS_ENABLED
+    MENUITEM "",            -1,             MFT_SEPARATOR
+    MENUITEM "E&xit\tEsc",  IDM_FILE_EXIT,  MFT_STRING, MFS_ENABLED
+  END
+  POPUP "&View",            IDM_VIEW,       MFT_STRING, MFS_ENABLED
+  BEGIN
+    MENUITEM "&Hard shadows\tF2",       IDM_VIEW_HARD,    MFT_STRING | MFT_RADIOCHECK, MFS_ENABLED
+    MENUITEM "PCF &3 x 3\tF2",          IDM_VIEW_PCF3,    MFT_STRING | MFT_RADIOCHECK, MFS_ENABLED
+    MENUITEM "PCF &5 x 5\tF2",          IDM_VIEW_PCF5,    MFT_STRING | MFT_RADIOCHECK, MFS_ENABLED | MFS_CHECKED
+    MENUITEM "",                        -1,               MFT_SEPARATOR
+    MENUITEM "Show shadow &map\tF3",    IDM_VIEW_SHOWMAP, MFT_STRING, MFS_ENABLED | MFS_CHECKED
+    MENUITEM "Depth &bias\tF4",         IDM_VIEW_BIAS,    MFT_STRING, MFS_ENABLED | MFS_CHECKED
+    MENUITEM "&Pause\tF5",              IDM_VIEW_PAUSE,   MFT_STRING, MFS_ENABLED
+  END
+  POPUP "&Help",            IDM_HELP,       MFT_STRING, MFS_ENABLED
+  BEGIN
+    MENUITEM "&About...",   IDM_HELP_ABOUT, MFT_STRING, MFS_ENABLED
+  END
+END
+
+
+// Shaders, compiled at runtime --------------------------------------------------------------------
+SHADER RCDATA "DxShadowDemo.hlsl"

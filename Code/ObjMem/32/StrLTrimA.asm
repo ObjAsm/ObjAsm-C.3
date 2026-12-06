@@ -1,0 +1,50 @@
+; ==================================================================================================
+; Title:      StrLTrimA.asm
+; Author:     G. Friedrich
+; Version:    C.1.0
+; Notes:      Version C.1.0, October 2017
+;               - Initial release.
+; ==================================================================================================
+
+
+% include @Environ(OBJASM_PATH)\\Code\\OA_Setup32.inc
+% include &ObjMemPath&ObjMemWin.cop
+
+; --------------------------------------------------------------------------------------------------
+; Procedure:  StrLTrimA
+; Purpose:    Trim blank characters from the beginning of an ANSI string.
+; Arguments:  Arg1: -> Destination ANSI character buffer.
+;             Arg2: -> Source ANSI string.
+; Return:     Nothing.
+
+OPTION PROC:NONE
+
+.code
+align ALIGN_CODE
+StrLTrimA proc pBuffer:POINTER, pSrcStringA:POINTER
+  mov ecx, [esp + 8]                                    ;ecx -> SrcStringA
+@@1:
+  mov al, [ecx]
+  inc ecx
+  cmp al, ' '                                           ;Loop if space
+  je @@1
+  cmp al, 9                                             ;Loop if tab
+  je @@1
+  cmp al, 0                                             ;Return empty string if zero
+  jne @@2
+  mov edx, [esp + 4]                                    ;edx -> Buffer
+  mov [edx], al
+  ret 8
+align ALIGN_CODE
+@@2:
+  dec ecx
+  push ecx
+  invoke StrSizeA, ecx
+  pop ecx
+  invoke MemClone, POINTER ptr [esp + 12], ecx, eax
+  ret 8
+StrLTrimA endp
+
+OPTION PROC:DEFAULT
+
+end

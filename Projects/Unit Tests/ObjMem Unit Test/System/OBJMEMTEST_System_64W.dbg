@@ -1,0 +1,115 @@
+Test group: System, process, CPU and runtime
+GetSingletonHandleA test 1: Pass
+GetSingletonHandleA test 2: Pass
+GetSingletonHandleA test 3: Pass
+GetSingletonHandleW test 1: Pass
+GetSingletonHandleW test 2: Pass
+GetPrevInstanceA test 1: Pass
+GetPrevInstanceA test 2: Pass
+GetPrevInstanceA test 3: Pass
+GetPrevInstanceW test 1: Pass
+GetPrevInstanceW test 2: Pass
+WaitForProcess test 1: Pass
+WaitForProcess test 2: Pass
+WaitForProcess test 3: Pass
+IsProcessElevated test 1: Pass
+IsProcessElevated test 2: Pass
+IsProcessElevated test 3: Pass
+IsAdmin test 1: Pass
+IsAdmin test 2: Pass (not elevated, no constraint)
+GetWinVersion test 1: Pass
+GetWinVersion test 2: Pass
+GetWinVersion test 3: Pass
+GetWinVersion test 4: Pass
+GetWinVersion test 5: Pass
+IsWinNT test 1: Pass
+GetLogProcCount test 1: Pass
+GetLogProcCount test 2: Pass
+GetLogProcCount test 3: Pass
+GetLogProcCount test 4: Pass
+FindModuleByAddrA test 1: Pass
+FindModuleByAddrA test 2: Pass
+FindModuleByAddrA test 3: Pass
+FindModuleByAddrA test 4: Pass
+FindModuleByAddrA test 5: Pass
+FindModuleByAddrW test 1: Pass
+FindModuleByAddrW test 2: Pass
+FindModuleByAddrW test 3: Pass
+FindModuleByAddrW test 4: Pass
+ParseCmdLineArgs test 1: Pass
+ParseCmdLineArgs test 2: Pass
+ParseCmdLineArgs test 3: Pass
+ParseCmdLineArgs test 4: Pass
+ParseCmdLineArgs test 5: Pass
+ParseCmdLineArgs test 6: Pass
+ParseCmdLineArgs test 7: Pass
+ParseCmdLineArgs test 8: Pass
+GetOption test 1: Pass
+GetOption test 2: Pass
+GetOption test 3: Pass
+GetOption test 4: Pass
+GetOption test 5: Pass
+GetOption test 6: Pass
+GetOption test 7: Pass
+GetOption test 8: Pass
+GetOption test 9: Pass
+GetOption test 10: Pass
+GetOptions test 1: Pass
+GetOptions test 2: Pass
+GetOptions test 3: Pass
+GetOptions test 4: Pass
+GetOptions test 5: Pass
+QueryCpuidSupported test 1: Pass
+QueryCpuFeature test 1: Pass
+QueryCpuFeature test 2: Pass
+QueryCpuFeature test 3: Pass
+QueryCpuFeature test 4: Pass
+QueryCpuFeature test 5: Pass
+QueryCpuFeature test 6: Pass
+IsHardwareFeaturePresent test 1: Pass
+IsHardwareFeaturePresent test 2: Pass
+IsHardwareFeaturePresent test 3: Pass
+IsHardwareFeaturePresent test 4: Pass
+IsHardwareFeaturePresent test 5: Pass
+QueryCpuStruct test 1: Pass
+QueryCpuStruct test 2: Pass
+QueryCpuStruct test 3: Pass
+QueryCpuStruct test 4: Pass
+QueryCpuStruct test 5: Pass
+QueryCpuStruct test 6: Pass
+QueryCpuStruct test 7: Pass
+QueryCpuStruct test 8: Pass
+QueryCpuValue test 1: Pass
+QueryCpuValue test 2: Pass
+QueryCpuValue test 3: Pass
+QueryCpuValue test 4: Pass
+QueryCpuValue test 5: Pass
+QueryCpuValue test 6: Pass
+QueryCpuValue test 7: Pass
+QueryCpuVendorStrA test 1: Pass
+QueryCpuVendorStrA test 2: Pass
+QueryCpuVendorStrW test 1: Pass
+QueryCpuVendorStrW test 2: Pass
+QueryCpuBrandStrA test 1: Pass
+QueryCpuBrandStrA test 2: Pass
+QueryCpuBrandStrW test 1: Pass
+QueryCpuBrandStrW test 2: Pass
+QueryCpuHypervisorVendorStrA test 1: Pass
+QueryCpuHypervisorVendorStrA test 2: Pass
+QueryCpuHypervisorVendorStrW test 1: Pass
+QueryCpuHypervisorVendorStrW test 2: Pass
+_chkstk test 1: Pass
+_alloca_probe_8 test 1: Pass
+_alloca_probe_16 test 1: Pass
+SysShutdown: skipped - shuts down the system
+SysStandby: skipped - suspends the system
+SetPrivilegeTokenA: skipped - changes token privileges
+SetPrivilegeTokenW: skipped - changes token privileges
+DisableCPUSerialNumber: skipped - privileged CPU operation
+ActivatePrevInstanceA: skipped - activates foreign windows
+ActivatePrevInstanceW: skipped - activates foreign windows
+Test summary
+dTestPass = 102, Passed checks
+dTestFail = 0, Failed checks
+dTestSkip = 7, Skipped procedures
+RESULT: ALL PASSED

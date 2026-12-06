@@ -1,0 +1,48 @@
+; ==================================================================================================
+; Title:      GridViewControl.rc
+; Author:     G. Friedrich
+; Version:    See GridViewControl.asm
+; Purpose:    ObjAsm GridView Control Application resource file.
+; ==================================================================================================
+
+
+#include "Resource.h"               //Windows resource definitions
+#include "GridViewControl_Shared.rc"   //Application shared definitions
+#include "VER\Version.rc"           //Application version definition
+#include "MFT\Manifest_Invoker.rc"  //Application manifest definition
+
+LANGUAGE LANG_NEUTRAL, SUBLANG_NEUTRAL
+
+
+// Icons ------------------------------------------------------------------------------------------
+ICON_APP  ICON DISCARDABLE "ICO\OA.ico"
+
+
+// Dialogs ----------------------------------------------------------------------------------------
+#include "DLG\DialogAbout.rc"
+
+
+// Menus ------------------------------------------------------------------------------------------
+MENU_APP MENUEX DISCARDABLE
+BEGIN
+  POPUP "&File", 0, MFT_STRING,   MFS_ENABLED
+  BEGIN
+    MENUITEM "&Exit", IDM_EXIT,   MFT_STRING, MFS_ENABLED
+  END
+  POPUP "&Grid", 0, MFT_STRING,   MFS_ENABLED
+  BEGIN
+    MENUITEM "Add 10000 rows",      IDM_ADD_ROWS,   MFT_STRING, MFS_ENABLED
+    MENUITEM "Delete current row",  IDM_DELETE_ROW, MFT_STRING, MFS_ENABLED
+    MENUITEM "Delete all rows",     IDM_CLEAR,      MFT_STRING, MFS_ENABLED
+  END
+  POPUP "&Colors", 0, MFT_STRING, MFS_ENABLED
+  BEGIN
+    MENUITEM "&System", IDM_SCHEME_SYSTEM, MFT_STRING, MFS_ENABLED
+    MENUITEM "&Light",  IDM_SCHEME_LIGHT,  MFT_STRING, MFS_ENABLED
+    MENUITEM "&Dark",   IDM_SCHEME_DARK,   MFT_STRING, MFS_ENABLED
+  END
+  POPUP "&Help", 0, MFT_STRING,   MFS_ENABLED
+  BEGIN
+    MENUITEM "&About", IDM_ABOUT, MFT_STRING, MFS_ENABLED
+  END
+END

@@ -1,0 +1,47 @@
+Test group: GUID and COM
+GUID2StrA test 1: Pass
+GUID2StrA test 2: Pass
+GUID2StrA test 3: Pass
+GUID2StrW test 1: Pass
+GUID2StrW test 2: Pass
+GUID2StrW test 3: Pass
+GUID2BStr test 1: Pass
+GUID2BStr test 2: Pass
+GUID2BStr test 3: Pass
+IsGUIDEqual test 1: Pass
+IsGUIDEqual test 2: Pass
+IsGUIDEqual test 3: Pass
+IsGUIDEqual test 4: Pass
+IsGUIDEqual test 5: Pass
+IsGUIDEqual test 6: Pass
+IsGUIDEqual test 7: Pass
+IsGUIDEqual test 8: Pass
+ComPtrAssign test 1: Pass
+ComPtrAssign test 2: Pass
+ComPtrAssign test 3: Pass
+ComPtrAssign test 4: Pass
+ComPtrAssign test 5: Pass
+ComPtrAssign test 6: Pass
+ComPtrAssign test 7: Pass
+ComPtrAssign test 8: Pass
+ComPtrAssign test 9: Pass
+ComPtrAssign test 10: Pass
+ComGetErrStrA test 1: Pass
+ComGetErrStrA test 2: Pass
+ComGetErrStrA test 3: Pass
+ComGetErrStrA test 4: Pass
+ComGetErrStrA test 5: Pass
+ComGetErrStrA test 6: Pass
+ComGetErrStrA test 7: Pass
+ComGetErrStrW test 1: Pass
+ComGetErrStrW test 2: Pass
+ComGetErrStrW test 3: Pass
+ComGetErrStrW test 4: Pass
+ComGetErrStrW test 5: Pass
+ComEventsAdvice: skipped - requires a connectable COM object
+ComEventsUnadvice: skipped - requires a connectable COM object
+Test summary
+dTestPass = 39, Passed checks
+dTestFail = 0, Failed checks
+dTestSkip = 2, Skipped procedures
+RESULT: ALL PASSED

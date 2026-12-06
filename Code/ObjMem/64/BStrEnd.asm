@@ -1,0 +1,31 @@
+; ==================================================================================================
+; Title:      BStrEnd.asm
+; Author:     G. Friedrich
+; Version:    C.1.0
+; Notes:      Version C.1.0, October 2017
+;               - Initial release.
+; ==================================================================================================
+
+
+% include @Environ(OBJASM_PATH)\\Code\\OA_Setup64.inc
+% include &ObjMemPath&ObjMemWin.cop
+
+; --------------------------------------------------------------------------------------------------
+; Procedure:  BStrEnd
+; Purpose:    Get the address of the ZTC.
+; Arguments:  Arg1: -> Source BSTR.
+; Return:     rax -> ZTC.
+
+OPTION PROC:NONE
+
+.code
+align ALIGN_CODE
+BStrEnd proc pBStr:POINTER
+  mov eax, DWORD ptr [rcx - 4]                          ;Size of BSTR
+  add rax, rcx
+  ret
+BStrEnd endp
+
+OPTION PROC:DEFAULT
+
+end

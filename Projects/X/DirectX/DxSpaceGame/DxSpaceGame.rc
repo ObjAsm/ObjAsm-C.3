@@ -1,0 +1,70 @@
+// ==================================================================================================
+// Title:      DxSpaceGame.rc
+// Author:     G. Friedrich
+// Version:    See DxSpaceGame.asm
+// Purpose:    ObjAsm Direct3D 11 demo 21 resources.
+// ==================================================================================================
+
+
+#include "Resource.h"               //Windows resource definitions
+#include "DxSpaceGame_Shared.rc"    //Application shared definitions
+#include "VER\Version.rc"           //Application version definition
+#include "MFT\Manifest_Invoker.rc"  //Application manifest definition
+
+LANGUAGE LANG_NEUTRAL, SUBLANG_NEUTRAL
+
+
+// Icons -------------------------------------------------------------------------------------------
+ICON_APP  ICON DISCARDABLE "..\Common\Res\DirectX.ico"
+
+
+// Dialogs -----------------------------------------------------------------------------------------
+#include "..\Common\Res\D3D11About.rc"
+ABOUT_PICTURE PNG "Res/KestrelAbout.png"   // About picture, Blender render of Kestrel.x
+#include "..\Common\Res\DX11Setup.rc"
+
+
+// Menus -------------------------------------------------------------------------------------------
+MENU_APP MENUEX DISCARDABLE
+BEGIN
+  POPUP "&File",            IDM_FILE,       MFT_STRING, MFS_ENABLED
+  BEGIN
+    MENUITEM "&Setup...",   IDM_FILE_SETUP, MFT_STRING, MFS_ENABLED
+    MENUITEM "",            -1,             MFT_SEPARATOR
+    MENUITEM "E&xit\tEsc",  IDM_FILE_EXIT,  MFT_STRING, MFS_ENABLED
+  END
+  POPUP "&Game",            IDM_GAME,       MFT_STRING, MFS_ENABLED
+  BEGIN
+    MENUITEM "&New game\tEnter",          IDM_GAME_NEW,        MFT_STRING, MFS_ENABLED
+    MENUITEM "&Pause\tP",                 IDM_GAME_PAUSE,      MFT_STRING, MFS_ENABLED
+    MENUITEM "&Full screen\tF11",         IDM_GAME_FULL,       MFT_STRING, MFS_ENABLED
+    MENUITEM "",                          -1,                  MFT_SEPARATOR
+    POPUP "&Difficulty",                  IDM_DIFF,            MFT_STRING, MFS_ENABLED
+    BEGIN
+      MENUITEM "&Trainee (relaxed)\t1",    IDM_DIFF_0,          MFT_STRING | MFT_RADIOCHECK, MFS_ENABLED
+      MENUITEM "&Rookie (very easy)\t2",   IDM_DIFF_1,          MFT_STRING | MFT_RADIOCHECK, MFS_ENABLED
+      MENUITEM "&Cadet (easy)\t3",         IDM_DIFF_2,          MFT_STRING | MFT_RADIOCHECK, MFS_ENABLED
+      MENUITEM "&Pilot (normal)\t4",       IDM_DIFF_3,          MFT_STRING | MFT_RADIOCHECK, MFS_ENABLED | MFS_CHECKED
+      MENUITEM "&Ace (hard)\t5",           IDM_DIFF_4,          MFT_STRING | MFT_RADIOCHECK, MFS_ENABLED
+      MENUITEM "&Legend (insane)\t6",      IDM_DIFF_5,          MFT_STRING | MFT_RADIOCHECK, MFS_ENABLED
+    END
+    MENUITEM "",                          -1,                  MFT_SEPARATOR
+    MENUITEM "&Mouse steering\tM",        IDM_GAME_MOUSE,      MFT_STRING, MFS_ENABLED | MFS_CHECKED
+    MENUITEM "&Invert controller Y\tI",   IDM_GAME_INVERT,     MFT_STRING, MFS_ENABLED
+    MENUITEM "&Sound\tN",                 IDM_GAME_SOUND,      MFT_STRING, MFS_ENABLED | MFS_CHECKED
+  END
+  POPUP "&Help",            IDM_HELP,       MFT_STRING, MFS_ENABLED
+  BEGIN
+    MENUITEM "&About...",   IDM_HELP_ABOUT, MFT_STRING, MFS_ENABLED
+  END
+END
+
+
+// Shaders, compiled at runtime --------------------------------------------------------------------
+SHADER RCDATA "DxSpaceGame.hlsl"
+
+
+// Ship models, used when no .x file is found next to the EXE or in ObjAsm\Resources\X ---------
+KESTREL_X     RCDATA "../../../../Resources/X/Kestrel.x"
+VORRRAIDER_X  RCDATA "../../../../Resources/X/VorrRaider.x"
+VORRBASTION_X RCDATA "../../../../Resources/X/VorrBastion.x"

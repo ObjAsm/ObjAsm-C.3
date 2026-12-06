@@ -1,0 +1,189 @@
+Test group: GUI, window and graphics
+CenterForm test 1: Pass
+CenterForm test 2: Pass
+CenterForm test 3: Pass
+CenterForm test 4: Pass
+CenterForm test 5: Pass
+IsPntInRect test 1: Pass
+IsPntInRect test 2: Pass
+IsPntInRect test 3: Pass
+IsPntInRect test 4: Pass
+IsPntInRect test 5: Pass
+IsPntInRect test 6: Pass
+IsPntInRect test 7: Pass
+IsPntInRect test 8: Pass
+IsPntInRect test 9: Pass
+IsPntInRect test 10: Pass
+IsPntInRect test 11: Pass
+RGB24To16ColorIndex test 1: Pass
+GetDlgBaseUnits test 1: Pass
+GetDlgBaseUnits test 2: Pass
+AppsUseLightTheme test 1: Pass
+SystemUsesLightTheme test 1: Pass
+AreVisualStylesEnabled test 1: Pass
+GetRawClientRect test 1: Pass
+GetRawClientRect test 2: Pass
+GetRawClientRect test 3: Pass
+IsScrollBarVisible test 1: Pass
+IsScrollBarVisible test 2: Pass
+IsScrollBarVisible test 3: Pass
+IsScrollBarVisible test 4: Pass
+SetClientSize test 1: Pass
+SetClientSize test 2: Pass
+SetClientSize test 3: Pass
+MoveWindowVisible test 1: Pass
+MoveWindowVisible test 2: Pass
+MoveWindowVisible test 3: Pass
+MoveWindowVisible test 4: Pass
+MoveWindowVisible test 5: Pass
+GetBottomWindow test 1: Pass
+GetBottomWindow test 2: Pass
+SendChildrenMessage test 1: Pass
+SendChildrenMessage test 2: Pass
+SendChildrenMessage test 3: Pass
+SendChildMessage test 1: Pass
+SendChildMessage test 2: Pass
+WndFadeIn: skipped - always shows the window (ShowWindow)
+WndFadeOut test 1: Pass
+WndFadeOut test 2: Pass
+WndFadeOut test 3: Pass
+WndFadeOut test 4: Pass
+LoadCommonControls test 1: Pass
+DrawRoundedRect test 1: Pass
+DrawRoundedRect test 2: Pass
+DrawRoundedRect test 3: Pass
+DrawRoundedRect test 4: Pass
+DrawRoundedRect test 5: Pass
+DrawRoundedRect test 6: Pass
+DrawRoundedRect test 7: Pass
+DrawRoundedRect test 8: Pass
+DrawTransparentBitmap test 1: Pass
+DrawTransparentBitmap test 2: Pass
+DrawTransparentBitmap test 3: Pass
+DrawTransparentBitmap test 4: Pass
+DrawTransparentBitmap test 5: Pass
+DrawTransparentBitmap test 6: Pass
+DrawTransparentBitmap test 7: Pass
+DrawTransparentBitmap test 8: Pass
+Bmp2Rgn test 1: Pass
+Bmp2Rgn test 2: Pass
+Bmp2Rgn test 3: Pass
+Bmp2Rgn test 4: Pass
+Bmp2Rgn test 5: Pass
+Bmp2Rgn test 6: Pass
+Bmp2Rgn test 7: Pass
+Bmp2Rgn test 8: Pass
+Bmp2Rgn test 9: Pass
+Bmp2Rgn test 10: Pass
+Bmp2Rgn test 11: Pass
+CreateBitmapFromFileInMem test 1: Pass
+CreateBitmapFromFileInMem test 2: Pass
+CreateBitmapFromFileInMem test 3: Pass
+CreateBitmapFromFileInMem test 4: Pass
+CreateBitmapFromFileInMem test 5: Pass
+CreateBitmapFromFileInMem test 6: Pass
+LoadPngFromResourceA: skipped - needs a PNG resource in the executable
+LoadPngFromResourceW: skipped - needs a PNG resource in the executable
+CreateBitmapFromCompressedFileInRes: skipped - needs a compressed resource in the executable
+CreateIconFromCompressedFileInRes: skipped - needs a compressed resource in the executable
+CreateCursorFromCompressedFileInRes: skipped - needs a compressed resource in the executable
+MsgBoxA: skipped - interactive
+MsgBoxW: skipped - interactive
+SetMsgBoxThemes: skipped - links MsgBoxA.obj, needs the TextView object in the exe
+SetMsgBoxFlash: skipped - links MsgBoxA.obj, needs the TextView object in the exe
+WriteBitmapToFile and SaveBitmapAsFile
+1 bpp W: saved: Pass
+1 bpp W: file size: Pass
+1 bpp W: bfSize: Pass
+1 bpp W: bfOffBits: Pass
+1 bpp W: bfType: Pass
+1 bpp W: biSizeImage: Pass
+1 bpp W: biHeight: Pass
+1 bpp W: biBitCount: Pass
+1 bpp W: pixels: Pass
+4 bpp W: saved: Pass
+4 bpp W: file size: Pass
+4 bpp W: bfSize: Pass
+4 bpp W: bfOffBits: Pass
+4 bpp W: bfType: Pass
+4 bpp W: biSizeImage: Pass
+4 bpp W: biHeight: Pass
+4 bpp W: biBitCount: Pass
+4 bpp W: pixels: Pass
+8 bpp W: saved: Pass
+8 bpp W: file size: Pass
+8 bpp W: bfSize: Pass
+8 bpp W: bfOffBits: Pass
+8 bpp W: bfType: Pass
+8 bpp W: biSizeImage: Pass
+8 bpp W: biHeight: Pass
+8 bpp W: biBitCount: Pass
+8 bpp W: pixels: Pass
+16 bpp 555 W: saved: Pass
+16 bpp 555 W: file size: Pass
+16 bpp 555 W: bfSize: Pass
+16 bpp 555 W: bfOffBits: Pass
+16 bpp 555 W: bfType: Pass
+16 bpp 555 W: biSizeImage: Pass
+16 bpp 555 W: biHeight: Pass
+16 bpp 555 W: biBitCount: Pass
+16 bpp 555 W: pixels: Pass
+16 bpp 565 W: saved: Pass
+16 bpp 565 W: file size: Pass
+16 bpp 565 W: bfSize: Pass
+16 bpp 565 W: bfOffBits: Pass
+16 bpp 565 W: bfType: Pass
+16 bpp 565 W: biSizeImage: Pass
+16 bpp 565 W: biHeight: Pass
+16 bpp 565 W: biBitCount: Pass
+16 bpp 565 W: pixels: Pass
+24 bpp W: saved: Pass
+24 bpp W: file size: Pass
+24 bpp W: bfSize: Pass
+24 bpp W: bfOffBits: Pass
+24 bpp W: bfType: Pass
+24 bpp W: biSizeImage: Pass
+24 bpp W: biHeight: Pass
+24 bpp W: biBitCount: Pass
+24 bpp W: pixels: Pass
+32 bpp W: saved: Pass
+32 bpp W: file size: Pass
+32 bpp W: bfSize: Pass
+32 bpp W: bfOffBits: Pass
+32 bpp W: bfType: Pass
+32 bpp W: biSizeImage: Pass
+32 bpp W: biHeight: Pass
+32 bpp W: biBitCount: Pass
+32 bpp W: pixels: Pass
+8 bpp top-down A: saved: Pass
+8 bpp top-down A: file size: Pass
+8 bpp top-down A: bfSize: Pass
+8 bpp top-down A: bfOffBits: Pass
+8 bpp top-down A: bfType: Pass
+8 bpp top-down A: biSizeImage: Pass
+8 bpp top-down A: biHeight: Pass
+8 bpp top-down A: biBitCount: Pass
+8 bpp top-down A: pixels: Pass
+24 bpp top-down A: saved: Pass
+24 bpp top-down A: file size: Pass
+24 bpp top-down A: bfSize: Pass
+24 bpp top-down A: bfOffBits: Pass
+24 bpp top-down A: bfType: Pass
+24 bpp top-down A: biSizeImage: Pass
+24 bpp top-down A: biHeight: Pass
+24 bpp top-down A: biBitCount: Pass
+24 bpp top-down A: pixels: Pass
+Device dependent bitmap: saved: Pass
+Device dependent bitmap: pixels: Pass
+NULL bitmap: FALSE: Pass
+NULL bitmap: existing file unchanged: Pass
+Invalid file name: FALSE: Pass
+Read only file HANDLE: FALSE: Pass
+WriteBitmapToFile: TRUE: Pass
+WriteBitmapToFile: appended: Pass
+No GDI object leaks: Pass
+Test summary
+dTestPass = 172, Passed checks
+dTestFail = 0, Failed checks
+dTestSkip = 10, Skipped procedures
+RESULT: ALL PASSED

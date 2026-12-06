@@ -1,0 +1,39 @@
+; ==================================================================================================
+; Title:      Example01B.rc
+; Author:     G. Friedrich
+; Purpose:    Resource script for ObjAsm application Example01B.
+; Version:    See Example01B.asm
+;
+; Description:
+;   This file defines the resource entries used by the Example01B ObjAsm application.
+;   It is processed by the Resource Compiler (RC.EXE) to generate a .res file that
+;   becomes part of the final executable. The script provides the metadata, version
+;   information, and application icon required for proper identification within
+;   the Windows environment.
+;
+; ==================================================================================================
+
+
+#include "Resource.h"                 // Standard Windows resource definitions (IDs, macros)
+#include "Example01B_Shared.rc"          // Application-specific shared resource definitions
+#include "VER\Version.rc"             // Version information block (file version, product name, etc.)
+#include "MFT\Manifest_Invoker.rc"    // Application manifest (specifies OS compatibility, privileges)
+
+
+; Language ----------------------------------------------------------------------------------------
+; LANGUAGE determines how string tables and dialogs interpret character sets.
+; LANG_NEUTRAL and SUBLANG_NEUTRAL make the resource language-independent.
+
+LANGUAGE LANG_NEUTRAL, SUBLANG_NEUTRAL
+
+; Icons -------------------------------------------------------------------------------------------
+; Syntax:
+;    <ID>   ICON   [DISCARDABLE]   "filename.ico"
+;
+; Explanation:
+;   ICON_APP       Symbolic resource ID used in the application
+;   ICON           Resource type
+;   DISCARDABLE    Resource may be unloaded when not needed (legacy hint)
+;   "ICO\OA.ico"   Path to the icon file
+
+ICON_APP  ICON DISCARDABLE "ICO\OA.ico"

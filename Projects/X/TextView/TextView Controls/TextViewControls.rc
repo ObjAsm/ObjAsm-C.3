@@ -1,0 +1,53 @@
+; ==================================================================================================
+; Title:      TextViewControls.rc
+; Author:     G. Friedrich
+; Version:    See TextViewControls.asm
+; Purpose:    ObjAsm TextView Controls demo application resource file.
+; ==================================================================================================
+
+
+#include "Resource.h"                   //Windows resource definitions
+#include "TextViewControls_Shared.rc"   //Application shared definitions
+#include "VER\Version.rc"               //Application version definition
+#include "MFT\Manifest_Invoker.rc"      //Application manifest definition
+
+LANGUAGE LANG_NEUTRAL, SUBLANG_NEUTRAL
+
+
+// Icons ------------------------------------------------------------------------------------------
+ICON_APP  ICON DISCARDABLE "ICO\OA.ico"
+
+
+// Bitmaps ----------------------------------------------------------------------------------------
+;BMP_BACKGROUND  BITMAP "BMP\WndBkgnd.bmp"
+
+
+// Dialogs ----------------------------------------------------------------------------------------
+#include "DLG\DialogAbout.rc"
+
+// Fonts ------------------------------------------------------------------------------------------
+// Subset of Bootstrap Icons (MIT License, see Res\OAControls_LICENSE.txt), loaded with AddFontMemResourceEx
+FONT_CONTROLS  RCDATA  "Res\OAControls.ttf"
+// Subset of Cascadia Mono (SIL OFL 1.1, see Res\OAMono_LICENSE.txt)
+FONT_MONO      RCDATA  "Res\OAMono.ttf"
+// Subset of DejaVu Sans Mono (Bitstream Vera license, see Res\OABlocks_LICENSE.txt)
+FONT_BLOCKS    RCDATA  "Res\OABlocks.ttf"
+
+
+// Images -----------------------------------------------------------------------------------------
+;OA  IMAGE   DISCARDABLE   "res\OA_100x100.png"
+
+
+// Menus ------------------------------------------------------------------------------------------
+MENU_APP MENUEX DISCARDABLE
+BEGIN
+  POPUP "&File", 0, MFT_STRING,   MFS_ENABLED
+  BEGIN
+    MENUITEM "&Exit", IDM_EXIT,   MFT_STRING, MFS_ENABLED
+  END
+  POPUP "&Help", 0, MFT_STRING,   MFS_ENABLED
+  BEGIN
+    MENUITEM "&Help",  IDM_HELP,  MFT_STRING, MFS_ENABLED
+    MENUITEM "&About", IDM_ABOUT, MFT_STRING, MFS_ENABLED
+  END
+END

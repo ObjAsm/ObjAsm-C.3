@@ -1,0 +1,29 @@
+; ==================================================================================================
+; Title:      DeviceInfo_Shared.inc
+; Author:     G. Friedrich
+; Version:    See DeviceInfo.asm
+; Purpose:    ObjAsm CUDA device information demo.
+; ==================================================================================================
+
+
+;General information
+APP_TITLE                     textequ   <CUDA Device Information>
+ABOUT_TEXT                    textequ   <CUDA Device Information Demo>
+COPYRIGHT                     textequ   <G. Friedrich   December 2026>
+VER_FILEVERSION               equ       1,0,0,0
+VER_FILEVERSION_STR           textequ   <1.0>
+VER_PRODUCTVERSION            equ       1,0,0,0
+VER_PRODUCTVERSION_STR        textequ   <1.0>
+
+;Build information - updated automatically -
+BUILD_NUMBER                  equ       11
+BUILD_DATE_STR                textequ   <2026-12-06>
+BUILD_BITNESS                 equ       64
+BUILD_MODE                    equ       RLS
+
+;Dialog
+IDD_DLG_MAIN                  equ       1000
+IDC_EDT_INFO                  equ       1001
+
+BUILD_BIN_FORMAT              equ       EXE
+BUILD_BIN_SUFFIX_STR          textequ   <>

@@ -1,0 +1,260 @@
+; ==================================================================================================
+; Title:      SIMD_Math.inc
+; Author:     G. Friedrich
+; Version:    C.1.0
+; Purpose:    SIMD (MMX, SSE, SSE2, SSE3, AVX, AVX2, etc.) math macros.
+; Links:      http://softpixel.com/~cwright/programming/simd/
+; Notes:      Version C.1.0, October 2017
+;               - Initial release.
+; ==================================================================================================
+
+
+
+; --------------------------------------------------------------------------------------------------
+; Macro:      Vec4_SquareMagnitude_SSE
+; Purpose:    Calculate the squared magnitude of a VEC4.
+; Arguments:  Arg1: xmm register holding the VEC4.
+;             Arg2: xmm auxiliary register.
+; Notes:      Output = Arg1.
+
+Vec4_SquareMagnitude_SSE macro xSrcReg:req, xAuxReg:req
+  mulps xmm&xSrcReg, xmm&xSrcReg                        ;;Square vector elements
+  movaps xmm&xAuxReg, xmm&xSrcReg                       ;;Make a copy
+  shufps xmm&xSrcReg, xmm&xAuxReg, 01001110b            ;;First addition of elements using shuffle
+  addps xmm&xSrcReg, xmm&xAuxReg
+  movaps xmm&xAuxReg, xmm&xSrcReg                       ;;Make a copy
+  shufps xmm&xAuxReg, xmm&xAuxReg, 00010001b            ;;Second addition of elements using shuffle
+  addps xmm&xSrcReg, xmm&xAuxReg
+endm
+
+; --------------------------------------------------------------------------------------------------
+; Macro:      Vec4_Magnitude_SSE
+; Purpose:    Calculate the magnitude of a VEC4.
+; Arguments:  Arg1: xmm register holding the VEC4.
+;             Arg2: xmm auxiliary register.
+; Notes:      Output = Arg1.
+
+Vec4_Magnitude_SSE macro xSrcReg:req, xAuxReg:req
+  Vec4_SquareMagnitude_SSE xSrcReg, xAuxReg
+  sqrtps xmm&xSrcReg, xmm&xSrcReg                       ;;Get the square root
+endm
+
+; --------------------------------------------------------------------------------------------------
+; Macro:      Vec4_Normalize_SSE
+; Purpose:    Normalize a VEC4.
+; Arguments:  Arg1: xmm register holding the VEC4.
+;             Arg2..3: xmm auxiliary registers.
+; Notes:      Output = Arg1.
+; Link:       http://www.3dbuzz.com/vbforum/showthread.php?104753-HowTo-Inline-Assembly-amp-SSE-Vector-normalization-done-fast!
+
+Vec4_Normalize_SSE macro xSrcReg:req, xAuxReg1:req, xAuxReg2:req
+  movaps xmm&xAuxReg2, xmm&xSrcReg                      ;;Make a copy
+  Vec4_SquareMagnitude_SSE xSrcReg, xAuxReg1
+  rsqrtps xmm&xSrcReg, xmm&xSrcReg
+  mulps xmm&xSrcReg, xmm&xAuxReg2
+endm
+
+; --------------------------------------------------------------------------------------------------
+; Macro:      Vec4_CrossProduct_SSE
+; Purpose:    Calculate the cross product of 2 VEC4.
+; Arguments:  Arg1: xmm register holding the first VEC4.
+;             Arg2: xmm register holding the second VEC4.
+;             Arg3..4: xmm auxiliary registers.
+; Link:       http://neilkemp.us/src/sse_tutorial/sse_tutorial.html
+; Notes:      Output = Arg1.
+;             The w component of the result is undefined (cross product is 3D).
+;             Arg2 is preserved.
+;             Shuffle encoding: bits[7:6]=lane3 bits[5:4]=lane2 bits[3:2]=lane1 bits[1:0]=lane0
+;             0xC9 = 11 00 10 01b -> [w, x, z, y]  (src lanes: 3,0,2,1)
+;             0xD2 = 11 01 00 10b -> [w, y, x, z]  (src lanes: 3,1,0,2)
+
+Vec4_CrossProduct_SSE macro xSrcReg1:req, xSrcReg2:req, xAuxReg1:req, xAuxReg2:req
+  movaps xmm&xAuxReg1, xmm&xSrcReg1                     ;;Make a copy of vector a [ax, ay, az, aw]
+  movaps xmm&xAuxReg2, xmm&xSrcReg2                     ;;Make a copy of vector b [bx, by, bz, bw]
+
+  ;;--- Minuend: (a shuffled) * (b copy shuffled) ---
+  ;; xSrcReg1 -> [ay, az, ax, aw]   (0xC9 = 11 00 10 01b)
+  ;; xAuxReg2 -> [bz, bx, by, bw]   (0xD2 = 11 01 00 10b)
+  ;; product  -> [ay*bz, az*bx, ax*by, aw*bw]
+  shufps xmm&xSrcReg1, xmm&xSrcReg1, 11001001b          ;;[ay, az, ax, aw]
+  shufps xmm&xAuxReg2, xmm&xAuxReg2, 11010010b          ;;[bz, bx, by, bw]
+  mulps  xmm&xSrcReg1, xmm&xAuxReg2                     ;;[ay*bz, az*bx, ax*by, aw*bw]
+
+  ;;--- Subtrahend: (a copy shuffled) * (b copy shuffled) ---
+  ;; xAuxReg1 -> [az, ax, ay, aw]   (0xD2 = 11 01 00 10b)
+  ;; xAuxReg2 -> [by, bz, bx, bw]   (0xD2 applied again to [bz, bx, by, bw])
+  ;; product  -> [az*by, ax*bz, ay*bx, aw*bw]
+  shufps xmm&xAuxReg1, xmm&xAuxReg1, 11010010b          ;;[az, ax, ay, aw]
+  shufps xmm&xAuxReg2, xmm&xAuxReg2, 11010010b          ;;[by, bz, bx, bw]
+  mulps  xmm&xAuxReg1, xmm&xAuxReg2                     ;;[az*by, ax*bz, ay*bx, aw*bw]
+
+  ;;--- Result: minuend - subtrahend ---
+  ;; [ay*bz - az*by,  az*bx - ax*bz,  ax*by - ay*bx,  aw*bw - aw*bw]
+  ;;       cx                cy               cz             (undef)
+  subps  xmm&xSrcReg1, xmm&xAuxReg1                     ;;Cross product in lanes 0..2, lane 3 undef
+endm
+
+
+; --------------------------------------------------------------------------------------------------
+; Macro:      Vec4_DotProduct_SSE
+; Purpose:    Calculate the dot product of 2 VEC4.
+; Arguments:  Arg1: xmm register holding the first VEC4.
+;             Arg2: xmm register holding the second VEC4.
+;             Arg3: xmm auxiliary register.
+; Notes:      Output = Arg1.
+
+Vec4_DotProduct_SSE macro xSrcReg1:req, xSrcReg2:req, xAuxReg:req
+  mulps xmm&xSrcReg1, xmm&xSrcReg2
+  movaps xmm&xAuxReg, xmm&xSrcReg1
+  shufps xmm&xSrcReg1, xmm&xSrcReg1, 01001110b
+  addps xmm&xSrcReg1, xmm&xAuxReg
+  movaps xmm&xAuxReg, xmm&xSrcReg1                      ;;Copy of the partial sums
+  shufps xmm&xAuxReg, xmm&xAuxReg, 00010001b
+  addps xmm&xSrcReg1, xmm&xAuxReg
+endm
+
+; --------------------------------------------------------------------------------------------------
+; Macro:      Mat44_Load_A_SSE
+; Purpose:    Load a matrix from aligned memory to xmm registers.
+; Arguments:  Arg1: -> MAT44.
+;             Arg2..5: xmm registers that will receive the MAT44 rows.
+
+Mat44_Load_A_SSE macro SrcReg:req, xReg1:req, xReg2:req, xReg3:req, xReg4:req
+  movaps xmm&xReg1, [SrcReg]
+  movaps xmm&xReg2, [SrcReg + 010h]
+  movaps xmm&xReg3, [SrcReg + 020h]
+  movaps xmm&xReg4, [SrcReg + 030h]
+endm
+
+; --------------------------------------------------------------------------------------------------
+; Macro:      Mat44_Load_U_SSE
+; Purpose:    Load a matrix from unaligned memory to xmm registers.
+; Arguments:  Arg1: -> MAT44.
+;             Arg2..5: xmm registers that will receive the MAT44 rows.
+
+Mat44_Load_U_SSE macro SrcReg:req, xReg1:req, xReg2:req, xReg3:req, xReg4:req
+  movups xmm&xReg1, [SrcReg]
+  movups xmm&xReg2, [SrcReg + 010h]
+  movups xmm&xReg3, [SrcReg + 020h]
+  movups xmm&xReg4, [SrcReg + 030h]
+endm
+
+; --------------------------------------------------------------------------------------------------
+; Macro:      Mat44_Store_A_SSE
+; Purpose:    Store a matrix from xmm registers to aligned memory.
+; Arguments:  Arg1: -> destination MAT44.
+;             Arg2..5: xmm registers holding the MAT44 rows.
+
+Mat44_Store_A_SSE macro DstReg:req, xReg1:req, xReg2:req, xReg3:req, xReg4:req
+  movaps [DstReg], xmm&xReg1
+  movaps [DstReg + 010h], xmm&xReg2
+  movaps [DstReg + 020h], xmm&xReg3
+  movaps [DstReg + 030h], xmm&xReg4
+endm
+
+; --------------------------------------------------------------------------------------------------
+; Macro:      Mat44_Store_U_SSE
+; Purpose:    Store a matrix from xmm registers to unaligned memory.
+; Arguments:  Arg1: -> destination MAT44.
+;             Arg2..5: xmm registers holding the MAT44 rows.
+
+Mat44_Store_U_SSE macro DstReg:req, xReg1:req, xReg2:req, xReg3:req, xReg4:req
+  movups [DstReg], xmm&xReg1
+  movups [DstReg + 010h], xmm&xReg2
+  movups [DstReg + 020h], xmm&xReg3
+  movups [DstReg + 030h], xmm&xReg4
+endm
+
+; --------------------------------------------------------------------------------------------------
+; Macro:      Mat44_Transpose_SSE
+; Purpose:    Transpose the MAT44 loaded in xmm registers.
+; Arguments:  Arg1..4: xmm registers holding the MAT44 columns.
+;             Arg5: auxiliary xmm register.
+; Notes:      Output = Arg1..4 xmm registers holding the MAT44 rows.
+
+Mat44_Transpose_SSE macro xReg1:req, xReg2:req, xReg3:req, xReg4:req, xRegAux:req
+  movaps xmm&xRegAux, xmm&xReg3                         ;;xmm&xRegAux: c4 c3 c2 c1
+  punpckldq xmm&xReg3, xmm&xReg4                        ;;xmm&xReg3:   d2 c2 d1 c1
+  punpckhdq xmm&xRegAux, xmm&xReg4                      ;;xmm&xRegAux: d4 c4 d3 c3
+
+  movaps xmm&xReg4, xmm&xReg1                           ;;xmm&xReg4:   a4 a3 a2 a1
+  punpckldq xmm&xReg1, xmm&xReg2                        ;;xmm&xReg1:   b2 a2 b1 a1
+  punpckhdq xmm&xReg4, xmm&xReg2                        ;;xmm&xReg4:   b4 a4 b3 a3
+
+  movaps xmm&xReg2, xmm&xReg1                           ;;xmm&xReg2:   b2 a2 b1 a1
+  punpcklqdq xmm&xReg1, xmm&xReg3                       ;;xmm&xReg1:   d1 c1 b1 a1
+  punpckhqdq xmm&xReg2, xmm&xReg3                       ;;xmm&xReg2:   d2 c2 b2 a2
+
+  movaps xmm&xReg3, xmm&xReg4                           ;;xmm&xReg3:   b4 a4 b3 a3
+  punpckhqdq xmm&xReg4, xmm&xRegAux                     ;;xmm&xReg4:   d4 c4 b4 a4
+  punpcklqdq xmm&xReg3, xmm&xRegAux                     ;;xmm&xReg3:   d3 c3 b3 a3
+endm
+
+; --------------------------------------------------------------------------------------------------
+; Macro:      Mat44_Transpose_SSE_2
+; Purpose:    Transpose the MAT44 loaded in xmm registers.
+;             This code is somewhat slower as Mat44_Transpose_SSE but can be compiled with ML6.15
+; Arguments:  Arg1..4: xmm registers holding the MAT44 columns.
+;             Arg5..6: auxiliary xmm registers.
+; Notes:      Output = Arg1..4 xmm registers holding the MAT44 rows.
+
+Mat44_Transpose_SSE_2 macro xReg1:req, xReg2:req, xReg3:req, xReg4:req, xRegAux1:req, xRegAux2:req
+  movaps xmm&xRegAux1, xmm&xReg1
+  movaps xmm&xRegAux2, xmm&xReg3
+  shufps xmm&xReg1, xmm&xReg2, 01000100b
+  shufps xmm&xRegAux1, xmm&xReg2, 11101110b
+  shufps xmm&xReg3, xmm&xReg4, 01000100b
+  movaps xmm&xReg2, xmm&xReg1
+  shufps xmm&xRegAux2, xmm&xReg4, 11101110b
+  shufps xmm&xReg1, xmm&xReg3, 10001000b
+  movaps xmm&xReg4, xmm&xRegAux1
+  shufps xmm&xReg2, xmm&xReg3, 11011101b
+  movaps xmm&xReg3, xmm&xRegAux1
+  shufps xmm&xReg4, xmm&xRegAux2, 11011101b
+  shufps xmm&xReg3, xmm&xRegAux2, 10001000b
+endm
+
+; --------------------------------------------------------------------------------------------------
+; Macro:      Mat44_Mult_Vec4_SSE
+; Purpose:    Multiplication of MAT44 by VEC4
+; Arguments:  Arg1..4: xmm registers holding the MAT44 columns.
+;             Arg5: xmm register holding the input VEC4.
+;             Arg6..8: auxiliary xmm registers.
+; Notes:      Output = Arg5.
+
+Mat44_Mult_Vec4_SSE macro xCol1, xCol2, xCol3, xCol4, xVec, xAux1, xAux2, xAux3
+  movaps xmm&xAux1, xmm&xVec
+  movaps xmm&xAux2, xmm&xVec
+  movaps xmm&xAux3, xmm&xVec
+
+  shufps xmm&xVec,  xmm&xVec,  00000000b                ;;Broadcast x
+  shufps xmm&xAux1, xmm&xAux1, 01010101b                ;;Broadcast y
+  shufps xmm&xAux2, xmm&xAux2, 10101010b                ;;Broadcast z
+  shufps xmm&xAux3, xmm&xAux3, 11111111b                ;;Broadcast w
+
+  mulps xmm&xVec,  xmm&xCol1
+  mulps xmm&xAux1, xmm&xCol2
+  mulps xmm&xAux2, xmm&xCol3
+  mulps xmm&xAux3, xmm&xCol4
+
+  addps xmm&xVec, xmm&xAux1
+  addps xmm&xVec, xmm&xAux2
+  addps xmm&xVec, xmm&xAux3
+endm
+
+; --------------------------------------------------------------------------------------------------
+; Macro:      Real8ToXmm
+; Purpose:    Moves Real8 values to an xmm register
+; Arguments:  Arg1: Real8 value
+;             Arg2: Real8 value
+; Example:    movaps xmm15, XMMWORD ptr Real8ToXmm(1.0, -1.0)
+
+Real8ToXmm macro par1, par2
+  local xmmValue
+
+  .SegData
+    align 16
+    xmmValue dq par1, par2
+  .SegRestore
+  exitm <xmmValue>
+endm

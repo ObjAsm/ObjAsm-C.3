@@ -1,0 +1,50 @@
+; ==================================================================================================
+; Title:      MStrRTrim_TX.inc
+; Author:     G. Friedrich
+; Version:    C.1.0
+; Notes:      Version C.1.0, November 2026
+;               - Split from MStrProcs.inc C.1.4.
+;               - Bitness neutral code.
+;               - String type neutral code (ProcName is set by the including module).
+; ==================================================================================================
+
+
+; --------------------------------------------------------------------------------------------------
+; Procedure:  MStrRTrim
+; Purpose:    Get the right trimmed MStr of a given MStr.
+; Arguments:  Arg1: -> Source MStr.
+; Return:     xax -> New right trimmed MStr or NULL if failed.
+; Note:       Only spaces and TABs are trimmed. The source MStr is not modified.
+
+.code
+align ALIGN_CODE
+ProcName proc pSrcMStrPayload:PSTRING
+  $$ChrReg textequ $SubReg(eax, sizeof(CHR))
+
+if TARGET_BITNESS eq 32
+  mov edx, pSrcMStrPayload
+else
+  mov rdx, rcx
+endif
+  mov ecx, [xdx - MEMBLOCK_HEADER_SIZE].MemBlockHeader.dUsed
+  sub ecx, sizeof(CHR)                                  ;Exclude the ZTC
+  .if CARRY?
+    xor ecx, ecx
+  .endif
+  add xcx, xdx                                          ;xcx -> ZTC (end)
+@@:
+  cmp xcx, xdx
+  jbe @F                                                ;Start reached
+  mov $$ChrReg, [xcx - sizeof(CHR)]                     ;Previous char
+  .if $$ChrReg == ' ' || $$ChrReg == TAB
+    sub xcx, sizeof(CHR)
+    jmp @B
+  .endif
+@@:
+  sub xcx, xdx                                          ;ecx = trimmed byte count without ZTC
+  mov eax, ecx
+  add ecx, sizeof(CHR)                                  ;Minimal size with room for the ZTC
+  invoke MStrNewFromMem, ecx, xdx, eax
+  MStrAddZTC
+  ret
+ProcName endp

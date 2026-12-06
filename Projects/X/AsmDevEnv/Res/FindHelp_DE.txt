@@ -1,0 +1,150 @@
+SUCHEN UND ERSETZEN
+===================
+
+Suchen      Text oder regulärer Ausdruck, nach dem gesucht wird. Die Liste
+            enthält die letzten Einträge.
+Ersetzen    Text, der einen Treffer ersetzt. Mit "Use RegEx" kann er auf
+            Teile des Treffers verweisen (siehe unten).
+
+SCHALTFLÄCHEN
+-------------
+Find          Wählt den nächsten Treffer aus. Erneut drücken = weiter.
+Replace       Ersetzt den ausgewählten Treffer und wählt den nächsten aus.
+              Erst nach einem erfolgreichen Find möglich.
+Replace All   Ersetzt alle Treffer im Bereich. Jede Datei ist ein
+              Rückgängig-Schritt: Strg+Z stellt sie auf einmal wieder her.
+              Am Ende wird die Anzahl der Ersetzungen angezeigt.
+Help          Dieses Fenster.
+Cancel        Schliesst den Dialog (Esc).
+
+BEREICH (Scope)
+-------
+Current File    Der aktive Editor.
+Open Files      Alle offenen Editoren.
+Project Files   Alle Dateien des ausgewählten Projekts. Nicht geöffnete
+                Dateien werden unsichtbar geöffnet; geänderte bleiben
+                offen, damit sie gespeichert werden können.
+Solution Files  Alle Dateien der Projektmappe.
+All Files       Offene Editoren und alle Dateien der Projektmappe.
+
+OPTIONEN
+--------
+Match Case    Gross- und Kleinschreibung muss genau stimmen.
+Whole Word    Der Treffer muss ein ganzes Wort sein: kein Buchstabe, keine
+              Ziffer und kein "_" direkt davor oder danach.
+Use RegEx     Der Suchtext ist ein regulärer Ausdruck (PCRE2 10.49, Perl-Syntax).
+
+RICHTUNG (nur für die aktuelle Datei)
+--------
+Down    Vom Cursor (oder der Auswahl) bis zum Dateiende.
+Up      Vom Cursor (oder der Auswahl) bis zum Dateianfang.
+All     Die ganze Datei, ab der ersten Zeile.
+
+Die Suche geht vom Cursor aus weiter. Wird der Cursor zwischen zwei
+Suchen verschoben, beginnt die nächste Suche an der neuen Stelle.
+
+
+REGULÄRE AUSDRÜCKE
+==================
+Ein Treffer geht nie über mehrere Zeilen: "\n" wird nie gefunden.
+Leere Treffer (z.B. ein einzelnes "^") werden übersprungen.
+
+Zeichen
+  .         ein beliebiges Zeichen
+  \t        TAB
+  \x41      Zeichen mit dem Hex-Code 41 ("A")
+  \.  \\  \(  \[  \$  \^  \*  \+  \?  \|  \{
+            das Zeichen selbst (maskiert)
+
+Klassen
+  [abc]     a, b oder c               [^abc]   keines davon
+  [a-z]     ein Bereich               [0-9A-F] eine Hex-Ziffer
+  \d  \D    Ziffer / keine Ziffer
+  \w  \W    Wortzeichen (Buchstabe, Ziffer, _) / keines
+  \s  \S    Leerraum (Leerzeichen, TAB) / keiner
+
+Anker
+  ^         Zeilenanfang              $        Zeilenende
+  \b        Wortgrenze                \B       keine Wortgrenze
+
+Wiederholungen (gierig, mit ? genügsam: *? +? ??)
+  *         0 oder mehr               +        1 oder mehr
+  ?         0 oder 1                  {n}      genau n
+  {n,}      n oder mehr               {n,m}    n bis m
+
+Gruppen und Alternativen
+  (abc)     Gruppe, im Ersetzen als $1, $2, ... verfügbar
+  (?:abc)   Gruppe ohne Speicherung
+  a|b       a oder b
+  (?=abc)   gefolgt von abc           (?!abc)  nicht gefolgt von abc
+  (?<=abc)  nach abc                  (?<!abc) nicht nach abc
+  (?i)      ab hier ohne Gross-/Kleinschreibung
+
+Weiteres
+  \p{L}     ein Unicode-Buchstabe, \p{Lu} Grossbuchstabe, \P{L} kein Buchstabe
+  \x{20AC}  das Zeichen mit dem Hex-Code 20AC (€)
+  \Q...\E   der Text dazwischen, wörtlich genommen: \Q[xsi].\E
+  \1..\9    nochmals der Text von Gruppe 1..9 (im Suchtext)
+  (?<n>abc) benannte Gruppe, zählt auch als $1, $2, ...
+  (?>abc)   atomare Gruppe: kein Zurückgehen hinein
+  *+  ++    possessive Wiederholung: kein Zurückgehen
+
+ERSETZEN (mit "Use RegEx")
+  $0  \0    der ganze Treffer
+  $1..$9    Gruppe 1..9 (auch \1..\9)
+  $$        ein "$"
+  \t        TAB
+  \\        ein "\"
+
+BEISPIELE
+---------
+Suchen:   ^\s*Method\s+\w+\.\w+
+          alle Methodendefinitionen
+
+Suchen:   \b0[A-F][0-9A-F]*h\b
+          Hex-Zahlen, die eine führende 0 brauchen (z.B. 0FFh)
+
+Suchen:   ;\s*(TODO|FIXME)
+          TODO- und FIXME-Kommentare
+
+Suchen:   \s+$          Ersetzen: (leer)
+          entfernt Leerzeichen am Zeilenende (Replace All)
+
+Suchen:   mov\s+(\w+),\s*0\b
+Ersetzen: xor $1, $1
+          mov eax, 0  =>  xor eax, eax
+
+Suchen:   ^(\s*)DbgText\b
+Ersetzen: $1;DbgText
+          kommentiert alle DbgText-Zeilen aus, die Einrückung bleibt
+
+Suchen:   \b(\w+)\s+\1\b
+          ein doppeltes Wort, z.B. "mov mov"
+
+Suchen:   ^.{101,}
+          Zeilen mit mehr als 100 Zeichen
+
+Suchen:   "[^"]*"
+          Zeichenketten in Anführungszeichen
+
+Suchen:   [^\x00-\x7F]
+          Nicht-ASCII-Zeichen (Umlaute, Symbole, ...)
+
+Suchen:   ^[^;]*\bxax\b
+          Zeilen, die xax im Code verwenden (nicht nur im Kommentar)
+
+Suchen:   (?<=\[)\w+(?=\])
+          das Register oder der Name in [ ], z.B. xsi in [xsi]
+
+Suchen:   \Q[xsi].\E\w+
+          alle Zugriffe auf Elemente über [xsi]
+
+Suchen:   ^(\s*\w+)\s+equ\s+([^;\s]+)
+Ersetzen: $1 textequ <$2>
+          X equ 5  =>  X textequ <5>
+
+Suchen:   mov\s+(\w+),\s*(\w+)
+Ersetzen: mov $2, $1
+          vertauscht die beiden Operanden
+
+Tipp: Das Muster zuerst mit Find prüfen, dann Replace All verwenden.

@@ -1,0 +1,20 @@
+// ==================================================================================================
+// Title:      D3D11About.rc
+// Author:     G. Friedrich
+// Version:    See D3D11About.inc
+// Purpose:    About dialog template and logo of the ObjAsm Direct3D 11 demos (D3D11About.inc).
+//             Included by every demo .rc. The paths are relative to the demo folder.
+// ==================================================================================================
+
+
+#define IDD_D3D11_ABOUT 2900
+
+ICON_ABOUT  ICON DISCARDABLE "../Common/Res/DirectXLogo.ico"
+
+IDD_D3D11_ABOUT DIALOGEX DISCARDABLE  0, 0, 300, 215
+STYLE DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+FONT 9, "Segoe UI"
+CAPTION "About"
+BEGIN
+  DEFPUSHBUTTON "&OK", IDOK, 240, 194, 50, 15
+END

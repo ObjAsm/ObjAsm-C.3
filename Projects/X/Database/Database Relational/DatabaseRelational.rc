@@ -1,0 +1,89 @@
+// ==================================================================================================
+// Title:      DatabaseRelational.rc
+// Author:     G. Friedrich
+// Purpose:    Resource script for this ObjAsm application.
+// Version:    See DatabaseRelational.asm
+// ==================================================================================================
+
+
+#include "Resource.h"                                   // Windows resource definitions
+#include "DatabaseRelational_Shared.rc"                 // Application shared definitions
+#include "VER\Version.rc"                               // Application version definition
+#include "MFT\Manifest_Invoker.rc"                      // Application manifest definition
+
+LANGUAGE LANG_NEUTRAL, SUBLANG_NEUTRAL
+
+// Icons --------------------------------------------------------------------------------------------
+ICON_APP  ICON DISCARDABLE "ICO\OA.ico"
+
+// Main dialog --------------------------------------------------------------------------------------
+#define LV_STYLE  LVS_REPORT | LVS_SINGLESEL | LVS_SHOWSELALWAYS | WS_BORDER | WS_TABSTOP
+
+IDD_DLG_MAIN DIALOGEX 0, 0, 660, 422
+STYLE DS_CENTER | DS_SETFONT | WS_POPUP | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX | WS_VISIBLE
+CAPTION APP_TITLE
+FONT 9, "Segoe UI", 400, 0
+BEGIN
+  GROUPBOX        "Customers", -1, 4, 4, 214, 176
+  CONTROL         "", IDC_LV_CUST, "SysListView32", LV_STYLE, 10, 16, 202, 108
+  LTEXT           "Name", -1, 10, 130, 28, 8
+  EDITTEXT        IDC_EDT_CNAME, 40, 128, 172, 12, ES_AUTOHSCROLL
+  LTEXT           "Email", -1, 10, 146, 28, 8
+  EDITTEXT        IDC_EDT_CEMAIL, 40, 144, 172, 12, ES_AUTOHSCROLL
+  PUSHBUTTON      "Add customer", IDC_BTN_CADD, 10, 160, 98, 14
+  PUSHBUTTON      "Delete customer", IDC_BTN_CDEL, 114, 160, 98, 14
+
+  GROUPBOX        "Orders of the customer  (join CustOrders)", -1, 222, 4, 190, 176
+  CONTROL         "", IDC_LV_ORD, "SysListView32", LV_STYLE, 228, 16, 178, 124
+  LTEXT           "The amount of an order is the sum of its items.", -1, 228, 146, 178, 8
+  PUSHBUTTON      "New order", IDC_BTN_OADD, 228, 160, 86, 14
+  PUSHBUTTON      "Delete order", IDC_BTN_ODEL, 320, 160, 86, 14
+
+  GROUPBOX        "Items of the order  (join OrdItems + ProdItems)", -1, 416, 4, 240, 176
+  CONTROL         "", IDC_LV_ITEM, "SysListView32", LV_STYLE, 422, 16, 228, 108
+  LTEXT           "Product", -1, 422, 130, 32, 8
+  COMBOBOX        IDC_CBO_IPROD, 456, 128, 194, 120, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+  LTEXT           "Quantity", -1, 422, 146, 32, 8
+  EDITTEXT        IDC_EDT_IQTY, 456, 144, 40, 12, ES_NUMBER
+  PUSHBUTTON      "Add item", IDC_BTN_IADD, 422, 160, 111, 14
+  PUSHBUTTON      "Delete item", IDC_BTN_IDEL, 539, 160, 111, 14
+
+  GROUPBOX        "Products", -1, 4, 184, 214, 134
+  CONTROL         "", IDC_LV_PROD, "SysListView32", LV_STYLE, 10, 196, 202, 66
+  LTEXT           "Code", -1, 10, 268, 28, 8
+  EDITTEXT        IDC_EDT_PCODE, 40, 266, 50, 12, ES_AUTOHSCROLL | ES_UPPERCASE
+  LTEXT           "Price", -1, 102, 268, 22, 8
+  EDITTEXT        IDC_EDT_PPRICE, 126, 266, 40, 12, ES_NUMBER
+  LTEXT           "Name", -1, 10, 284, 28, 8
+  EDITTEXT        IDC_EDT_PNAME, 40, 282, 172, 12, ES_AUTOHSCROLL
+  PUSHBUTTON      "Add product", IDC_BTN_PADD, 10, 298, 64, 14
+  PUSHBUTTON      "Delete product", IDC_BTN_PDEL, 79, 298, 64, 14
+  PUSHBUTTON      "Change code", IDC_BTN_PCODE, 148, 298, 64, 14
+
+  GROUPBOX        "Transaction", -1, 222, 184, 190, 62
+  LTEXT           "", IDC_TXT_TX, 228, 196, 178, 24
+  PUSHBUTTON      "Begin", IDC_BTN_TBEGIN, 228, 224, 56, 14
+  PUSHBUTTON      "Commit", IDC_BTN_TCOMMIT, 289, 224, 56, 14
+  PUSHBUTTON      "Rollback", IDC_BTN_TROLLBACK, 350, 224, 56, 14
+
+  GROUPBOX        "Integrity", -1, 222, 250, 190, 68
+  LTEXT           "Try the operations that the keys and relations refuse, look for orphans or start again.", -1, 228, 262, 178, 16
+  PUSHBUTTON      "Refused operations", IDC_BTN_TESTS, 228, 280, 86, 14
+  PUSHBUTTON      "Validate relations", IDC_BTN_VALIDATE, 320, 280, 86, 14
+  PUSHBUTTON      "Reset sample data", IDC_BTN_RESET, 228, 298, 86, 14
+
+  GROUPBOX        "Schema", -1, 416, 184, 240, 134
+  LTEXT           "Customers (ID primary key, NAME, EMAIL unique index)", -1, 422, 196, 228, 9
+  LTEXT           "Products (CODE primary key, NAME, PRICE)", -1, 422, 205, 228, 9
+  LTEXT           "Orders (ID primary key, CUST_ID, AMOUNT)", -1, 422, 214, 228, 9
+  LTEXT           "OrderItems (ID primary key, ORDER_ID, PRODUCT, QTY)", -1, 422, 223, 228, 9
+  LTEXT           "CustOrders:  Orders.CUST_ID  ->  Customers.ID", -1, 422, 238, 228, 9
+  LTEXT           "on delete cascade, on update cascade", -1, 436, 247, 214, 9
+  LTEXT           "OrdItems:  OrderItems.ORDER_ID  ->  Orders.ID", -1, 422, 260, 228, 9
+  LTEXT           "on delete cascade, on update cascade", -1, 436, 269, 214, 9
+  LTEXT           "ProdItems:  OrderItems.PRODUCT  ->  Products.CODE", -1, 422, 282, 228, 9
+  LTEXT           "on delete restrict, on update cascade", -1, 436, 291, 214, 9
+
+  GROUPBOX        "Log", -1, 4, 322, 652, 96
+  LISTBOX         IDC_LST_LOG, 10, 334, 640, 80, LBS_NOINTEGRALHEIGHT | LBS_NOSEL | WS_VSCROLL | WS_BORDER
+END

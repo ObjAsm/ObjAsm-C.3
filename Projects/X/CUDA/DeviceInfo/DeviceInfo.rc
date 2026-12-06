@@ -1,0 +1,32 @@
+// ==================================================================================================
+// Title:      DeviceInfo.rc
+// Author:     G. Friedrich
+// Version:    See DeviceInfo.asm
+// Purpose:    ObjAsm CUDA device information demo resources.
+// ==================================================================================================
+
+
+#include "Resource.h"               //Windows resource definitions
+#include "DeviceInfo_Shared.rc"     //Application shared definitions
+#include "VER\Version.rc"           //Application version definition
+#include "MFT\Manifest_Invoker.rc"  //Application manifest definition
+
+LANGUAGE LANG_NEUTRAL, SUBLANG_NEUTRAL
+
+
+// Icons -------------------------------------------------------------------------------------------
+ICON_APP  ICON DISCARDABLE "ICO\OA.ico"
+
+
+// Dialogs -----------------------------------------------------------------------------------------
+IDD_DLG_MAIN DIALOGEX 0, 0, 340, 330
+STYLE DS_CENTER | DS_SETFONT | WS_POPUP | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX | WS_VISIBLE
+CAPTION "CUDA Device Information"
+FONT 9, "Consolas", 400, 0
+BEGIN
+  EDITTEXT IDC_EDT_INFO, 4, 4, 332, 322, ES_MULTILINE | ES_READONLY | ES_AUTOVSCROLL | WS_VSCROLL | WS_TABSTOP
+END
+
+
+// PTX ---------------------------------------------------------------------------------------------
+BASIC PTX "..\Common\Kernels\Basic.ptx"

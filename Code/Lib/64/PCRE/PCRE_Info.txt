@@ -1,0 +1,4 @@
+Version: 8.45 ANSI & WIDE (also 8.44 static libs kept)
+Target: x64, Win64, Release
+Files: PCRE845SA.lib / PCRE845SW.lib = static, PCRE845A / PCRE845W = DLL + import lib
+Source: https://www.pcre.org/

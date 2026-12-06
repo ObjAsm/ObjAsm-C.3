@@ -1,0 +1,31 @@
+Test group: OOP runtime
+GetObjectTemplate test 1: Pass
+GetObjectTemplate test 2: Pass
+GetObjectTemplate test 3: Pass
+GetObjectTemplate test 4: Pass
+GetObjectTemplate test 5: Pass
+GetObjectTemplate test 6: Pass
+GetObjectTemplate test 7: Pass
+GetObjectID test 1: Pass
+GetObjectID test 2: Pass
+GetObjectID test 3: Pass
+GetAncestorID test 1: Pass
+GetAncestorID test 2: Pass
+GetAncestorID test 3: Pass
+GetAncestorID test 4: Pass
+GetAncestorID test 5: Pass
+NewObjInst test 1: Pass
+NewObjInst test 2: Pass
+NewObjInst test 3: Pass
+NewObjInst test 4: Pass
+NewObjInst test 5: Pass
+NewObjInst test 6: Pass
+NewObjInst test 7: Pass
+NewObjInst test 8: Pass
+NewObjInst test 9: Pass
+NewObjInst_UEFI: skipped - UEFI only
+Test summary
+dTestPass = 24, Passed checks
+dTestFail = 0, Failed checks
+dTestSkip = 1, Skipped procedures
+RESULT: ALL PASSED

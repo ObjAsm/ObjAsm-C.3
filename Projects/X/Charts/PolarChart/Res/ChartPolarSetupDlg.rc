@@ -1,0 +1,146 @@
+// =================================================================================================
+// Title:      ChartPolarSetupDlg.rc
+// Purpose:    Dialog resources of ChartPolarSetup. The IDs are defined in ChartPolarSetup.inc.
+// Notes:      Version C.1.0, December 2026
+//               - First release.
+// =================================================================================================
+
+
+// Setup dialog ------------------------------------------------------------------------------------
+
+5500 DIALOGEX 0,0,274,234
+CAPTION "Polar Chart Setup"
+FONT 9,"Segoe UI",400,0
+STYLE 0x94C80890
+EXSTYLE 0x00010000
+BEGIN
+  CONTROL "ICON_OK|&OK",1,"IconButton",0x50010000,198,208,62,18,0x00000000
+  CONTROL "ICON_CANCEL|&Cancel",2,"IconButton",0x50010000,121,208,62,18,0x00000000
+  CONTROL "ICON_PREVIEW|&Preview",5501,"IconButton",0x50010000,10,208,62,18,0x00000000
+END
+
+// Plot tab ----------------------------------------------------------------------------------------
+
+5510 DIALOGEX 1,13,265,185
+FONT 9,"Segoe UI",400,0
+STYLE 0x40000410
+EXSTYLE 0x00010000
+BEGIN
+  CONTROL "Colors",-1,"Button",0x50000007,8,6,118,134,0x00000000
+  CONTROL "&Major grid",5511,"ColorButton",0x50010000,20,20,96,13,0x00000000
+  CONTROL "Mi&nor grid",5512,"ColorButton",0x50010000,20,39,96,13,0x00000000
+  CONTROL "Plot &area",5513,"ColorButton",0x50010000,20,58,96,13,0x00000000
+  CONTROL "Outer &ring",5514,"ColorButton",0x50010000,20,77,96,13,0x00000000
+  CONTROL "&Labels and titles",5515,"ColorButton",0x50010000,20,96,96,13,0x00000000
+  CONTROL "&Background",5516,"ColorButton",0x50010000,20,115,96,13,0x00000000
+  CONTROL "Display",-1,"Button",0x50000007,137,6,120,70,0x00000000
+  CONTROL "&Smooth lines",5520,"Button",0x50010003,149,21,100,10,0x00000000
+  CONTROL "Use &colors",5521,"Button",0x50010003,149,38,100,10,0x00000000
+  CONTROL "Show &data tooltips",5522,"Button",0x50010003,149,55,100,10,0x00000000
+  CONTROL "Mouse",-1,"Button",0x50000007,137,84,120,56,0x00000000
+  CONTROL "Drag ro&tates the plot",5523,"Button",0x50010003,149,99,100,10,0x00000000
+  CONTROL "Ctrl + drag &zooms the radius",5524,"Button",0x50010003,149,116,104,10,0x00000000
+END
+
+// Angle tab ---------------------------------------------------------------------------------------
+
+5530 DIALOGEX 1,13,265,185
+FONT 9,"Segoe UI",400,0
+STYLE 0x40000410
+EXSTYLE 0x00010000
+BEGIN
+  CONTROL "Orientation",-1,"Button",0x50000007,8,6,126,94,0x00000000
+  CONTROL "&Zero at:",-1,"Static",0x50000002,13,22,34,8,0x00000000
+  CONTROL "",5531,"ComboBox",0x50210003,51,20,44,90,0x00000000
+  CONTROL "",5532,"Edit",0x50010082,98,20,30,13,0x00000200
+  CONTROL "&Rotation:",-1,"Static",0x50000002,13,41,34,8,0x00000000
+  CONTROL "",5533,"Edit",0x50010082,51,39,44,13,0x00000200
+  CONTROL "R&eset",5534,"Button",0x50010000,98,38,30,14,0x00000000
+  CONTROL "&Counterclockwise",5535,"Button",0x50030009,51,62,78,10,0x00000000
+  CONTROL "C&lockwise",5536,"Button",0x50000009,51,77,78,10,0x00000000
+  CONTROL "Angle data",-1,"Button",0x50020007,143,6,114,38,0x00000000
+  CONTROL "&Degrees",5537,"Button",0x50030009,152,22,44,10,0x00000000
+  CONTROL "R&adians",5538,"Button",0x50000009,204,22,44,10,0x00000000
+  CONTROL "Sectors",-1,"Button",0x50020007,143,48,114,52,0x00000000
+  CONTROL "&Size:",-1,"Static",0x50000002,147,63,40,8,0x00000000
+  CONTROL "",5539,"ComboBox",0x50210003,191,61,60,110,0x00000000
+  CONTROL "D&ivided in:",-1,"Static",0x50000002,147,81,40,8,0x00000000
+  CONTROL "",5540,"ComboBox",0x50210003,191,79,60,110,0x00000000
+  CONTROL "Show",-1,"Button",0x50000007,8,104,249,28,0x00000000
+  CONTROL "&Major spokes",5541,"Button",0x50010003,18,116,58,10,0x00000000
+  CONTROL "Mi&nor spokes",5542,"Button",0x50010003,82,116,58,10,0x00000000
+  CONTROL "La&bels",5543,"Button",0x50010003,148,116,46,10,0x00000000
+  CONTROL "&Title",5544,"Button",0x50010003,204,116,46,10,0x00000000
+  CONTROL "Descri&ption:",-1,"Static",0x50000002,8,144,43,8,0x00000000
+  CONTROL "",5545,"Edit",0x50010080,56,142,201,13,0x00000200
+  CONTROL "&Unit:",-1,"Static",0x50000002,8,162,43,8,0x00000000
+  CONTROL "",5546,"Edit",0x50010080,56,160,67,13,0x00000200
+END
+
+// Radius tab --------------------------------------------------------------------------------------
+
+5560 DIALOGEX 1,13,265,185
+FONT 9,"Segoe UI",400,0
+STYLE 0x40000410
+EXSTYLE 0x00010000
+BEGIN
+  CONTROL "Range",-1,"Button",0x50000007,8,6,120,58,0x00000000
+  CONTROL "&Outer ring:",-1,"Static",0x50000002,11,22,38,8,0x00000000
+  CONTROL "",5564,"Edit",0x50010082,52,20,42,13,0x00000200
+  CONTROL "&Auto",5563,"Button",0x50010003,99,22,26,10,0x00000000
+  CONTROL "&Center:",-1,"Static",0x50000002,11,42,38,8,0x00000000
+  CONTROL "",5562,"Edit",0x50010082,52,40,42,13,0x00000200
+  CONTROL "A&uto",5561,"Button",0x50010003,99,42,26,10,0x00000000
+  CONTROL "Rings",-1,"Button",0x50000007,137,6,120,58,0x00000000
+  CONTROL "&Distance:",-1,"Static",0x50000002,140,22,38,8,0x00000000
+  CONTROL "",5566,"Edit",0x50010082,181,20,42,13,0x00000200
+  CONTROL "Aut&o",5565,"Button",0x50010003,228,22,26,10,0x00000000
+  CONTROL "D&ivided in:",-1,"Static",0x50000002,140,42,38,8,0x00000000
+  CONTROL "",5567,"ComboBox",0x50210003,181,40,70,110,0x00000000
+  CONTROL "Values below the center value are drawn at the center.",-1,"Static",0x50000000,10,72,246,10,0x00000000
+  CONTROL "Show",-1,"Button",0x50000007,8,104,249,28,0x00000000
+  CONTROL "&Major rings",5571,"Button",0x50010003,18,116,58,10,0x00000000
+  CONTROL "Mi&nor rings",5572,"Button",0x50010003,82,116,58,10,0x00000000
+  CONTROL "La&bels",5573,"Button",0x50010003,148,116,46,10,0x00000000
+  CONTROL "&Title",5574,"Button",0x50010003,204,116,46,10,0x00000000
+  CONTROL "Descri&ption:",-1,"Static",0x50000002,8,144,43,8,0x00000000
+  CONTROL "",5575,"Edit",0x50010080,56,142,201,13,0x00000200
+  CONTROL "Unit:",-1,"Static",0x50000002,8,162,43,8,0x00000000
+  CONTROL "",5576,"Edit",0x50010080,56,160,67,13,0x00000200
+END
+
+// Series tab --------------------------------------------------------------------------------------
+
+5580 DIALOGEX 1,13,265,185
+FONT 9,"Segoe UI",400,0
+STYLE 0x40000410
+EXSTYLE 0x00010000
+BEGIN
+  CONTROL "&Series:",-1,"Static",0x50000002,8,10,43,8,0x00000000
+  CONTROL "",5581,"ComboBox",0x50210003,56,8,201,120,0x00000000
+  CONTROL "&Name:",-1,"Static",0x50000002,8,30,43,8,0x00000000
+  CONTROL "",5582,"Edit",0x50010080,56,28,201,13,0x00000200
+  CONTROL "&Description:",-1,"Static",0x50000002,8,47,43,8,0x00000000
+  CONTROL "",5583,"Edit",0x50010080,56,45,201,13,0x00000200
+  CONTROL "Line",-1,"Button",0x50000007,8,64,114,114,0x00000000
+  CONTROL "&Visible",5584,"Button",0x50010003,18,78,90,10,0x00000000
+  CONTROL "&Closed curve",5585,"Button",0x50010003,18,93,90,10,0x00000000
+  CONTROL "Co&lor",5586,"ColorButton",0x50010000,18,108,60,13,0x00000000
+  CONTROL "&Width:",-1,"Static",0x50000002,12,129,28,8,0x00000000
+  CONTROL "",5587,"Edit",0x50012080,44,127,36,13,0x00000200
+  CONTROL "",5588,"msctls_updown32",0x500001B6,71,127,9,13,0x00000000
+  CONTROL "S&tyle:",-1,"Static",0x50000002,12,148,28,8,0x00000000
+  CONTROL "",5589,"ComboBox",0x50210003,44,146,70,90,0x00000000
+  CONTROL "Markers",-1,"Button",0x50000007,131,64,126,114,0x00000000
+  CONTROL "V&isible",5590,"Button",0x50010003,141,78,90,10,0x00000000
+  CONTROL "&Fill",5591,"ColorButton",0x50010000,141,92,50,13,0x00000000
+  CONTROL "&Border",5592,"ColorButton",0x50010000,196,92,56,13,0x00000000
+  CONTROL "Si&ze:",-1,"Static",0x50000002,135,112,40,8,0x00000000
+  CONTROL "",5593,"Edit",0x50012080,179,110,36,13,0x00000200
+  CONTROL "",5594,"msctls_updown32",0x500001B6,206,110,9,13,0x00000000
+  CONTROL "S&hape:",-1,"Static",0x50000002,135,130,40,8,0x00000000
+  CONTROL "",5595,"ComboBox",0x50210003,179,128,72,120,0x00000000
+  CONTROL "B&order width:",-1,"Static",0x50000002,133,150,42,8,0x00000000
+  CONTROL "",5596,"Edit",0x50012080,179,148,36,13,0x00000200
+  CONTROL "",5597,"msctls_updown32",0x500001B6,206,148,9,13,0x00000000
+END

@@ -1,0 +1,155 @@
+Test group: Extended-precision integer arithmetic
+uoShl test 1: Pass
+uoShl test 2: Pass
+uoShl test 3: Pass
+uoShl test 4: Pass
+uoShl test 5: Pass
+uoShl test 6: Pass
+soShl test 1: Pass
+soShl test 2: Pass
+soShl test 3: Pass
+soShl test 4: Pass
+soShl test 5: Pass
+soShl test 6: Pass
+uoShr test 1: Pass
+uoShr test 2: Pass
+uoShr test 3: Pass
+uoShr test 4: Pass
+uoShr test 5: Pass
+uoShr test 6: Pass
+soShr test 1: Pass
+soShr test 2: Pass
+soShr test 3: Pass
+soShr test 4: Pass
+soShr test 5: Pass
+soShr test 6: Pass
+soShr test 7: Pass
+soShr test 8: Pass
+uoooMul test 1: Pass
+uoooMul test 2: Pass
+uoooMul test 3: Pass
+uoooMul test 4: Pass
+uoooMul test 5: Pass
+uoooMul test 6: Pass
+soooMul test 1: Pass
+soooMul test 2: Pass
+soooMul test 3: Pass
+soooMul test 4: Pass
+uoooDiv test 1: Pass
+uoooDiv test 2: Pass
+uoooDiv test 3: Pass
+uoooDiv test 4: Pass
+uoooDiv test 5: Pass
+uoooDiv test 6: Pass
+uoooDivRem test 1: Pass
+uoooDivRem test 2: Pass
+uoooDivRem test 3: Pass
+uoooDivRem test 4: Pass
+uoooDivRem test 5: Pass
+uoooDivRem test 6: Pass
+uoooDivRem test 7: Pass
+uoooDivRem test 8: Pass
+uoooDivRem test 9: Pass
+uoooDivRem test 10: Pass
+uoooRem test 1: Pass
+uoooRem test 2: Pass
+uoooRem test 3: Pass
+uoooRem test 4: Pass
+soooDiv test 1: Pass
+soooDiv test 2: Pass
+soooDiv test 3: Pass
+soooDiv test 4: Pass
+soooDiv test 5: Pass
+soooDiv test 6: Pass
+soooDiv test 7: Pass
+soooDivRem test 1: Pass
+soooDivRem test 2: Pass
+soooDivRem test 3: Pass
+soooDivRem test 4: Pass
+soooDivRem test 5: Pass
+soooDivRem test 6: Pass
+soooDivRem test 7: Pass
+soooDivRem test 8: Pass
+soooDivRem test 9: Pass
+soooDivRem test 10: Pass
+soooRem test 1: Pass
+soooRem test 2: Pass
+soooRem test 3: Pass
+soooRem test 4: Pass
+uyooMul test 1: Pass
+uyooMul test 2: Pass
+uyooMul test 3: Pass
+uyooMul test 4: Pass
+syooMul test 1: Pass
+syooMul test 2: Pass
+syooMul test 3: Pass
+syooMul test 4: Pass
+syooMul test 5: Pass
+syooMul test 6: Pass
+uoyoDivRem test 1: Pass
+uoyoDivRem test 2: Pass
+uoyoDivRem test 3: Pass
+uoyoDivRem test 4: Pass
+uoyoDivRem test 5: Pass
+uoyoDivRem test 6: Pass
+uoyoDivRem test 7: Pass
+uoyoDivRem test 8: Pass
+uoyoDivRem test 9: Pass
+uoyoDivRem test 10: Pass
+uoyoDivRem test 11: Pass
+uoyoDivRem test 12: Pass
+uoyoDivRem test 13: Pass
+uoyoDivRem test 14: Pass
+uoyoDivRem test 15: Pass
+uoyoDivRem test 16: Pass
+uoyoDivRem test 17: Pass
+uoyoDivRem test 18: Pass
+uoyoDivRem test 19: Pass
+uoyoDivRem test 20: Pass
+uoyoDivRem test 21: Pass
+uoyoDivRem test 22: Pass
+uoyoDivRem test 23: Pass
+soyoDivRem test 1: Pass
+soyoDivRem test 2: Pass
+soyoDivRem test 3: Pass
+soyoDivRem test 4: Pass
+soyoDivRem test 5: Pass
+soyoDivRem test 6: Pass
+soyoDivRem test 7: Pass
+soyoDivRem test 8: Pass
+soyoDivRem test 9: Pass
+soyoDivRem test 10: Pass
+soyoDivRem test 11: Pass
+soyoDivRem test 12: Pass
+soyoDivRem test 13: Pass
+soyoDivRem test 14: Pass
+soyoDivRem test 15: Pass
+soyoDivRem test 16: Pass
+MulDiv64 test 1: Pass
+MulDiv64 test 2: Pass
+MulDiv64 test 3: Pass
+MulDiv64 test 4: Pass
+MulDiv64 test 5: Pass
+sqqqDiv test 1: Pass
+sqqqDiv test 2: Pass
+sqqqMul test 1: Pass
+sqqqMul test 2: Pass
+sqqqDivRem: skipped - 32-bit only
+sqqqRem: skipped - 32-bit only
+soqqMul: skipped - 32-bit only
+sqoqDivRem: skipped - 32-bit only
+sqShl: skipped - 32-bit only
+sqShr: skipped - 32-bit only
+uqqqDiv: skipped - 32-bit only
+uqqqDivRem: skipped - 32-bit only
+uqqqMul: skipped - 32-bit only
+uqqqRem: skipped - 32-bit only
+uoqqMul: skipped - 32-bit only
+uqoqDivRem: skipped - 32-bit only
+uqShl: skipped - 32-bit only
+uqShr: skipped - 32-bit only
+Test summary
+dTestPass = 135, Passed checks
+dTestFail = 0, Failed checks
+dTestSkip = 14, Skipped procedures
+RESULT: ALL PASSED

@@ -1,0 +1,20 @@
+[96mBuilding DxSetup project ...[0m
+
+  Platform:       [93mWINDOWS[0m
+  User Interface: [93mGUI[0m
+  Binary Format:  [93mEXE[0m
+  Bitness:        [93m64[0m
+  OOP support:    [93mENABLED[0m
+  String Type:    [93mWIDE[0m
+  Mode:           [93mRELEASE[0m
+
+BuildInfo is processing DxSetup_Shared.inc ...
+find: '/V': No such file or directory
+find: '/N': No such file or directory
+find: '': No such file or directory
+BuildInfo failed processing DxSetup_Shared.inc ...
+
+[97;101m *************************************** [0m
+[97;101m **************** ERROR **************** [0m
+[97;101m *************************************** [0m
+

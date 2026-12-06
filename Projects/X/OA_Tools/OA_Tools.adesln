@@ -1,0 +1,16 @@
+{
+  "Identification":{
+    "Description":"Assembler Development Environment - Solution file",
+    "Version":"1.0"
+  },
+  "Solution":{
+    "Name":"OA_Tools Project",
+    "Zoom":1024
+  },
+  "Projects":[
+    {
+      "FileName":"$(ObjAsmDir)\\Projects\\X\\OA_Tools\\OA_Tools.adeprj",
+      "Expanded":true
+    }
+  ]
+}

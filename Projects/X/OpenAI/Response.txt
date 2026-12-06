@@ -1,0 +1,2 @@
+cPrompt = Write a one-sentence bedtime story about a unicorn.
+xax -> As the moon yawned, a silver-maned unicorn tucked the night around the world like a blanket, sprinkling quiet sparkles over every pillow until even the stars fell asleep.
