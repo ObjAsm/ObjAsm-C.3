@@ -138,7 +138,8 @@ R8_MIN  equ <-R8_MAX>                                   ;0FFEFFFFFFFFFFFFFh
 R8_NAN  equ <07FF8000000000000h>                        ;07FF8000000000000h
 R10_MAX equ <+1.189731495357231765e+4932>               ;07FFEFFFFFFFFFFFFFFFFh
 R10_MIN equ <-R10_MAX>                                  ;0FFFEFFFFFFFFFFFFFFFFh
-r10_NAN equ <07FF80000000000000000h>                    ;07FF80000000000000000h
+R10_NAN equ <07FFFC000000000000000h>                    ;07FFFC000000000000000h (quiet NaN)
+r10_NAN equ <R10_NAN>                                   ;Old name
 
 ; --------------------------------------------------------------------------------------------------
 ; Macro:      fildReg
@@ -181,7 +182,12 @@ fistReg macro RegName:req
     ??RegSize = type(RegName)
     sub xsp, @WordSize
     if ??RegSize eq @WordSize
-      fist XWORD ptr [xsp]
+      if @WordSize eq 8
+        fld st(0)                                       ;;fist has no QWORD form
+        fistp QWORD ptr [xsp]
+      else
+        fist DWORD ptr [xsp]
+      endif
       pop RegName
     else
       if ??RegSize eq 8
@@ -593,7 +599,11 @@ endm
 ; Note:       st5, st6 and st7 must be empty.
 
 fRound macro Decimals:=<0>
-  push XWORD ptr Decimals                               ;;Store number of decimals
+  if (opattr(Decimals)) and OAT_IMMEDIATE
+    push Decimals                                       ;;Store number of decimals
+  else
+    push XWORD ptr Decimals                             ;;Store number of decimals
+  endif
   fild XWORD ptr [xsp]                                  ;;Load Decimals
   add xsp, @WordSize                                    ;;Restore stack
   fExpT                                                 ;;Compute 10^x

@@ -93,28 +93,28 @@ endm
 ;             Arg4: Optional auxiliar register
 
 CDLL_InsertFirst macro CtlReg:req, NewReg:req, AuxReg1:=<xdx>, AuxReg2:=<>
-  .if [CtlReg].pFirstMember == NULL
+  .if [CtlReg].CDLL_CONTROL.pFirstMember == NULL
     mov [NewReg].CDLL_MEMBER.pLinkFwrd, NewReg
     mov [NewReg].CDLL_MEMBER.pLinkBack, NewReg
   .else
     ifb <AuxReg2>
-      mov AuxReg1, [CtlReg].pFirstMember
+      mov AuxReg1, [CtlReg].CDLL_CONTROL.pFirstMember
       push [AuxReg1].CDLL_MEMBER.pLinkBack
       mov [AuxReg1].CDLL_MEMBER.pLinkBack, NewReg
-      mov [NewReg1].CDLL_MEMBER.pLinkFwrd, AuxReg1
+      mov [NewReg].CDLL_MEMBER.pLinkFwrd, AuxReg1
       pop AuxReg1
       mov [AuxReg1].CDLL_MEMBER.pLinkFwrd, NewReg
       mov [NewReg].CDLL_MEMBER.pLinkBack, AuxReg1
     else
-      mov AuxReg1, [CtlReg].pFirstMember
+      mov AuxReg1, [CtlReg].CDLL_CONTROL.pFirstMember
       mov AuxReg2, [AuxReg1].CDLL_MEMBER.pLinkBack
       mov [AuxReg1].CDLL_MEMBER.pLinkBack, NewReg
-      mov [NewReg1].CDLL_MEMBER.pLinkFwrd, AuxReg1
+      mov [NewReg].CDLL_MEMBER.pLinkFwrd, AuxReg1
       mov [AuxReg2].CDLL_MEMBER.pLinkFwrd, NewReg
       mov [NewReg].CDLL_MEMBER.pLinkBack, AuxReg2
     endif
   .endif
-  mov [CtlReg].pFirstMember, NewReg
+  mov [CtlReg].CDLL_CONTROL.pFirstMember, NewReg
 endm
 
 ; --------------------------------------------------------------------------------------------------
@@ -125,14 +125,14 @@ endm
 ;             Arg3: Auxiliar register, default is rdx.
 ;             Arg4: Optional auxiliar register
 
-CDLL_InsertLast macro CtlReg:req, NewReg:req, AuxReg1:=<xdx>, AusReg2:=<>
-  .if [CtlReg].pFirstMember == NULL
+CDLL_InsertLast macro CtlReg:req, NewReg:req, AuxReg1:=<xdx>, AuxReg2:=<>
+  .if [CtlReg].CDLL_CONTROL.pFirstMember == NULL
     mov [NewReg].CDLL_MEMBER.pLinkFwrd, NewReg
     mov [NewReg].CDLL_MEMBER.pLinkBack, NewReg
-    mov [CtlReg].pFirstMember, NewReg
+    mov [CtlReg].CDLL_CONTROL.pFirstMember, NewReg
   .else
     ifb <AuxReg2>
-      mov AuxReg1, [CtlReg].pFirstMember
+      mov AuxReg1, [CtlReg].CDLL_CONTROL.pFirstMember
       push [AuxReg1].CDLL_MEMBER.pLinkBack
       mov [AuxReg1].CDLL_MEMBER.pLinkBack, NewReg
       mov [NewReg].CDLL_MEMBER.pLinkFwrd, AuxReg1
@@ -140,8 +140,8 @@ CDLL_InsertLast macro CtlReg:req, NewReg:req, AuxReg1:=<xdx>, AusReg2:=<>
       mov [AuxReg1].CDLL_MEMBER.pLinkFwrd, NewReg
       mov [NewReg].CDLL_MEMBER.pLinkBack, AuxReg1
     else
-      mov AuxReg1, [CtlReg].pFirstMember
-      mov AusReg2, [AuxReg1].CDLL_MEMBER.pLinkBack
+      mov AuxReg1, [CtlReg].CDLL_CONTROL.pFirstMember
+      mov AuxReg2, [AuxReg1].CDLL_MEMBER.pLinkBack
       mov [AuxReg1].CDLL_MEMBER.pLinkBack, NewReg
       mov [NewReg].CDLL_MEMBER.pLinkFwrd, AuxReg1
       mov [AuxReg2].CDLL_MEMBER.pLinkFwrd, NewReg
@@ -165,13 +165,13 @@ CDLL_Append equ CDLL_InsertLast
 CDLL_Remove macro CtlReg:req, RefReg:req, AuxReg1:=<xcx>, AuxReg2:=<xdx>
   mov AuxReg1, [RefReg].CDLL_MEMBER.pLinkFwrd
   .if RefReg == AuxReg1
-    m2z [CtlReg].pFirstMember
+    m2z [CtlReg].CDLL_CONTROL.pFirstMember
   .else
     mov AuxReg2, [RefReg].CDLL_MEMBER.pLinkBack
     mov [AuxReg1].CDLL_MEMBER.pLinkBack, AuxReg2
     mov [AuxReg2].CDLL_MEMBER.pLinkFwrd, AuxReg1
-    .if RefReg == [CtlReg].pFirstMember
-      mov [CtlReg].pFirstMember, AuxReg1
+    .if RefReg == [CtlReg].CDLL_CONTROL.pFirstMember
+      mov [CtlReg].CDLL_CONTROL.pFirstMember, AuxReg1
     .endif
   .endif
 endm
@@ -182,16 +182,18 @@ endm
 ; Arguments:  Arg1: -> Control structure or reference.
 ;             Arg2: Auxiliar register.
 ;             Arg3: Auxiliar register.
+; Note:       The list must not be empty.
 
 CDLL_RemoveFirst macro CtlReg:req, AuxReg1:req, AuxReg2:req
-  mov AuxReg1, [CtlReg].pFirstMember
+  mov AuxReg1, [CtlReg].CDLL_CONTROL.pFirstMember
   .if AuxReg1 == [AuxReg1].CDLL_MEMBER.pLinkFwrd
-    m2z [CtlReg].pFirstMember
+    m2z [CtlReg].CDLL_CONTROL.pFirstMember
   .else
     mov AuxReg2, [AuxReg1].CDLL_MEMBER.pLinkBack
-    mov AuxReg1, [AuxReg1].CDLL_MEMBER.pLinkFrwd
+    mov AuxReg1, [AuxReg1].CDLL_MEMBER.pLinkFwrd
     mov [AuxReg1].CDLL_MEMBER.pLinkBack, AuxReg2
     mov [AuxReg2].CDLL_MEMBER.pLinkFwrd, AuxReg1
+    mov [CtlReg].CDLL_CONTROL.pFirstMember, AuxReg1     ;;The second member becomes the first
   .endif
 endm
 
@@ -201,12 +203,13 @@ endm
 ; Arguments:  Arg1: -> Control structure or reference.
 ;             Arg2: Auxiliar register.
 ;             Arg3: Auxiliar register.
+; Note:       The list must not be empty.
 
 CDLL_RemoveLast macro CtlReg:req, AuxReg1:req, AuxReg2:req
-  mov AuxReg1, [CtlReg].pFirstMember
-  mov AuxReg2, [AuxReg1].CDLL_MEMBER.pLinkLast
+  mov AuxReg1, [CtlReg].CDLL_CONTROL.pFirstMember
+  mov AuxReg2, [AuxReg1].CDLL_MEMBER.pLinkBack
   .if AuxReg2 == [AuxReg2].CDLL_MEMBER.pLinkFwrd
-    m2z [CtlReg].pFirstMember
+    m2z [CtlReg].CDLL_CONTROL.pFirstMember
   .else
     mov AuxReg2, [AuxReg2].CDLL_MEMBER.pLinkBack
     mov [AuxReg1].CDLL_MEMBER.pLinkBack, AuxReg2

@@ -306,7 +306,7 @@ endif
 $MStr macro TextReference:req, Chars:req
   ??Size = MEMBLOCK_HEADER_SIZE + MEMBLOCK_PAYLOAD_ALIGNMENT + sizeof(CHR)*(Chars) + \
            MEMBLOCK_PAYLOAD_GRANULARITY
-  %exitm <TextReference[??Size]:BYTE>
+  exitm @CatStr(<TextReference[>, %??Size, <]:BYTE>)        ;;Size as number, not as ??Size
 endm
 
 $MStrInit macro TextReference:req, QuotedText:vararg

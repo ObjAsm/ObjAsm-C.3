@@ -494,8 +494,15 @@ if TARGET_BITNESS eq 32
   endm
 else
   CloneGUID macro DstGUID:req, SrcGUID:req, AuxReg:=<>
-    m2m QWORD ptr [DstGUID], QWORD ptr [SrcGUID], AuxReg
-    m2m QWORD ptr [DstGUID + 08], QWORD ptr [SrcGUID + 08], AuxReg
+    ifb <AuxReg>
+      push QWORD ptr [SrcGUID]                          ;;No auxiliary register: use the stack
+      pop QWORD ptr [DstGUID]
+      push QWORD ptr [SrcGUID + 08]
+      pop QWORD ptr [DstGUID + 08]
+    else
+      m2m QWORD ptr [DstGUID], QWORD ptr [SrcGUID], AuxReg
+      m2m QWORD ptr [DstGUID + 08], QWORD ptr [SrcGUID + 08], AuxReg
+    endif
   endm
 endif
 
@@ -507,21 +514,23 @@ endif
 ; Notes:      StackAlloc and StackFree must always be paired and no values ought remain in the stack
 ;             between these macros.
 ;             Stack probing is performed automatically.
+;             In 64-bit, the buffer and rsp keep their 16 byte alignment (8 padding bytes).
 
 if TARGET_BITNESS eq 32
   StackAlloc macro AllocSize:req
   % ??Attributes = opattr(AllocSize)
     if ??Attributes eq 00100100y                        ;;Constant expression
-      if AllocSize gt PAGESIZE
+      ??AllocSize = (((AllocSize) + @WordSize - 1)/@WordSize)*@WordSize ;;Multiple of @WordSize
+      if ??AllocSize gt PAGESIZE
         ??StackCorr = PAGESIZE
-        repeat AllocSize/PAGESIZE
+        repeat ??AllocSize/PAGESIZE
           mov BYTE ptr [esp - ??StackCorr], 0           ;;Probe
           ??StackCorr = ??StackCorr + PAGESIZE
         endm
       endif
-      sub esp, AllocSize
+      sub esp, ??AllocSize
       mov eax, esp
-      push AllocSize
+      push ??AllocSize
     else
   %   ifdifi <AllocSize>, <eax>
         mov eax, AllocSize
@@ -536,6 +545,8 @@ if TARGET_BITNESS eq 32
         sub edx, PAGESIZE
         dec eax
       .endw
+      add ecx, @WordSize - 1                            ;;Multiple of @WordSize
+      and ecx, -@WordSize
       sub esp, ecx
       mov eax, esp
       push ecx
@@ -545,7 +556,7 @@ else
   StackAlloc macro AllocSize:req
   % ??Attributes = opattr(AllocSize)
     if ??Attributes eq 00100100y                        ;;Constant expression
-      ??AllocSize = ((AllocSize + @WordSize - 1)/@WordSize)*@WordSize ;;Multiple of @WordSize
+      ??AllocSize = (((AllocSize) + 2*@WordSize - 1)/(2*@WordSize))*(2*@WordSize) ;;Multiple of 16
       if ??AllocSize gt PAGESIZE
         ??StackCorr = PAGESIZE
         repeat ??AllocSize/PAGESIZE
@@ -553,9 +564,9 @@ else
           ??StackCorr = ??StackCorr + PAGESIZE
         endm
       endif
-      sub rsp, ??AllocSize
-      mov rax, rsp
-      push ??AllocSize
+      sub rsp, ??AllocSize + @WordSize                  ;;Padding: rsp keeps its 16 byte alignment
+      lea rax, [rsp + @WordSize]
+      push ??AllocSize + @WordSize
     else
   %   ifdifi <AllocSize>, <rax>
         mov rax, AllocSize
@@ -572,6 +583,8 @@ else
       .endw
       sub rsp, rcx
       mov rax, rsp
+      add rcx, @WordSize                                ;;Padding: rsp keeps its 16 byte alignment
+      sub rsp, @WordSize
       push rcx
     endif
   endm

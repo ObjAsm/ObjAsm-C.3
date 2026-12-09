@@ -174,7 +174,7 @@ endm
 ExtendStringW macro QuotedText:vararg                   ;;Extends a Str definition overcomming the line length limit
   org $ - sizeof(CHRW)                                  ;;Overwrite last ZTC
   ??LastStrSize = ??StrSize - sizeof(CHRW)              ;;Remember previous values
-  ??LastStrLength = ??StrLength - 1                     
+  ??LastStrLength = ??StrLength                         ;;Length without ZTC
   StringW, QuotedText                                   ;;Define string continuation
   ??StrSize = ??StrSize + ??LastStrSize                 ;;??StrSize includes the ZTC
   ??StrLength = ??StrLength + ??LastStrLength           ;;??StrLength = character count without ZTC
@@ -253,7 +253,8 @@ $JStrW macro QuotedText:vararg
   .SegCode
   jmp Lbl
   align sizeof(CHRW)
-  ??StrLocation = $
+  ??StrLocation label CHRW                              ;;A label: "= $" in the code segment
+                                                        ;;  gets a wrong RIP relative address
   StringW <>, <QuotedText>
   Lbl:
   .SegRestore

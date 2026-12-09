@@ -67,7 +67,7 @@
 ;                 CA ANSI Character (BYTE register, BYTE memory or constant)
 ;                 CW WIDE Character (WORD register, WORD memory or constant)
 ;                 CT ANSI/WIDE Character, according to the TARGET_STR_TYPE of the project
-;                 BI Build in a macro. Use <<...>> to define the included code. Arg1 -> dest. buffer
+;                 BI Build in a macro. Use <<<...>>> to define the included code. Arg1 -> dest. buffer
 ;                 BN Build in a macro that returns in eax the nr of bytes written, excluding the ZTC
 ;                 BZ Build in a macro that returns in eax the nr of bytes written, including the ZTC
 ;               Characters and strings are converted to the output type. WIDE characters > 0FFh
@@ -75,6 +75,10 @@
 ;               BI, BN and BZ may contain nested WriteF/WriteFN calls. WriteFN can not limit what
 ;               the included code writes; it detects an overrun afterwards, truncates at the limit
 ;               and sets CF.
+;               The included code must be enclosed in triple brackets <<<...>>> when it contains
+;               commas or a nested WriteF/WriteFN call, otherwise the arguments are split and the
+;               assembler reports "Missing macro argument", e.g.
+;                 WriteF xdi, "[¦BI]", <<<WriteF xdi, "¦UD", ecx>>>
 ;
 ;             - Escape sequences:
 ;                 n  Carriage Return and Line Feed

@@ -1,6 +1,7 @@
 ﻿# Blender (4.5) background script: import a text .x file made by DxSpaceGame_Ships.py and render it
-# with a transparent background.
-# blender -b -P kestrel_render.py -- <in.x> <out.png> <size> <azimuth deg> <elevation deg>
+# with a transparent background, or save it as a .blend file (out ends with .blend; camera, lights
+# and render settings included, materials named by the optional comma separated list).
+# blender -b -P KestrelAbout_Render.py -- <in.x> <out.png|out.blend> <size> <azimuth deg> <elevation deg> [names]
 import bpy, sys, math, re
 from mathutils import Vector
 
@@ -9,6 +10,8 @@ src, out = argv[0], argv[1]
 size = int(argv[2]) if len(argv) > 2 else 768
 azim = float(argv[3]) if len(argv) > 3 else 215.0
 elev = float(argv[4]) if len(argv) > 4 else 50.0
+names = argv[5].split(",") if len(argv) > 5 else []
+obname = src.replace("\\", "/").split("/")[-1].rsplit(".", 1)[0]
 
 text = open(src).read()
 text = re.sub(r"//[^\n]*", "", text)
@@ -60,13 +63,13 @@ sc = bpy.context.scene
 # DirectX left handed (x right, y up, z forward) -> Blender (x right, y forward, z up)
 bv = [(x, z, y) for (x, y, z) in verts]
 bf = [list(reversed(f)) for f in faces]
-me = bpy.data.meshes.new("Kestrel")
+me = bpy.data.meshes.new(obname)
 me.from_pydata(bv, [], bf)
 me.update()
-ob = bpy.data.objects.new("Kestrel", me)
+ob = bpy.data.objects.new(obname, me)
 sc.collection.objects.link(ob)
-for (d, power, spec, emis) in mats:
-    m = bpy.data.materials.new("M")
+for k, (d, power, spec, emis) in enumerate(mats):
+    m = bpy.data.materials.new(names[k] if k < len(names) else "M")
     m.use_nodes = True
     b = m.node_tree.nodes["Principled BSDF"]
     b.inputs["Base Color"].default_value = (d[0], d[1], d[2], 1)
@@ -129,6 +132,11 @@ sc.render.image_settings.file_format = "PNG"
 sc.render.image_settings.color_mode = "RGBA"
 sc.view_settings.view_transform = "Standard"
 sc.view_settings.look = "None"
-sc.render.filepath = out
-bpy.ops.render.render(write_still=True)
-print("rendered", out, nv, nf, nm)
+if out.lower().endswith(".blend"):
+    sc.render.filepath = "//" + obname + ".png"
+    bpy.ops.wm.save_as_mainfile(filepath=out)
+    print("saved", out, nv, nf, nm)
+else:
+    sc.render.filepath = out
+    bpy.ops.render.render(write_still=True)
+    print("rendered", out, nv, nf, nm)

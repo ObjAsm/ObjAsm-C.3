@@ -1,22 +1,28 @@
 ; ==================================================================================================
 ; Title:      XInputPad.inc
 ; Author:     G. Friedrich
-; Version:    C.1.0
+; Version:    C.1.1
 ; Purpose:    ObjAsm XInput game controller object (Xbox and compatible pads) of the DirectX demos.
-; Notes:      Version C.1.0, December 2026
+; Notes:      Version C.1.1, December 2026
+;               - Rumble: the motor speeds are sent in 1/16 steps, a fade at most 15 times per
+;                 second; a stronger request or a stop is sent at once. Every XInputSetState goes
+;                 over the radio of a wireless pad, sending it every frame made the pad lag.
+;               - Dead zone 15 % (XIP_DEAD_ZONE, can be defined before the include) instead of
+;                 the XInput defaults (24 % / 27 %), firmer curve 0.6 m + 0.4 m^3.
+;             Version C.1.0, December 2026
 ;               - First release, taken out of DxSpaceGame.
 ;               - XInput is loaded at runtime (xinput1_4, xinput1_3 or xinput9_1_0), so a program
 ;                 starts on any Windows version, with or without a controller. Without XInput the
 ;                 object works, Read just reports no pad.
 ;               - Read is called once per frame. It fills the State member (PAD_STATE): sticks
-;                 -1 .. +1 with a radial dead zone and a soft response curve, triggers 0 .. 1,
+;                 -1 .. +1 with a radial dead zone and a response curve, triggers 0 .. 1,
 ;                 held buttons and buttons pressed since the last Read.
 ;               - Init takes the pad slot (0 .. 3) or -1 for the first connected pad. A missing
 ;                 pad is searched again every 2 seconds, because asking for an empty slot is
 ;                 slow. An unplugged pad is noticed by the next Read.
 ;               - Rumble starts both motors; they fade out by themselves (the heavy motor at 3/s,
 ;                 the light one at 6/s). A stronger request wins over a weaker one that is still
-;                 running. The motor speeds are sent only when they change.
+;                 running. The motor speeds are sent only when they change (see C.1.1).
 ;               - Usage:
 ;                   mov pPad, $New(XInputPad)
 ;                   OCall pPad::XInputPad.Init, NULL, -1
@@ -47,6 +53,11 @@ XINPUT_GAMEPAD_Y                equ   8000h
 XINPUT_LEFT_DEADZONE            equ   7849
 XINPUT_RIGHT_DEADZONE           equ   8689
 XINPUT_TRIGGER_THRESHOLD        equ   30
+
+ifndef XIP_DEAD_ZONE
+  XIP_DEAD_ZONE                 equ   4900              ;Both sticks, 15 % of 32767
+endif
+XIP_RUMBLE_STEPS                equ   16                ;Motor speed steps (also 16.0 below)
 
 XUSER_MAX_COUNT                 equ   4
 
@@ -109,6 +120,7 @@ Object XInputPad,, Primer
   DefineVariable    r4RumbleLow,    REAL4,      0.0     ;Motor speeds 0 .. 1, they fade out
   DefineVariable    r4RumbleHigh,   REAL4,      0.0
   DefineVariable    dRumbleLast,    DWORD,      0       ;Last speeds sent (high << 16 | low)
+  DefineVariable    r4RumbleWait,   REAL4,      0.0     ;Time to the next fade update
   DefineVariable    State,          PAD_STATE,  {}      ;Result of the last Read
 ObjectEnd
 
@@ -143,7 +155,7 @@ XIP_Stick proc pRaw:POINTER, dDead:DWORD, pOut:POINTER
     mov [xax + 4], ecx
     ret
   .endif
-  ;m = (len - dead) / (32767 - dead), clamped; curve m' = 0.4 m + 0.6 m^3
+  ;m = (len - dead) / (32767 - dead), clamped; curve m' = 0.6 m + 0.4 m^3
   movss xmm4, xmm2
   subss xmm4, xmm3
   movss xmm5, $CReal4(32767.0)
@@ -153,8 +165,8 @@ XIP_Stick proc pRaw:POINTER, dDead:DWORD, pOut:POINTER
   movss xmm5, xmm4
   mulss xmm5, xmm4
   mulss xmm5, xmm4
-  mulss xmm5, $CReal4(0.6)
-  mulss xmm4, $CReal4(0.4)
+  mulss xmm5, $CReal4(0.4)
+  mulss xmm4, $CReal4(0.6)
   addss xmm4, xmm5
   divss xmm4, xmm2                                      ;Scale of the raw vector
   mulss xmm0, xmm4
@@ -224,7 +236,7 @@ MethodEnd
 ; Return:     eax = TRUE if a pad is connected.
 
 Method XInputPad.Read, uses xbx xsi, r4Dt:REAL4
-  local XState:XINPUT_STATE
+  local XState:XINPUT_STATE, bSend:DWORD
 
   SetObject xsi
   invoke MemZero, addr [xsi].State, sizeof PAD_STATE
@@ -271,8 +283,8 @@ Method XInputPad.Read, uses xbx xsi, r4Dt:REAL4
     ExitMethod
   .endif
 
-  invoke XIP_Stick, addr XState.Gamepad.sThumbLX, XINPUT_LEFT_DEADZONE, addr [xsi].State.r4LX
-  invoke XIP_Stick, addr XState.Gamepad.sThumbRX, XINPUT_RIGHT_DEADZONE, addr [xsi].State.r4RX
+  invoke XIP_Stick, addr XState.Gamepad.sThumbLX, XIP_DEAD_ZONE, addr [xsi].State.r4LX
+  invoke XIP_Stick, addr XState.Gamepad.sThumbRX, XIP_DEAD_ZONE, addr [xsi].State.r4RX
   ;Triggers above the threshold, 0 .. 1
   XIP_TRIGGER macro Field, Var
     movzx eax, XState.Gamepad.Field
@@ -294,7 +306,7 @@ Method XInputPad.Read, uses xbx xsi, r4Dt:REAL4
   mov [xsi].State.dPressed, ecx
   mov [xsi].dPrev, eax
 
-  ;Rumble: fades out, sent only when it changes
+  ;Rumble: fades out; sent in steps, a fade at most 15 times per second, a rise or a stop at once
   movss xmm2, r4Dt
   mulss xmm2, $CReal4(3.0)
   xorps xmm3, xmm3
@@ -309,15 +321,34 @@ Method XInputPad.Read, uses xbx xsi, r4Dt:REAL4
   movss [xsi].r4RumbleHigh, xmm1
   minss xmm0, $CReal4(1.0)
   minss xmm1, $CReal4(1.0)
-  mulss xmm0, $CReal4(65535.0)
-  mulss xmm1, $CReal4(65535.0)
-  cvttss2si eax, xmm0
-  cvttss2si ebx, xmm1
+  mulss xmm0, $CReal4(16.0)
+  mulss xmm1, $CReal4(16.0)
+  cvtss2si eax, xmm0                                    ;Rounded step 0 .. XIP_RUMBLE_STEPS
+  cvtss2si ebx, xmm1
+  imul eax, 65535 / XIP_RUMBLE_STEPS
+  imul ebx, 65535 / XIP_RUMBLE_STEPS
+  movss xmm0, [xsi].r4RumbleWait
+  subss xmm0, r4Dt
+  movss [xsi].r4RumbleWait, xmm0
   mov ecx, ebx
   shl ecx, 16
   mov cx, ax
   .if ecx != [xsi].dRumbleLast
-    OCall xsi.SendRumble, eax, ebx
+    mov bSend, TRUE
+    .if ecx != 0                                        ;A stop is sent at once
+      movzx edx, WORD ptr [xsi].dRumbleLast
+      movzx ecx, WORD ptr [xsi].dRumbleLast[2]
+      .if eax <= edx && ebx <= ecx                      ;No motor is getting stronger
+        xorps xmm1, xmm1
+        comiss xmm0, xmm1
+        .if !CARRY? && !ZERO?
+          mov bSend, FALSE                              ;Fade: wait for the next period
+        .endif
+      .endif
+    .endif
+    .if bSend != FALSE
+      OCall xsi.SendRumble, eax, ebx
+    .endif
   .endif
   mov eax, TRUE
 MethodEnd
@@ -358,6 +389,7 @@ Method XInputPad.SendRumble, uses xsi, dLow:DWORD, dHigh:DWORD
   shl ecx, 16
   mov cx, ax
   mov [xsi].dRumbleLast, ecx
+  m2m [xsi].r4RumbleWait, $CReal4(0.0667), eax         ;Fades: at most 15 updates/s
   .if [xsi].dIndex != -1 && [xsi].pSetState != NULL
     invoke PXInputSetState ptr [xsi].pSetState, [xsi].dIndex, addr Vib
   .endif

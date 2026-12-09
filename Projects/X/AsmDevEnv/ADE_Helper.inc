@@ -715,8 +715,9 @@ IsBinNumber proc uses xbx xsi pStart:PSTRING, dCount:DWORD
   xor ebx, ebx
   xor eax, eax
   movzx edx, CHR ptr [xsi]
-  .if edx == "+" || edx == '-'                          ;Check for heading sign
-    inc ebx
+  .if (edx == "+" || edx == '-') && dCount != 0         ;Check for heading sign
+    add xsi, sizeof(CHR)                                ;Skip it, at least one digit must follow
+    dec dCount
   .endif
 
   .if ebx < dCount
@@ -753,8 +754,9 @@ IsDecNumber proc uses xbx xsi pStart:PSTRING, dCount:DWORD
   xor ebx, ebx
   xor eax, eax
   movzx edx, CHR ptr [xsi]
-  .if edx == "+" || edx == '-'                          ;Check for heading sign
-    inc ebx
+  .if (edx == "+" || edx == '-') && dCount != 0         ;Check for heading sign
+    add xsi, sizeof(CHR)                                ;Skip it, at least one digit must follow
+    dec dCount
   .endif
   .if ebx < dCount
     .repeat
@@ -793,8 +795,9 @@ IsHexNumber proc uses xbx xsi pStart:PSTRING, dCount:DWORD
   xor ebx, ebx
   xor eax, eax
   movzx edx, CHR ptr [xsi]
-  .if edx == "+" || edx == '-'                          ;Check for heading sign
-    inc ebx
+  .if (edx == "+" || edx == '-') && dCount != 0         ;Check for heading sign
+    add xsi, sizeof(CHR)                                ;Skip it, at least one digit must follow
+    dec dCount
   .endif
 
   .if ebx < dCount                                      ;Next char must be decimal
@@ -839,8 +842,9 @@ IsOctNumber proc uses xbx xsi pStart:PSTRING, dCount:DWORD
   xor ebx, ebx
   xor eax, eax
   movzx edx, CHR ptr [xsi]
-  .if edx == "+" || edx == '-'                          ;Check for heading sign
-    inc ebx
+  .if (edx == "+" || edx == '-') && dCount != 0         ;Check for heading sign
+    add xsi, sizeof(CHR)                                ;Skip it, at least one digit must follow
+    dec dCount
   .endif
 
   .if ebx < dCount
@@ -1031,9 +1035,9 @@ StrRCCPos proc uses xbx xdi xsi pHaystackStr:PSTRINGW, dHaystackLen:DWORD, \
 
     mov pHaystackStr, xdi                               ;Temp storage
     mov ebx, ecx                                        ;Temp storage
+    add xdi, 2*sizeof(CHR)                              ;Before dec ecx: ZF must come from dec
     mov ecx, dNeedleLen
-    dec ecx
-    add xdi, 2*sizeof(CHR)
+    dec ecx                                             ;1 char needle => ZF = 1 (match)
     repe cmpsc                                          ;Check for the rest of the string
     mov xdi, pHaystackStr                               ;Restore xdi
     mov ecx, ebx                                        ;Restore ecx

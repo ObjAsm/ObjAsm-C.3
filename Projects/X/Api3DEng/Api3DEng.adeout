@@ -14,7 +14,7 @@
 > Compiling Api3DEng.rc resources ... (RC 10.0.10011.16384)
 > Assembling Api3DEng.asm project ... (UASM v2.60)
 > Linking object modules to EXE-file ... (Linker 14.44.35230.0)
-= Build all succeeded   Warnings: 0   Time: 5 s
+= Build all succeeded   Warnings: 0   Time: 4 s
 # Build all ArduinoCom   [$(ObjAsmDir)\Projects\X\Arduino COM]
 > Building ArduinoCom project ...
 
@@ -31,7 +31,7 @@
 > Compiling ArduinoCom.rc resources ... (RC 10.0.10011.16384)
 > Assembling ArduinoCom.asm project ... (UASM v2.60)
 > Linking object modules to EXE-file ... (Linker 14.44.35230.0)
-= Build all succeeded   Warnings: 0   Time: 2 s
+= Build all succeeded   Warnings: 0   Time: 3 s
 # Build all ADE   [$(ObjAsmDir)\Projects\X\AsmDevEnv]
 ! ADE.exe is running: renamed to ADE_old.exe, the new ADE.exe is used at the next start.
 > Building ADE project ...
@@ -49,7 +49,7 @@
 > Compiling ADE.rc resources ... (RC 10.0.10011.16384)
 > Assembling ADE.asm project ... (UASM v2.60)
 > Linking object modules to EXE-file ... (Linker 14.44.35230.0)
-= Build all succeeded   Warnings: 0   Time: 51 s
+= Build all succeeded   Warnings: 0   Time: 47 s
 # Build all ADE   [$(ObjAsmDir)\Projects\X\AsmDevEnv]
 > Building ADE project ...
 
@@ -66,8 +66,8 @@
 > Compiling ADE.rc resources ... (RC 10.0.10011.16384)
 > Assembling ADE.asm project ... (UASM v2.60)
 > Linking object modules to EXE-file ... (Linker 14.44.35230.0)
-= Build all succeeded   Warnings: 0   Time: 47 s
-# Build all ChartBar   [$(ObjAsmDir)\Projects\X\BarChart]
+= Build all succeeded   Warnings: 0   Time: 45 s
+# Build all ChartBar   [$(ObjAsmDir)\Projects\X\Charts\BarChart]
 > Building ChartBar project ...
 
   Platform:       WINDOWS
@@ -83,7 +83,7 @@
 > Compiling ChartBar.rc resources ... (RC 10.0.10011.16384)
 > Assembling ChartBar.asm project ... (UASM v2.60)
 > Linking object modules to EXE-file ... (Linker 14.44.35230.0)
-= Build all succeeded   Warnings: 0   Time: 7 s
+= Build all succeeded   Warnings: 0   Time: 8 s
 # Build all BenchmarkWin   [$(ObjAsmDir)\Projects\X\BenchmarkWin]
 > Building BenchmarkWin project ...
 
@@ -135,26 +135,9 @@ BenchmarkWin.asm: ok
 > Compiling CompressedRes.rc resources ... (RC 10.0.10011.16384)
 > Assembling CompressedRes.asm project ... (UASM v2.60)
 > Linking object modules to EXE-file ... (Linker 14.44.35230.0)
-= Build all succeeded   Warnings: 0   Time: 2 s
-# Build all CudaApp   [$(ObjAsmDir)\Projects\X\CUDA]
-> Building CudaApp project ...
-
-  Platform:       WINDOWS
-  User Interface: GUI
-  Binary Format:  EXE
-  Bitness:        64
-  OOP support:    ENABLED
-  String Type:    WIDE
-  Mode:           RELEASE
-
-> BuildInfo is processing CudaApp_Shared.inc ...
-> Inc2RC is converting CudaApp_Shared.inc ...
-> Compiling CudaApp.rc resources ... (RC 10.0.10011.16384)
-> Assembling CudaApp.asm project ... (UASM v2.60)
-> Linking object modules to EXE-file ... (Linker 14.44.35230.0)
 = Build all succeeded   Warnings: 0   Time: 3 s
-# Build all DatabaseApp   [$(ObjAsmDir)\Projects\X\Database]
-> Building DatabaseApp project ...
+# Build all DatabaseExplorer   [$(ObjAsmDir)\Projects\X\Database\Database Explorer]
+> Building DatabaseExplorer project ...
 
   Platform:       WINDOWS
   User Interface: GUI
@@ -164,10 +147,10 @@ BenchmarkWin.asm: ok
   String Type:    WIDE
   Mode:           RELEASE
 
-> BuildInfo is processing DatabaseApp_Shared.inc ...
-> Inc2RC is converting DatabaseApp_Shared.inc ...
-> Compiling DatabaseApp.rc resources ... (RC 10.0.10011.16384)
-> Assembling DatabaseApp.asm project ... (UASM v2.60)
+> BuildInfo is processing DatabaseExplorer_Shared.inc ...
+> Inc2RC is converting DatabaseExplorer_Shared.inc ...
+> Compiling DatabaseExplorer.rc resources ... (RC 10.0.10011.16384)
+> Assembling DatabaseExplorer.asm project ... (UASM v2.60)
 > Linking object modules to EXE-file ... (Linker 14.44.35230.0)
 = Build all succeeded   Warnings: 0   Time: 8 s
 # Build all DebugCenter   [$(ObjAsmDir)\Projects\X\DebugCenter]
@@ -186,7 +169,7 @@ BenchmarkWin.asm: ok
 > Compiling DebugCenter.rc resources ... (RC 10.0.10011.16384)
 > Assembling DebugCenter.asm project ... (UASM v2.60)
 > Linking object modules to EXE-file ... (Linker 14.44.35230.0)
-= Build all succeeded   Warnings: 0   Time: 13 s
+= Build all succeeded   Warnings: 0   Time: 14 s
 # Build all DC_Test   [$(ObjAsmDir)\Projects\X\DebugCenter\DC_Test]
 > Building DC_Test project ...
 
@@ -253,7 +236,7 @@ Using codepage 1252 as default
 Creating Dictionary.res
 
 Dictionary.rc.
-Writing VERSION:1,	lang:0x409,	size 720.
+Writing VERSION:1,	lang:0x409,	size 736.
 Writing 24:1,	lang:0x409,	size 2174.
 Writing ICON:1,	lang:0x0,	size 744
 Writing ICON:2,	lang:0x0,	size 296
@@ -302,23 +285,6 @@ Dictionary.asm: ok
 > Inc2RC is converting DLApp_Shared.inc ...
 > Compiling DLApp.rc resources ... (RC 10.0.10011.16384)
 > Assembling DLApp.asm project ... (UASM v2.60)
-> Linking object modules to EXE-file ... (Linker 14.44.35230.0)
-= Build all succeeded   Warnings: 0   Time: 2 s
-# Build all FireworksApp   [$(ObjAsmDir)\Projects\X\Fireworks]
-> Building FireworksApp project ...
-
-  Platform:       WINDOWS
-  User Interface: GUI
-  Binary Format:  EXE
-  Bitness:        64
-  OOP support:    ENABLED
-  String Type:    WIDE
-  Mode:           RELEASE
-
-> BuildInfo is processing FireworksApp_Shared.inc ...
-> Inc2RC is converting FireworksApp_Shared.inc ...
-> Compiling FireworksApp.rc resources ... (RC 10.0.10011.16384)
-> Assembling FireworksApp.asm project ... (UASM v2.60)
 > Linking object modules to EXE-file ... (Linker 14.44.35230.0)
 = Build all succeeded   Warnings: 0   Time: 3 s
 # Build all h2inc+   [$(ObjAsmDir)\Projects\X\h2inc+]
@@ -373,7 +339,7 @@ Inheritance path: OA_Primer,OA_Evaluator
 h2inc+.asm: ok
 
 > Linking object modules to EXE-file ... (Linker 14.44.35230.0)
-= Build all succeeded   Warnings: 0   Time: 5 s
+= Build all succeeded   Warnings: 0   Time: 7 s
 # Build all HttpServer   [$(ObjAsmDir)\Projects\X\HttpServer]
 > Building HttpServer project ...
 
@@ -390,7 +356,7 @@ h2inc+.asm: ok
 > Compiling HttpServer.rc resources ... (RC 10.0.10011.16384)
 > Assembling HttpServer.asm project ... (UASM v2.60)
 > Linking object modules to EXE-file ... (Linker 14.44.35230.0)
-= Build all succeeded   Warnings: 0   Time: 2 s
+= Build all succeeded   Warnings: 0   Time: 3 s
 # Build all IcmpApp   [$(ObjAsmDir)\Projects\X\ICMP]
 > Building IcmpApp project ...
 
@@ -416,7 +382,8 @@ Writing GROUP_ICON:ICON_APP,	lang:0x0,	size 118.
 Writing BITMAP:BMP_BACKGROUND,	lang:0x0,	size 2088.
 Writing DIALOG:DIALOGABOUT,	lang:0x0,	size 220.
 Writing DIALOG:1000,	lang:0x0,	size 456.
-Writing MENU:MENU_APP,	lang:0x0,	size 252
+Writing ACCELERATOR:ACCEL_APP,	lang:0x0,	size 8.
+Writing MENU:MENU_APP,	lang:0x0,	size 384
 
 > Assembling IcmpApp.asm project ... (UASM v2.60)
 OOP Support:    ENABLED
@@ -451,7 +418,7 @@ Inheritance path: OA_Primer,OA_Streamable,OA_WinPrimer,OA_Window,OA_WinApp,OA_Sd
 IcmpApp.asm: ok
 
 > Linking object modules to EXE-file ... (Linker 14.44.35230.0)
-= Build all succeeded   Warnings: 0   Time: 3 s
+= Build all succeeded   Warnings: 0   Time: 4 s
 # Build all IFileDialogApp   [$(ObjAsmDir)\Projects\X\IFileDialogApp]
 > Building IFileDialogApp project ...
 
@@ -468,7 +435,7 @@ IcmpApp.asm: ok
 > Compiling IFileDialogApp.rc resources ... (RC 10.0.10011.16384)
 > Assembling IFileDialogApp.asm project ... (UASM v2.60)
 > Linking object modules to EXE-file ... (Linker 14.44.35230.0)
-= Build all succeeded   Warnings: 0   Time: 3 s
+= Build all succeeded   Warnings: 0   Time: 4 s
 # Build all ImageApp   [$(ObjAsmDir)\Projects\X\Image]
 > Building ImageApp project ...
 
@@ -486,7 +453,7 @@ IcmpApp.asm: ok
 > Assembling ImageApp.asm project ... (UASM v2.60)
 > Linking object modules to EXE-file ... (Linker 14.44.35230.0)
 = Build all succeeded   Warnings: 0   Time: 3 s
-# Build all ITaskbarApp   [$(ObjAsmDir)\Projects\X\ITaskbar]
+# Build all ITaskbarApp   [$(ObjAsmDir)\Projects\X\ITaskbar\ITaskbar - Demo]
 > Building ITaskbarApp project ...
 
   Platform:       WINDOWS
@@ -503,7 +470,7 @@ IcmpApp.asm: ok
 > Assembling ITaskbarApp.asm project ... (UASM v2.60)
 > Linking object modules to EXE-file ... (Linker 14.44.35230.0)
 = Build all succeeded   Warnings: 0   Time: 3 s
-# Build all ITaskbarApp   [$(ObjAsmDir)\Projects\X\ITaskbar - Badge]
+# Build all ITaskbarApp   [$(ObjAsmDir)\Projects\X\ITaskbar\ITaskbar - Badge]
 > Building ITaskbarApp project ...
 
   Platform:       WINDOWS
@@ -519,7 +486,7 @@ IcmpApp.asm: ok
 > Compiling ITaskbarApp.rc resources ... (RC 10.0.10011.16384)
 > Assembling ITaskbarApp.asm project ... (UASM v2.60)
 > Linking object modules to EXE-file ... (Linker 14.44.35230.0)
-= Build all succeeded   Warnings: 0   Time: 2 s
+= Build all succeeded   Warnings: 0   Time: 4 s
 # Build all JsonDemo   [$(ObjAsmDir)\Projects\X\JSON]
 > Building JsonDemo project ...
 
@@ -577,65 +544,20 @@ JsonDemo.asm: ok
 # Build all LuaHost   [$(ObjAsmDir)\Projects\X\LuaHost]
 > Building LuaHost project ...
 
+  Platform:       WINDOWS
+  User Interface: GUI
+  Binary Format:  EXE
+  Bitness:        32
+  OOP support:    ENABLED
+  String Type:    WIDE
+  Mode:           RELEASE
+
 > BuildInfo is processing LuaHost_Shared.inc ...
 > Inc2RC is converting LuaHost_Shared.inc ...
-
 > Compiling LuaHost.rc resources ... (RC 10.0.10011.16384)
-Using codepage 1252 as default
-Creating LuaHost.res
-
-LuaHost.rc.
-Writing VERSION:1,	lang:0x409,	size 832.
-Writing 24:1,	lang:0x409,	size 2170.
-Writing ICON:1,	lang:0x0,	size 9640
-Writing ICON:2,	lang:0x0,	size 4264
-Writing ICON:3,	lang:0x0,	size 2440
-Writing ICON:4,	lang:0x0,	size 1128
-Writing GROUP_ICON:ICON_APP,	lang:0x0,	size 62.
-Writing ICON:5,	lang:0x0,	size 296
-Writing GROUP_ICON:ICON_LINK,	lang:0x0,	size 20.
-Writing ICON:6,	lang:0x0,	size 296
-Writing GROUP_ICON:ICON_MAIL,	lang:0x0,	size 20.
-Writing CURSOR:7,	lang:0x0,	size 308
-Writing GROUP_CURSOR:CURSOR_HAND,	lang:0x0,	size 20.
-Writing CURSOR:8,	lang:0x0,	size 308
-Writing GROUP_CURSOR:CURSOR_SPLITHOR,	lang:0x0,	size 20.
-Writing DIALOG:DIALOGABOUT,	lang:0x0,	size 526.
-Writing DIALOG:1000,	lang:0x0,	size 472
-
 > Assembling LuaHost.asm project ... (UASM v2.60)
-OOP Support:    ENABLED
-Platform:       WINDOWS
-User Interface: GRAPHIC
-Binary Format:  EXE
-Bitness:        32
-String Type:    WIDE (UNICODE)
-Mode:           DEBUG
-Inheritance path: OA_Primer
-Inheritance path: OA_Primer,OA_DesLUT
-Inheritance path: OA_Primer,OA_Stream
-Inheritance path: OA_Primer,OA_Streamable
-Inheritance path: OA_Primer,OA_Streamable,OA_WinPrimer
-Inheritance path: OA_Primer,OA_Streamable,OA_WinPrimer,OA_Window
-Inheritance path: OA_Primer,OA_Streamable,OA_WinPrimer,OA_Button
-Inheritance path: OA_Primer,OA_Streamable,OA_WinPrimer,OA_Button,OA_Hyperlink
-Inheritance path: OA_Primer,OA_Streamable,OA_WinPrimer,OA_Window,OA_Dialog
-Inheritance path: OA_Primer,OA_Streamable,OA_WinPrimer,OA_Window,OA_Dialog,OA_DialogModal
-Inheritance path: OA_Primer,OA_Streamable,OA_WinPrimer,OA_Window,OA_Dialog,OA_DialogModal,OA_DialogAbout
-Inheritance path: OA_Primer,OA_Streamable,OA_WinPrimer,OA_WinControl
-Inheritance path: OA_Primer,OA_Streamable,OA_WinPrimer,OA_WinControl,OA_FlipBox
-Inheritance path: OA_Primer,OA_Streamable,OA_WinPrimer,OA_Window,OA_Splitter
-Inheritance path: OA_Primer,OA_Streamable,OA_LuaHost
-Inheritance path: OA_Primer,OA_Streamable,OA_WinPrimer,OA_Window,OA_Dialog,OA_DialogModal,OA_Application
-LuaHost.asm: ok
-
 > Linking object modules to EXE-file ... (Linker 14.44.35230.0)
-
-$(ObjAsmDir)\Code\Lib\32\Lua\DEBUG\Lua546.dll
-        1 Datei(en) kopiert.
-$(ObjAsmDir)\Code\Lib\32\Lua\Debug\Lua546.lib
-        1 Datei(en) kopiert.
-= Build all succeeded   Warnings: 0   Time: 2 s
+= Build all succeeded   Warnings: 0   Time: 3 s
 # Build all MemRecycler   [$(ObjAsmDir)\Projects\X\MemRecycler]
 > Building MemRecycler project ...
 
@@ -664,7 +586,7 @@ MemRecycler.asm: ok
 
 > Linking object modules to EXE-file ... (Linker 14.44.35230.0)
 = Build all succeeded   Warnings: 0   Time: 2 s
-# Build all MsgBoxApp   [$(ObjAsmDir)\Projects\X\MsgBox]
+# Build all MsgBoxApp   [$(ObjAsmDir)\Projects\X\MsgBox\MsgBox - TextView]
 > Building MsgBoxApp project ...
 
   Platform:       WINDOWS
@@ -680,17 +602,19 @@ MemRecycler.asm: ok
 > Compiling MsgBoxApp.rc resources ... (RC 10.0.10011.16384)
 > Assembling MsgBoxApp.asm project ... (UASM v2.60)
 > Linking object modules to EXE-file ... (Linker 14.44.35230.0)
-= Build all succeeded   Warnings: 0   Time: 3 s
-# Build all NetComCoreClient1   [$(ObjAsmDir)\Projects\X\NetCom\Core Test\Core Test Client]
-> Building NetComCoreClient1 project ...
+= Build all succeeded   Warnings: 0   Time: 4 s
+# Build all NetComCoreClient   [$(ObjAsmDir)\Projects\X\NetCom\Core Test\Core Test Client]
+> Building NetComCoreClient project ...
 
+> BuildInfo is processing NetComCoreClient_Shared.inc ...
+> Inc2RC is converting NetComCoreClient_Shared.inc ...
 
-> Compiling NetComCoreClient1.rc resources ... (RC 10.0.10011.16384)
+> Compiling NetComCoreClient.rc resources ... (RC 10.0.10011.16384)
 Using codepage 1252 as default
-Creating NetComCoreClient1.res
+Creating NetComCoreClient.res
 
-NetComCoreClient1.rc.
-Writing VERSION:1,	lang:0x409,	size 824.
+NetComCoreClient.rc.
+Writing VERSION:1,	lang:0x409,	size 840.
 Writing 24:1,	lang:0x409,	size 2174.
 Writing ICON:1,	lang:0x0,	size 744
 Writing ICON:2,	lang:0x0,	size 296
@@ -706,7 +630,7 @@ Writing DIALOG:DIALOGABOUT,	lang:0x0,	size 220.
 Writing DIALOG:1000,	lang:0x0,	size 896.
 Writing MENU:MENU_APP,	lang:0x0,	size 184
 
-> Assembling NetComCoreClient1.asm project ... (UASM v2.60)
+> Assembling NetComCoreClient.asm project ... (UASM v2.60)
 OOP Support:    ENABLED
 Platform:       WINDOWS
 User Interface: GRAPHIC
@@ -744,10 +668,10 @@ Inheritance path: OA_Primer,OA_NetComSupervisor
 Inheritance path: OA_Primer,OA_Streamable,OA_WinPrimer,OA_Window,OA_Dialog,OA_DialogModal,OA_SendDlg
 Inheritance path: OA_Primer,OA_Streamable,OA_WinPrimer,OA_Window,OA_WinApp,OA_SdiApp,OA_NetComCoreClient
 Inheritance path: OA_Primer,OA_NetComProtocol,OA_NetComCoreClientProtocol
-NetComCoreClient1.asm: ok
+NetComCoreClient.asm: ok
 
 > Linking object modules to EXE-file ... (Linker 14.44.35230.0)
-= Build all succeeded   Warnings: 0   Time: 2 s
+= Build all succeeded   Warnings: 0   Time: 3 s
 # Build all NetComCoreServer   [$(ObjAsmDir)\Projects\X\NetCom\Core Test\Core Test Server]
 > Building NetComCoreServer project ...
 
@@ -815,7 +739,7 @@ Inheritance path: OA_Primer,OA_NetComProtocol,OA_NetComCoreServerProtocol
 NetComCoreServer.asm: ok
 
 > Linking object modules to EXE-file ... (Linker 14.44.35230.0)
-= Build all succeeded   Warnings: 0   Time: 3 s
+= Build all succeeded   Warnings: 0   Time: 4 s
 # Build all SRPS   [$(ObjAsmDir)\Projects\X\NetCom\Small Reverse Proxy Server]
 > Building SRPS project ...
 
@@ -832,7 +756,7 @@ NetComCoreServer.asm: ok
 > Compiling SRPS.rc resources ... (RC 10.0.10011.16384)
 > Assembling SRPS.asm project ... (UASM v2.60)
 > Linking object modules to EXE-file ... (Linker 14.44.35230.0)
-= Build all succeeded   Warnings: 0   Time: 5 s
+= Build all succeeded   Warnings: 0   Time: 6 s
 # Build all NetComStressClient   [$(ObjAsmDir)\Projects\X\NetCom\Stress Test\Stress Test Client]
 > Building NetComStressClient project ...
 
@@ -969,7 +893,7 @@ Inheritance path: OA_Primer,OA_NetComProtocol,OA_NetComStressServerProtocol
 NetComStressServer.asm: ok
 
 > Linking object modules to EXE-file ... (Linker 14.44.35230.0)
-= Build all succeeded   Warnings: 0   Time: 3 s
+= Build all succeeded   Warnings: 0   Time: 4 s
 # Build all NNet   [$(ObjAsmDir)\Projects\X\NNet]
 > Building NNet project ...
 
@@ -1040,7 +964,7 @@ NNet.asm: ok
 > Compiling OA_Tools.rc resources ... (RC 10.0.10011.16384)
 > Assembling OA_Tools.asm project ... (UASM v2.60)
 > Linking object modules to EXE-file ... (Linker 14.44.35230.0)
-= Build all succeeded   Warnings: 0   Time: 14 s
+= Build all succeeded   Warnings: 0   Time: 12 s
 # Build all OcxContainer   [$(ObjAsmDir)\Projects\X\OcxContainer]
 > Building OcxContainer project ...
 
@@ -1121,7 +1045,7 @@ Inheritance path: OA_Primer,OA_Streamable,OA_WinPrimer,OA_Window,OA_WinApp,OA_Sd
 OcxContainer.asm: ok
 
 > Linking object modules to EXE-file ... (Linker 14.44.35230.0)
-= Build all succeeded   Warnings: 0   Time: 3 s
+= Build all succeeded   Warnings: 0   Time: 5 s
 # Build all ExcelHost   [$(ObjAsmDir)\Projects\X\Office\ExcelHost]
 > Building ExcelHost project ...
 
@@ -1135,7 +1059,7 @@ OcxContainer.asm: ok
 
 > Assembling ExcelHost.asm project ... (UASM v2.60)
 > Linking object modules to EXE-file ... (Linker 14.44.35230.0)
-= Build all succeeded   Warnings: 0   Time: 2 s
+= Build all succeeded   Warnings: 0   Time: 3 s
 # Build all WordHost   [$(ObjAsmDir)\Projects\X\Office\WordHost]
 > Building WordHost project ...
 
@@ -1166,18 +1090,18 @@ OcxContainer.asm: ok
 > Compiling OpenAiApp.rc resources ... (RC 10.0.10011.16384)
 > Assembling OpenAiApp.asm project ... (UASM v2.60)
 > Linking object modules to EXE-file ... (Linker 14.44.35230.0)
-= Build all succeeded   Warnings: 0   Time: 2 s
-# Build all PCRE_Demo   [$(ObjAsmDir)\Projects\X\PCRE_Demo]
-> Building PCRE_Demo project ...
+= Build all succeeded   Warnings: 0   Time: 4 s
+# Build all PCRE2_Demo   [$(ObjAsmDir)\Projects\X\PCRE2_Demo]
+> Building PCRE2_Demo project ...
 
 
-> Compiling PCRE_Demo.rc resources ... (RC 10.0.10011.16384)
+> Compiling PCRE2_Demo.rc resources ... (RC 10.0.10011.16384)
 Using codepage 1252 as default
-Creating PCRE_Demo.res
+Creating PCRE2_Demo.res
 
-PCRE_Demo.rc
+PCRE2_Demo.rc
 
-> Assembling PCRE_Demo.asm project ... (UASM v2.60)
+> Assembling PCRE2_Demo.asm project ... (UASM v2.60)
 OOP Support:    ENABLED
 Platform:       WINDOWS
 User Interface: NONE
@@ -1190,10 +1114,10 @@ Inheritance path: OA_Primer,OA_DesLUT
 Inheritance path: OA_Primer,OA_Stream
 Inheritance path: OA_Primer,OA_Streamable
 Inheritance path: OA_Primer,OA_Streamable,OA_RegExW
-PCRE_Demo.asm: ok
+PCRE2_Demo.asm: ok
 
 > Linking object modules to EXE-file ... (Linker 14.44.35230.0)
-= Build all succeeded   Warnings: 0   Time: 2 s
+= Build all succeeded   Warnings: 0   Time: 1 s
 # Build all PixelmapApp   [$(ObjAsmDir)\Projects\X\Pixelmap]
 > Building PixelmapApp project ...
 
@@ -1210,7 +1134,7 @@ PCRE_Demo.asm: ok
 > Compiling PixelmapApp.rc resources ... (RC 10.0.10011.16384)
 > Assembling PixelmapApp.asm project ... (UASM v2.60)
 > Linking object modules to EXE-file ... (Linker 14.44.35230.0)
-= Build all succeeded   Warnings: 0   Time: 3 s
+= Build all succeeded   Warnings: 0   Time: 4 s
 # Build all QR_Code   [$(ObjAsmDir)\Projects\X\QR Code]
 > Building QR_Code project ...
 
@@ -1227,8 +1151,8 @@ PCRE_Demo.asm: ok
 > Compiling QR_Code.rc resources ... (RC 10.0.10011.16384)
 > Assembling QR_Code.asm project ... (UASM v2.60)
 > Linking object modules to EXE-file ... (Linker 14.44.35230.0)
-= Build all succeeded   Warnings: 0   Time: 2 s
-# Build all QueryCpuFeature   [$(ObjAsmDir)\Projects\X\Query CPU Feature]
+= Build all succeeded   Warnings: 0   Time: 3 s
+# Build all QueryCpuFeature   [$(ObjAsmDir)\Projects\X\Query CPU\Query CPU Feature]
 > Building QueryCpuFeature project ...
 
   Platform:       WINDOWS
@@ -1245,7 +1169,7 @@ PCRE_Demo.asm: ok
 > Assembling QueryCpuFeature.asm project ... (UASM v2.60)
 > Linking object modules to EXE-file ... (Linker 14.44.35230.0)
 = Build all succeeded   Warnings: 0   Time: 2 s
-# Build all QueryCpuStruct   [$(ObjAsmDir)\Projects\X\Query CPU Structure]
+# Build all QueryCpuStruct   [$(ObjAsmDir)\Projects\X\Query CPU\Query CPU Structure]
 > Building QueryCpuStruct project ...
 
   Platform:       WINDOWS
@@ -1261,8 +1185,8 @@ PCRE_Demo.asm: ok
 > Compiling QueryCpuStruct.rc resources ... (RC 10.0.10011.16384)
 > Assembling QueryCpuStruct.asm project ... (UASM v2.60)
 > Linking object modules to EXE-file ... (Linker 14.44.35230.0)
-= Build all succeeded   Warnings: 0   Time: 1 s
-# Build all QueryCpuValue   [$(ObjAsmDir)\Projects\X\Query CPU Value]
+= Build all succeeded   Warnings: 0   Time: 2 s
+# Build all QueryCpuValue   [$(ObjAsmDir)\Projects\X\Query CPU\Query CPU Value]
 > Building QueryCpuValue project ...
 
   Platform:       WINDOWS
@@ -1312,7 +1236,7 @@ Inheritance path: OA_Primer,OA_Streamable,OA_DataHost
 RedBlackTreeDemo.asm: ok
 
 > Linking object modules to EXE-file ... (Linker 14.44.35230.0)
-= Build all succeeded   Warnings: 0   Time: 2 s
+= Build all succeeded   Warnings: 0   Time: 3 s
 # Build all Relocatable   [$(ObjAsmDir)\Projects\X\Relocatable]
 > Building Relocatable project ...
 
@@ -1370,7 +1294,7 @@ ResGuard.asm: ok
 Zugriff verweigert
         0 Datei(en) kopiert.
 Warning: ResGuard64.dll was not copied to C:\WINDOWS\System32 (administrator rights needed?)
-= Build all succeeded   Warnings: 0   Time: 89 s
+= Build all succeeded   Warnings: 0   Time: 115 s
 # Build all RibbonApp   [$(ObjAsmDir)\Projects\X\RibbonApp]
 > Building RibbonApp project ...
 
@@ -1405,9 +1329,9 @@ Warning: ResGuard64.dll was not copied to C:\WINDOWS\System32 (administrator rig
 > Compiling ScriptHost.rc resources ... (RC 10.0.10011.16384)
 > Assembling ScriptHost.asm project ... (UASM v2.60)
 > Linking object modules to EXE-file ... (Linker 14.44.35230.0)
-= Build all succeeded   Warnings: 0   Time: 3 s
-# Build all Demo10_Serial   [$(ObjAsmDir)\Projects\X\Serialization]
-> Building Demo10_Serial project ...
+= Build all succeeded   Warnings: 0   Time: 5 s
+# Build all Example10_Serial   [$(ObjAsmDir)\Projects\X\Serialization]
+> Building Example10_Serial project ...
 
   Platform:       WINDOWS
   User Interface: GUI
@@ -1417,12 +1341,12 @@ Warning: ResGuard64.dll was not copied to C:\WINDOWS\System32 (administrator rig
   String Type:    WIDE
   Mode:           RELEASE
 
-> BuildInfo is processing Demo10_Serial_Shared.inc ...
-> Inc2RC is converting Demo10_Serial_Shared.inc ...
-> Compiling Demo10_Serial.rc resources ... (RC 10.0.10011.16384)
-> Assembling Demo10_Serial.asm project ... (UASM v2.60)
+> BuildInfo is processing Example10_Serial_Shared.inc ...
+> Inc2RC is converting Example10_Serial_Shared.inc ...
+> Compiling Example10_Serial.rc resources ... (RC 10.0.10011.16384)
+> Assembling Example10_Serial.asm project ... (UASM v2.60)
 > Linking object modules to EXE-file ... (Linker 14.44.35230.0)
-= Build all succeeded   Warnings: 0   Time: 5 s
+= Build all succeeded   Warnings: 0   Time: 6 s
 # Build all SVC_Template   [$(ObjAsmDir)\Projects\X\Service\Service Template]
 > Building SVC_Template project ...
 
@@ -1455,7 +1379,7 @@ Inheritance path: OA_Primer,OA_Streamable,OA_Service,OA_Service2
 SVC_Template.asm: ok
 
 > Linking object modules to EXE-file ... (Linker 14.44.35230.0)
-= Build all succeeded   Warnings: 0   Time: 2 s
+= Build all succeeded   Warnings: 0   Time: 4 s
 # Build all SVC_Client   [$(ObjAsmDir)\Projects\X\Service\ServicePipeClient]
 > Building SVC_Client project ...
 
@@ -1505,7 +1429,7 @@ Inheritance path: OA_Primer,OA_Streamable,OA_WinPrimer,OA_Window,OA_WinApp,OA_Dl
 SVC_Client.asm: ok
 
 > Linking object modules to EXE-file ... (Linker 14.44.35230.0)
-= Build all succeeded   Warnings: 0   Time: 2 s
+= Build all succeeded   Warnings: 0   Time: 3 s
 # Build all SVC_Server   [$(ObjAsmDir)\Projects\X\Service\ServicePipeServer]
 > Building SVC_Server project ...
 
@@ -1538,7 +1462,7 @@ Inheritance path: OA_Primer,OA_Streamable,OA_Service,OA_Service2
 SVC_Server.asm: ok
 
 > Linking object modules to EXE-file ... (Linker 14.44.35230.0)
-= Build all succeeded   Warnings: 0   Time: 1 s
+= Build all succeeded   Warnings: 0   Time: 2 s
 # Build all ShortCut   [$(ObjAsmDir)\Projects\X\ShortCut]
 > Building ShortCut project ...
 
@@ -1572,7 +1496,7 @@ SVC_Server.asm: ok
 > Compiling SkinApp.rc resources ... (RC 10.0.10011.16384)
 > Assembling SkinApp.asm project ... (UASM v2.60)
 > Linking object modules to EXE-file ... (Linker 14.44.35230.0)
-= Build all succeeded   Warnings: 0   Time: 3 s
+= Build all succeeded   Warnings: 0   Time: 6 s
 # Build all SpinningThrobber   [$(ObjAsmDir)\Projects\X\SpinningThrobber]
 > Building SpinningThrobber project ...
 
@@ -1589,7 +1513,7 @@ SVC_Server.asm: ok
 > Compiling SpinningThrobber.rc resources ... (RC 10.0.10011.16384)
 > Assembling SpinningThrobber.asm project ... (UASM v2.60)
 > Linking object modules to EXE-file ... (Linker 14.44.35230.0)
-= Build all succeeded   Warnings: 0   Time: 4 s
+= Build all succeeded   Warnings: 0   Time: 5 s
 # Build all SplashDemo   [$(ObjAsmDir)\Projects\X\Splash]
 > Building SplashDemo project ...
 
@@ -1606,8 +1530,8 @@ SVC_Server.asm: ok
 > Compiling SplashDemo.rc resources ... (RC 10.0.10011.16384)
 > Assembling SplashDemo.asm project ... (UASM v2.60)
 > Linking object modules to EXE-file ... (Linker 14.44.35230.0)
-= Build all succeeded   Warnings: 0   Time: 2 s
-# Build all TextViewDemo   [$(ObjAsmDir)\Projects\X\TextView]
+= Build all succeeded   Warnings: 0   Time: 3 s
+# Build all TextViewDemo   [$(ObjAsmDir)\Projects\X\TextView\TextView About]
 > Building TextViewDemo project ...
 
   Platform:       WINDOWS
@@ -1623,8 +1547,8 @@ SVC_Server.asm: ok
 > Compiling TextViewDemo.rc resources ... (RC 10.0.10011.16384)
 > Assembling TextViewDemo.asm project ... (UASM v2.60)
 > Linking object modules to EXE-file ... (Linker 14.44.35230.0)
-= Build all succeeded   Warnings: 0   Time: 3 s
-# Build all TextViewControls   [$(ObjAsmDir)\Projects\X\TextView Controls]
+= Build all succeeded   Warnings: 0   Time: 5 s
+# Build all TextViewControls   [$(ObjAsmDir)\Projects\X\TextView\TextView Controls]
 > Building TextViewControls project ...
 
   Platform:       WINDOWS
@@ -1641,7 +1565,7 @@ SVC_Server.asm: ok
 > Assembling TextViewControls.asm project ... (UASM v2.60)
 > Linking object modules to EXE-file ... (Linker 14.44.35230.0)
 = Build all succeeded   Warnings: 0   Time: 4 s
-# Build all TextViewDemo   [$(ObjAsmDir)\Projects\X\TextView Word Break]
+# Build all TextViewDemo   [$(ObjAsmDir)\Projects\X\TextView\TextView Word Break]
 > Building TextViewDemo project ...
 
 > BuildInfo is processing TextViewDemo_Shared.inc ...
@@ -1698,7 +1622,7 @@ Inheritance path: OA_Primer,OA_Streamable,OA_WinPrimer,OA_Window,OA_WinApp,OA_Sd
 TextViewDemo.asm: ok
 
 > Linking object modules to EXE-file ... (Linker 14.44.35230.0)
-= Build all succeeded   Warnings: 0   Time: 3 s
+= Build all succeeded   Warnings: 0   Time: 4 s
 # Build all GetNetworkTime   [$(ObjAsmDir)\Projects\X\Time Sync]
 > Building GetNetworkTime project ...
 
@@ -1733,7 +1657,7 @@ Mode:           DEBUG
 GetNetworkTime.asm: ok
 
 > Linking object modules to EXE-file ... (Linker 14.44.35230.0)
-= Build all succeeded   Warnings: 0   Time: 1 s
+= Build all succeeded   Warnings: 0   Time: 2 s
 # Build all TranslucentWindow   [$(ObjAsmDir)\Projects\X\Translucent Window]
 > Building TranslucentWindow project ...
 
@@ -1750,8 +1674,8 @@ GetNetworkTime.asm: ok
 > Compiling TranslucentWindow.rc resources ... (RC 10.0.10011.16384)
 > Assembling TranslucentWindow.asm project ... (UASM v2.60)
 > Linking object modules to EXE-file ... (Linker 14.44.35230.0)
-= Build all succeeded   Warnings: 0   Time: 2 s
-# Build all BenchmarkUEFI   [$(ObjAsmDir)\Projects\X\UEFI_Benchmark]
+= Build all succeeded   Warnings: 0   Time: 3 s
+# Build all BenchmarkUEFI   [$(ObjAsmDir)\Projects\X\UEFI\UEFI_Benchmark]
 > Building BenchmarkUEFI project ...
 
 > BuildInfo is processing BenchmarkUEFI_Shared.inc ...
@@ -1778,8 +1702,8 @@ BenchmarkUEFI.asm: ok
 
 > Converting DLL to EFI image...
 Created BenchmarkUEFI.efi
-= Build all succeeded   Warnings: 0   Time: 2 s
-# Build all DarylUEFI   [$(ObjAsmDir)\Projects\X\UEFI_Daryl]
+= Build all succeeded   Warnings: 0   Time: 1 s
+# Build all DarylUEFI   [$(ObjAsmDir)\Projects\X\UEFI\UEFI_Daryl]
 > Building DarylUEFI project ...
 
   Platform:       UEFI
@@ -1793,8 +1717,8 @@ Created BenchmarkUEFI.efi
 > Assembling DarylUEFI.asm project ... (UASM v2.60)
 > Linking object modules to DLL-file ... (Linker 14.44.35230.0)
 > Converting DLL to EFI image...
-= Build all succeeded   Warnings: 0   Time: 0 s
-# Build all HelloObjAsm   [$(ObjAsmDir)\Projects\X\UEFI_HelloObjAsm]
+= Build all succeeded   Warnings: 0   Time: 1 s
+# Build all HelloObjAsm   [$(ObjAsmDir)\Projects\X\UEFI\UEFI_HelloObjAsm]
 > Building HelloObjAsm project ...
 
 > BuildInfo is processing HelloObjAsm_Shared.inc ...
@@ -1826,7 +1750,7 @@ HelloObjAsm.asm: ok
 > Converting DLL to EFI image...
 Created HelloObjAsm.efi
 = Build all succeeded   Warnings: 0   Time: 2 s
-# Build all WebCam   [$(ObjAsmDir)\Projects\X\WebCam]
+# Build all WebCam   [$(ObjAsmDir)\Projects\X\WebCam\WebCam - Video Capture]
 > Building WebCam project ...
 
   Platform:       WINDOWS
@@ -1842,7 +1766,7 @@ Created HelloObjAsm.efi
 > Compiling WebCam.rc resources ... (RC 10.0.10011.16384)
 > Assembling WebCam.asm project ... (UASM v2.60)
 > Linking object modules to EXE-file ... (Linker 14.44.35230.0)
-= Build all succeeded   Warnings: 0   Time: 2 s
+= Build all succeeded   Warnings: 0   Time: 3 s
 # Build all WndPosMgr   [$(ObjAsmDir)\Projects\X\WndPosMgr]
 > Building WndPosMgr project ...
 
@@ -1859,7 +1783,7 @@ Created HelloObjAsm.efi
 > Compiling WndPosMgr.rc resources ... (RC 10.0.10011.16384)
 > Assembling WndPosMgr.asm project ... (UASM v2.60)
 > Linking object modules to EXE-file ... (Linker 14.44.35230.0)
-= Build all succeeded   Warnings: 0   Time: 2 s
+= Build all succeeded   Warnings: 0   Time: 3 s
 # Build all XML   [$(ObjAsmDir)\Projects\X\XML_DOM]
 > Building XML project ...
 
@@ -1893,7 +1817,7 @@ Created HelloObjAsm.efi
 > Compiling XPropertyTreeTest.rc resources ... (RC 10.0.10011.16384)
 > Assembling XPropertyTreeTest.asm project ... (UASM v2.60)
 > Linking object modules to EXE-file ... (Linker 14.44.35230.0)
-= Build all succeeded   Warnings: 0   Time: 5 s
+= Build all succeeded   Warnings: 0   Time: 6 s
 # Build all XTreeViewDemo   [$(ObjAsmDir)\Projects\X\XTreeViewDemo]
 > Building XTreeViewDemo project ...
 
@@ -1911,5 +1835,847 @@ Created HelloObjAsm.efi
 > Assembling XTreeViewDemo.asm project ... (UASM v2.60)
 > Linking object modules to EXE-file ... (Linker 14.44.35230.0)
 = Build all succeeded   Warnings: 0   Time: 4 s
-= Build all, solution X Projects Solution: 69 succeeded, 0 failed, 0 skipped   Warnings: 0   Time: 395 s
+# Build all ChartCombo   [$(ObjAsmDir)\Projects\X\Charts\ComboChart]
+> Building ChartCombo project ...
+
+  Platform:       WINDOWS
+  User Interface: GUI
+  Binary Format:  EXE
+  Bitness:        64
+  OOP support:    ENABLED
+  String Type:    WIDE
+  Mode:           RELEASE
+
+> BuildInfo is processing ChartCombo_Shared.inc ...
+> Inc2RC is converting ChartCombo_Shared.inc ...
+> Compiling ChartCombo.rc resources ... (RC 10.0.10011.16384)
+> Assembling ChartCombo.asm project ... (UASM v2.60)
+> Linking object modules to EXE-file ... (Linker 14.44.35230.0)
+= Build all succeeded   Warnings: 0   Time: 8 s
+# Build all ChartPolar   [$(ObjAsmDir)\Projects\X\Charts\PolarChart]
+> Building ChartPolar project ...
+
+  Platform:       WINDOWS
+  User Interface: GUI
+  Binary Format:  EXE
+  Bitness:        64
+  OOP support:    ENABLED
+  String Type:    WIDE
+  Mode:           RELEASE
+
+> BuildInfo is processing ChartPolar_Shared.inc ...
+> Inc2RC is converting ChartPolar_Shared.inc ...
+> Compiling ChartPolar.rc resources ... (RC 10.0.10011.16384)
+> Assembling ChartPolar.asm project ... (UASM v2.60)
+> Linking object modules to EXE-file ... (Linker 14.44.35230.0)
+= Build all succeeded   Warnings: 0   Time: 9 s
+# Build all ChartXY   [$(ObjAsmDir)\Projects\X\Charts\XYChart]
+> Building ChartXY project ...
+
+  Platform:       WINDOWS
+  User Interface: GUI
+  Binary Format:  EXE
+  Bitness:        64
+  OOP support:    ENABLED
+  String Type:    WIDE
+  Mode:           RELEASE
+
+> BuildInfo is processing ChartXY_Shared.inc ...
+> Inc2RC is converting ChartXY_Shared.inc ...
+> Compiling ChartXY.rc resources ... (RC 10.0.10011.16384)
+> Assembling ChartXY.asm project ... (UASM v2.60)
+> Linking object modules to EXE-file ... (Linker 14.44.35230.0)
+= Build all succeeded   Warnings: 0   Time: 7 s
+# Build all ChartXYDecimation   [$(ObjAsmDir)\Projects\X\Charts\XYDecimationChart]
+> Building ChartXYDecimation project ...
+
+  Platform:       WINDOWS
+  User Interface: GUI
+  Binary Format:  EXE
+  Bitness:        64
+  OOP support:    ENABLED
+  String Type:    WIDE
+  Mode:           RELEASE
+
+> BuildInfo is processing ChartXYDecimation_Shared.inc ...
+> Inc2RC is converting ChartXYDecimation_Shared.inc ...
+> Compiling ChartXYDecimation.rc resources ... (RC 10.0.10011.16384)
+> Assembling ChartXYDecimation.asm project ... (UASM v2.60)
+> Linking object modules to EXE-file ... (Linker 14.44.35230.0)
+= Build all succeeded   Warnings: 0   Time: 8 s
+# Build all ConsoleApp   [$(ObjAsmDir)\Projects\X\ConsoleApp]
+> Building ConsoleApp project ...
+
+> BuildInfo is processing ConsoleApp_Shared.inc ...
+> Inc2RC is converting ConsoleApp_Shared.inc ...
+
+> Compiling ConsoleApp.rc resources ... (RC 10.0.10011.16384)
+Using codepage 1252 as default
+Creating ConsoleApp.res
+
+ConsoleApp.rc.
+Writing VERSION:1,	lang:0x409,	size 736.
+Writing 24:1,	lang:0x409,	size 2170.
+Writing ICON:1,	lang:0x0,	size 744
+Writing ICON:2,	lang:0x0,	size 296
+Writing ICON:3,	lang:0x0,	size 3752
+Writing ICON:4,	lang:0x0,	size 2216
+Writing ICON:5,	lang:0x0,	size 1384
+Writing ICON:6,	lang:0x0,	size 9640
+Writing ICON:7,	lang:0x0,	size 4264
+Writing ICON:8,	lang:0x0,	size 1128
+Writing GROUP_ICON:ICON_APP,	lang:0x0,	size 118
+
+> Assembling ConsoleApp.asm project ... (UASM v2.60)
+OOP Support:    ENABLED
+Platform:       WINDOWS
+User Interface: CONSOLE
+Binary Format:  EXE
+Bitness:        32
+String Type:    WIDE (UNICODE)
+Mode:           DEBUG
+Inheritance path: OA_Primer
+Inheritance path: OA_Primer,OA_DesLUT
+Inheritance path: OA_Primer,OA_Stream
+Inheritance path: OA_Primer,OA_Streamable
+Inheritance path: OA_Primer,OA_Streamable,OA_ConsoleApp
+Inheritance path: OA_Primer,OA_Streamable,OA_ConsoleApp,OA_Application
+ConsoleApp.asm: ok
+
+> Linking object modules to EXE-file ... (Linker 14.44.35230.0)
+= Build all succeeded   Warnings: 0   Time: 2 s
+# Build all Benchmark   [$(ObjAsmDir)\Projects\X\CUDA\Benchmark]
+> Building Benchmark project ...
+
+  Platform:       WINDOWS
+  User Interface: GUI
+  Binary Format:  EXE
+  Bitness:        64
+  OOP support:    ENABLED
+  String Type:    WIDE
+  Mode:           RELEASE
+
+> BuildInfo is processing Benchmark_Shared.inc ...
+> Inc2RC is converting Benchmark_Shared.inc ...
+> Compiling Benchmark.rc resources ... (RC 10.0.10011.16384)
+> Assembling Benchmark.asm project ... (UASM v2.60)
+> Linking object modules to EXE-file ... (Linker 14.44.35230.0)
+= Build all succeeded   Warnings: 0   Time: 2 s
+# Build all DeviceInfo   [$(ObjAsmDir)\Projects\X\CUDA\DeviceInfo]
+> Building DeviceInfo project ...
+
+  Platform:       WINDOWS
+  User Interface: GUI
+  Binary Format:  EXE
+  Bitness:        64
+  OOP support:    ENABLED
+  String Type:    WIDE
+  Mode:           RELEASE
+
+> BuildInfo is processing DeviceInfo_Shared.inc ...
+> Inc2RC is converting DeviceInfo_Shared.inc ...
+> Compiling DeviceInfo.rc resources ... (RC 10.0.10011.16384)
+> Assembling DeviceInfo.asm project ... (UASM v2.60)
+> Linking object modules to EXE-file ... (Linker 14.44.35230.0)
+= Build all succeeded   Warnings: 0   Time: 3 s
+# Build all FFT   [$(ObjAsmDir)\Projects\X\CUDA\FFT]
+> Building FFT project ...
+
+  Platform:       WINDOWS
+  User Interface: GUI
+  Binary Format:  EXE
+  Bitness:        64
+  OOP support:    ENABLED
+  String Type:    WIDE
+  Mode:           RELEASE
+
+> BuildInfo is processing FFT_Shared.inc ...
+> Inc2RC is converting FFT_Shared.inc ...
+> Compiling FFT.rc resources ... (RC 10.0.10011.16384)
+> Assembling FFT.asm project ... (UASM v2.60)
+> Linking object modules to EXE-file ... (Linker 14.44.35230.0)
+= Build all succeeded   Warnings: 0   Time: 3 s
+# Build all ImageFilter   [$(ObjAsmDir)\Projects\X\CUDA\ImageFilter]
+> Building ImageFilter project ...
+
+  Platform:       WINDOWS
+  User Interface: GUI
+  Binary Format:  EXE
+  Bitness:        64
+  OOP support:    ENABLED
+  String Type:    WIDE
+  Mode:           RELEASE
+
+> BuildInfo is processing ImageFilter_Shared.inc ...
+> Inc2RC is converting ImageFilter_Shared.inc ...
+> Compiling ImageFilter.rc resources ... (RC 10.0.10011.16384)
+> Assembling ImageFilter.asm project ... (UASM v2.60)
+> Linking object modules to EXE-file ... (Linker 14.44.35230.0)
+= Build all succeeded   Warnings: 0   Time: 3 s
+# Build all CudaApp   [$(ObjAsmDir)\Projects\X\CUDA\lg2]
+> Building CudaApp project ...
+
+  Platform:       WINDOWS
+  User Interface: GUI
+  Binary Format:  EXE
+  Bitness:        64
+  OOP support:    ENABLED
+  String Type:    WIDE
+  Mode:           RELEASE
+
+> BuildInfo is processing CudaApp_Shared.inc ...
+> Inc2RC is converting CudaApp_Shared.inc ...
+> Compiling CudaApp.rc resources ... (RC 10.0.10011.16384)
+> Assembling CudaApp.asm project ... (UASM v2.60)
+> Linking object modules to EXE-file ... (Linker 14.44.35230.0)
+= Build all succeeded   Warnings: 0   Time: 2 s
+# Build all Mandelbrot   [$(ObjAsmDir)\Projects\X\CUDA\Mandelbrot]
+> Building Mandelbrot project ...
+
+  Platform:       WINDOWS
+  User Interface: GUI
+  Binary Format:  EXE
+  Bitness:        64
+  OOP support:    ENABLED
+  String Type:    WIDE
+  Mode:           RELEASE
+
+> BuildInfo is processing Mandelbrot_Shared.inc ...
+> Inc2RC is converting Mandelbrot_Shared.inc ...
+> Compiling Mandelbrot.rc resources ... (RC 10.0.10011.16384)
+> Assembling Mandelbrot.asm project ... (UASM v2.60)
+> Linking object modules to EXE-file ... (Linker 14.44.35230.0)
+= Build all succeeded   Warnings: 0   Time: 3 s
+# Build all NeuralNet   [$(ObjAsmDir)\Projects\X\CUDA\NeuralNet]
+> Building NeuralNet project ...
+
+  Platform:       WINDOWS
+  User Interface: GUI
+  Binary Format:  EXE
+  Bitness:        64
+  OOP support:    ENABLED
+  String Type:    WIDE
+  Mode:           RELEASE
+
+> BuildInfo is processing NeuralNet_Shared.inc ...
+> Inc2RC is converting NeuralNet_Shared.inc ...
+> Compiling NeuralNet.rc resources ... (RC 10.0.10011.16384)
+> Assembling NeuralNet.asm project ... (UASM v2.60)
+> Linking object modules to EXE-file ... (Linker 14.44.35230.0)
+= Build all succeeded   Warnings: 0   Time: 2 s
+# Build all DatabaseRelational   [$(ObjAsmDir)\Projects\X\Database\Database Relational]
+> Building DatabaseRelational project ...
+
+  Platform:       WINDOWS
+  User Interface: GUI
+  Binary Format:  EXE
+  Bitness:        64
+  OOP support:    ENABLED
+  String Type:    WIDE
+  Mode:           RELEASE
+
+> BuildInfo is processing DatabaseRelational_Shared.inc ...
+> Inc2RC is converting DatabaseRelational_Shared.inc ...
+> Compiling DatabaseRelational.rc resources ... (RC 10.0.10011.16384)
+> Assembling DatabaseRelational.asm project ... (UASM v2.60)
+> Linking object modules to EXE-file ... (Linker 14.44.35230.0)
+= Build all succeeded   Warnings: 0   Time: 4 s
+# Build all DxSetup   [$(ObjAsmDir)\Projects\X\DirectX\DX_01_Setup]
+> Building DxSetup project ...
+
+  Platform:       WINDOWS
+  User Interface: GUI
+  Binary Format:  EXE
+  Bitness:        64
+  OOP support:    ENABLED
+  String Type:    WIDE
+  Mode:           RELEASE
+
+> BuildInfo is processing DxSetup_Shared.inc ...
+> Inc2RC is converting DxSetup_Shared.inc ...
+> Compiling DxSetup.rc resources ... (RC 10.0.10011.16384)
+> Assembling DxSetup.asm project ... (UASM v2.60)
+> Linking object modules to EXE-file ... (Linker 14.44.35230.0)
+= Build all succeeded   Warnings: 0   Time: 5 s
+# Build all DxTextDemo   [$(ObjAsmDir)\Projects\X\DirectX\DX_02_Text]
+> Building DxTextDemo project ...
+
+  Platform:       WINDOWS
+  User Interface: GUI
+  Binary Format:  EXE
+  Bitness:        64
+  OOP support:    ENABLED
+  String Type:    WIDE
+  Mode:           RELEASE
+
+> BuildInfo is processing DxTextDemo_Shared.inc ...
+> Inc2RC is converting DxTextDemo_Shared.inc ...
+> Compiling DxTextDemo.rc resources ... (RC 10.0.10011.16384)
+> Assembling DxTextDemo.asm project ... (UASM v2.60)
+> Linking object modules to EXE-file ... (Linker 14.44.35230.0)
+= Build all succeeded   Warnings: 0   Time: 4 s
+# Build all DxCameraDemo   [$(ObjAsmDir)\Projects\X\DirectX\DX_03_Camera]
+> Building DxCameraDemo project ...
+
+  Platform:       WINDOWS
+  User Interface: GUI
+  Binary Format:  EXE
+  Bitness:        64
+  OOP support:    ENABLED
+  String Type:    WIDE
+  Mode:           RELEASE
+
+> BuildInfo is processing DxCameraDemo_Shared.inc ...
+> Inc2RC is converting DxCameraDemo_Shared.inc ...
+> Compiling DxCameraDemo.rc resources ... (RC 10.0.10011.16384)
+> Assembling DxCameraDemo.asm project ... (UASM v2.60)
+> Linking object modules to EXE-file ... (Linker 14.44.35230.0)
+= Build all succeeded   Warnings: 0   Time: 4 s
+# Build all DxMeshDemo   [$(ObjAsmDir)\Projects\X\DirectX\DX_04_Mesh]
+> Building DxMeshDemo project ...
+
+  Platform:       WINDOWS
+  User Interface: GUI
+  Binary Format:  EXE
+  Bitness:        64
+  OOP support:    ENABLED
+  String Type:    WIDE
+  Mode:           RELEASE
+
+> BuildInfo is processing DxMeshDemo_Shared.inc ...
+> Inc2RC is converting DxMeshDemo_Shared.inc ...
+> Compiling DxMeshDemo.rc resources ... (RC 10.0.10011.16384)
+> Assembling DxMeshDemo.asm project ... (UASM v2.60)
+> Linking object modules to EXE-file ... (Linker 14.44.35230.0)
+= Build all succeeded   Warnings: 0   Time: 4 s
+# Build all DxAppDemo   [$(ObjAsmDir)\Projects\X\DirectX\DX_05_Application]
+> Building DxAppDemo project ...
+
+  Platform:       WINDOWS
+  User Interface: GUI
+  Binary Format:  EXE
+  Bitness:        64
+  OOP support:    ENABLED
+  String Type:    WIDE
+  Mode:           RELEASE
+
+> BuildInfo is processing DxAppDemo_Shared.inc ...
+> Inc2RC is converting DxAppDemo_Shared.inc ...
+> Compiling DxAppDemo.rc resources ... (RC 10.0.10011.16384)
+> Assembling DxAppDemo.asm project ... (UASM v2.60)
+> Linking object modules to EXE-file ... (Linker 14.44.35230.0)
+= Build all succeeded   Warnings: 0   Time: 5 s
+# Build all DxParticleDemo   [$(ObjAsmDir)\Projects\X\DirectX\DX_06_Particle]
+> Building DxParticleDemo project ...
+
+  Platform:       WINDOWS
+  User Interface: GUI
+  Binary Format:  EXE
+  Bitness:        64
+  OOP support:    ENABLED
+  String Type:    WIDE
+  Mode:           RELEASE
+
+> BuildInfo is processing DxParticleDemo_Shared.inc ...
+> Inc2RC is converting DxParticleDemo_Shared.inc ...
+> Compiling DxParticleDemo.rc resources ... (RC 10.0.10011.16384)
+> Assembling DxParticleDemo.asm project ... (UASM v2.60)
+> Linking object modules to EXE-file ... (Linker 14.44.35230.0)
+= Build all succeeded   Warnings: 0   Time: 6 s
+# Build all DxSkyBoxDemo   [$(ObjAsmDir)\Projects\X\DirectX\DX_07_SkyBox]
+> Building DxSkyBoxDemo project ...
+
+  Platform:       WINDOWS
+  User Interface: GUI
+  Binary Format:  EXE
+  Bitness:        64
+  OOP support:    ENABLED
+  String Type:    WIDE
+  Mode:           RELEASE
+
+> BuildInfo is processing DxSkyBoxDemo_Shared.inc ...
+> Inc2RC is converting DxSkyBoxDemo_Shared.inc ...
+> Compiling DxSkyBoxDemo.rc resources ... (RC 10.0.10011.16384)
+> Assembling DxSkyBoxDemo.asm project ... (UASM v2.60)
+> Linking object modules to EXE-file ... (Linker 14.44.35230.0)
+= Build all succeeded   Warnings: 0   Time: 5 s
+# Build all DxInputDemo   [$(ObjAsmDir)\Projects\X\DirectX\DX_08_Input]
+> Building DxInputDemo project ...
+
+  Platform:       WINDOWS
+  User Interface: GUI
+  Binary Format:  EXE
+  Bitness:        64
+  OOP support:    ENABLED
+  String Type:    WIDE
+  Mode:           RELEASE
+
+> BuildInfo is processing DxInputDemo_Shared.inc ...
+> Inc2RC is converting DxInputDemo_Shared.inc ...
+> Compiling DxInputDemo.rc resources ... (RC 10.0.10011.16384)
+> Assembling DxInputDemo.asm project ... (UASM v2.60)
+> Linking object modules to EXE-file ... (Linker 14.44.35230.0)
+= Build all succeeded   Warnings: 0   Time: 5 s
+# Build all DxInstanceDemo   [$(ObjAsmDir)\Projects\X\DirectX\DX_09_Instances]
+> Building DxInstanceDemo project ...
+
+  Platform:       WINDOWS
+  User Interface: GUI
+  Binary Format:  EXE
+  Bitness:        64
+  OOP support:    ENABLED
+  String Type:    WIDE
+  Mode:           RELEASE
+
+> BuildInfo is processing DxInstanceDemo_Shared.inc ...
+> Inc2RC is converting DxInstanceDemo_Shared.inc ...
+> Compiling DxInstanceDemo.rc resources ... (RC 10.0.10011.16384)
+> Assembling DxInstanceDemo.asm project ... (UASM v2.60)
+> Linking object modules to EXE-file ... (Linker 14.44.35230.0)
+= Build all succeeded   Warnings: 0   Time: 5 s
+# Build all DxVectorsDemo   [$(ObjAsmDir)\Projects\X\DirectX\DX_10_Vectors]
+> Building DxVectorsDemo project ...
+
+  Platform:       WINDOWS
+  User Interface: GUI
+  Binary Format:  EXE
+  Bitness:        64
+  OOP support:    ENABLED
+  String Type:    WIDE
+  Mode:           RELEASE
+
+> BuildInfo is processing DxVectorsDemo_Shared.inc ...
+> Inc2RC is converting DxVectorsDemo_Shared.inc ...
+> Compiling DxVectorsDemo.rc resources ... (RC 10.0.10011.16384)
+> Assembling DxVectorsDemo.asm project ... (UASM v2.60)
+> Linking object modules to EXE-file ... (Linker 14.44.35230.0)
+= Build all succeeded   Warnings: 0   Time: 5 s
+# Build all DxSkinMeshDemo   [$(ObjAsmDir)\Projects\X\DirectX\DX_11_SkinMesh]
+> Building DxSkinMeshDemo project ...
+
+  Platform:       WINDOWS
+  User Interface: GUI
+  Binary Format:  EXE
+  Bitness:        64
+  OOP support:    ENABLED
+  String Type:    WIDE
+  Mode:           RELEASE
+
+> BuildInfo is processing DxSkinMeshDemo_Shared.inc ...
+> Inc2RC is converting DxSkinMeshDemo_Shared.inc ...
+> Compiling DxSkinMeshDemo.rc resources ... (RC 10.0.10011.16384)
+> Assembling DxSkinMeshDemo.asm project ... (UASM v2.60)
+> Linking object modules to EXE-file ... (Linker 14.44.35230.0)
+= Build all succeeded   Warnings: 0   Time: 6 s
+# Build all DxAttachedMeshDemo   [$(ObjAsmDir)\Projects\X\DirectX\DX_12_AttachedMesh]
+> Building DxAttachedMeshDemo project ...
+
+  Platform:       WINDOWS
+  User Interface: GUI
+  Binary Format:  EXE
+  Bitness:        64
+  OOP support:    ENABLED
+  String Type:    WIDE
+  Mode:           RELEASE
+
+> BuildInfo is processing DxAttachedMeshDemo_Shared.inc ...
+> Inc2RC is converting DxAttachedMeshDemo_Shared.inc ...
+> Compiling DxAttachedMeshDemo.rc resources ... (RC 10.0.10011.16384)
+> Assembling DxAttachedMeshDemo.asm project ... (UASM v2.60)
+> Linking object modules to EXE-file ... (Linker 14.44.35230.0)
+= Build all succeeded   Warnings: 0   Time: 6 s
+# Build all DxScriptDemo   [$(ObjAsmDir)\Projects\X\DirectX\DX_13_Scripting]
+> Building DxScriptDemo project ...
+
+  Platform:       WINDOWS
+  User Interface: GUI
+  Binary Format:  EXE
+  Bitness:        64
+  OOP support:    ENABLED
+  String Type:    WIDE
+  Mode:           RELEASE
+
+> BuildInfo is processing DxScriptDemo_Shared.inc ...
+> Inc2RC is converting DxScriptDemo_Shared.inc ...
+> Compiling DxScriptDemo.rc resources ... (RC 10.0.10011.16384)
+> Assembling DxScriptDemo.asm project ... (UASM v2.60)
+> Linking object modules to EXE-file ... (Linker 14.44.35230.0)
+= Build all succeeded   Warnings: 0   Time: 5 s
+# Build all DxLightingDemo   [$(ObjAsmDir)\Projects\X\DirectX\DX_14_Lighting]
+> Building DxLightingDemo project ...
+
+  Platform:       WINDOWS
+  User Interface: GUI
+  Binary Format:  EXE
+  Bitness:        64
+  OOP support:    ENABLED
+  String Type:    WIDE
+  Mode:           RELEASE
+
+> BuildInfo is processing DxLightingDemo_Shared.inc ...
+> Inc2RC is converting DxLightingDemo_Shared.inc ...
+> Compiling DxLightingDemo.rc resources ... (RC 10.0.10011.16384)
+> Assembling DxLightingDemo.asm project ... (UASM v2.60)
+> Linking object modules to EXE-file ... (Linker 14.44.35230.0)
+= Build all succeeded   Warnings: 0   Time: 5 s
+# Build all DxHdrDemo   [$(ObjAsmDir)\Projects\X\DirectX\DX_15_HDR]
+> Building DxHdrDemo project ...
+
+  Platform:       WINDOWS
+  User Interface: GUI
+  Binary Format:  EXE
+  Bitness:        64
+  OOP support:    ENABLED
+  String Type:    WIDE
+  Mode:           RELEASE
+
+> BuildInfo is processing DxHdrDemo_Shared.inc ...
+> Inc2RC is converting DxHdrDemo_Shared.inc ...
+> Compiling DxHdrDemo.rc resources ... (RC 10.0.10011.16384)
+> Assembling DxHdrDemo.asm project ... (UASM v2.60)
+> Linking object modules to EXE-file ... (Linker 14.44.35230.0)
+= Build all succeeded   Warnings: 0   Time: 5 s
+# Build all DxShadowDemo   [$(ObjAsmDir)\Projects\X\DirectX\DX_16_Shadows]
+> Building DxShadowDemo project ...
+
+  Platform:       WINDOWS
+  User Interface: GUI
+  Binary Format:  EXE
+  Bitness:        64
+  OOP support:    ENABLED
+  String Type:    WIDE
+  Mode:           RELEASE
+
+> BuildInfo is processing DxShadowDemo_Shared.inc ...
+> Inc2RC is converting DxShadowDemo_Shared.inc ...
+> Compiling DxShadowDemo.rc resources ... (RC 10.0.10011.16384)
+> Assembling DxShadowDemo.asm project ... (UASM v2.60)
+> Linking object modules to EXE-file ... (Linker 14.44.35230.0)
+= Build all succeeded   Warnings: 0   Time: 5 s
+# Build all DxGeometryDemo   [$(ObjAsmDir)\Projects\X\DirectX\DX_17_GeometryShader]
+> Building DxGeometryDemo project ...
+
+  Platform:       WINDOWS
+  User Interface: GUI
+  Binary Format:  EXE
+  Bitness:        64
+  OOP support:    ENABLED
+  String Type:    WIDE
+  Mode:           RELEASE
+
+> BuildInfo is processing DxGeometryDemo_Shared.inc ...
+> Inc2RC is converting DxGeometryDemo_Shared.inc ...
+> Compiling DxGeometryDemo.rc resources ... (RC 10.0.10011.16384)
+> Assembling DxGeometryDemo.asm project ... (UASM v2.60)
+> Linking object modules to EXE-file ... (Linker 14.44.35230.0)
+= Build all succeeded   Warnings: 0   Time: 5 s
+# Build all DxTerrainDemo   [$(ObjAsmDir)\Projects\X\DirectX\DX_18_Tessellation]
+> Building DxTerrainDemo project ...
+
+  Platform:       WINDOWS
+  User Interface: GUI
+  Binary Format:  EXE
+  Bitness:        64
+  OOP support:    ENABLED
+  String Type:    WIDE
+  Mode:           RELEASE
+
+> BuildInfo is processing DxTerrainDemo_Shared.inc ...
+> Inc2RC is converting DxTerrainDemo_Shared.inc ...
+> Compiling DxTerrainDemo.rc resources ... (RC 10.0.10011.16384)
+> Assembling DxTerrainDemo.asm project ... (UASM v2.60)
+> Linking object modules to EXE-file ... (Linker 14.44.35230.0)
+= Build all succeeded   Warnings: 0   Time: 5 s
+# Build all DxComputeDemo   [$(ObjAsmDir)\Projects\X\DirectX\DX_19_ComputeParticles]
+> Building DxComputeDemo project ...
+
+  Platform:       WINDOWS
+  User Interface: GUI
+  Binary Format:  EXE
+  Bitness:        64
+  OOP support:    ENABLED
+  String Type:    WIDE
+  Mode:           RELEASE
+
+> BuildInfo is processing DxComputeDemo_Shared.inc ...
+> Inc2RC is converting DxComputeDemo_Shared.inc ...
+> Compiling DxComputeDemo.rc resources ... (RC 10.0.10011.16384)
+> Assembling DxComputeDemo.asm project ... (UASM v2.60)
+> Linking object modules to EXE-file ... (Linker 14.44.35230.0)
+= Build all succeeded   Warnings: 0   Time: 5 s
+# Build all DxDeferredDemo   [$(ObjAsmDir)\Projects\X\DirectX\DX_20_Deferred]
+> Building DxDeferredDemo project ...
+
+  Platform:       WINDOWS
+  User Interface: GUI
+  Binary Format:  EXE
+  Bitness:        64
+  OOP support:    ENABLED
+  String Type:    WIDE
+  Mode:           RELEASE
+
+> BuildInfo is processing DxDeferredDemo_Shared.inc ...
+> Inc2RC is converting DxDeferredDemo_Shared.inc ...
+> Compiling DxDeferredDemo.rc resources ... (RC 10.0.10011.16384)
+> Assembling DxDeferredDemo.asm project ... (UASM v2.60)
+> Linking object modules to EXE-file ... (Linker 14.44.35230.0)
+= Build all succeeded   Warnings: 0   Time: 6 s
+# Build all DxSpaceGame   [$(ObjAsmDir)\Projects\X\DirectX\DxSpaceGame]
+> Building DxSpaceGame project ...
+
+  Platform:       WINDOWS
+  User Interface: GUI
+  Binary Format:  EXE
+  Bitness:        64
+  OOP support:    ENABLED
+  String Type:    WIDE
+  Mode:           RELEASE
+
+> BuildInfo is processing DxSpaceGame_Shared.inc ...
+> Inc2RC is converting DxSpaceGame_Shared.inc ...
+> Compiling DxSpaceGame.rc resources ... (RC 10.0.10011.16384)
+> Assembling DxSpaceGame.asm project ... (UASM v2.60)
+> Linking object modules to EXE-file ... (Linker 14.44.35230.0)
+= Build all succeeded   Warnings: 0   Time: 7 s
+# Build all FireworksAVX2   [$(ObjAsmDir)\Projects\X\Fireworks\Fireworks - AVX2]
+> Building FireworksAVX2 project ...
+
+  Platform:       WINDOWS
+  User Interface: GUI
+  Binary Format:  EXE
+  Bitness:        64
+  OOP support:    ENABLED
+  String Type:    WIDE
+  Mode:           RELEASE
+
+> BuildInfo is processing FireworksAVX2_Shared.inc ...
+> Inc2RC is converting FireworksAVX2_Shared.inc ...
+> Compiling FireworksAVX2.rc resources ... (RC 10.0.10011.16384)
+> Assembling FireworksAVX2.asm project ... (UASM v2.60)
+> Linking object modules to EXE-file ... (Linker 14.44.35230.0)
+= Build all succeeded   Warnings: 0   Time: 3 s
+# Build all FireworksGDI   [$(ObjAsmDir)\Projects\X\Fireworks\Fireworks - GDI]
+> Building FireworksGDI project ...
+
+  Platform:       WINDOWS
+  User Interface: GUI
+  Binary Format:  EXE
+  Bitness:        64
+  OOP support:    ENABLED
+  String Type:    WIDE
+  Mode:           RELEASE
+
+> BuildInfo is processing FireworksGDI_Shared.inc ...
+> Inc2RC is converting FireworksGDI_Shared.inc ...
+> Compiling FireworksGDI.rc resources ... (RC 10.0.10011.16384)
+> Assembling FireworksGDI.asm project ... (UASM v2.60)
+> Linking object modules to EXE-file ... (Linker 14.44.35230.0)
+= Build all succeeded   Warnings: 0   Time: 3 s
+# Build all FireworksGPU   [$(ObjAsmDir)\Projects\X\Fireworks\Fireworks - GPU]
+> Building FireworksGPU project ...
+
+  Platform:       WINDOWS
+  User Interface: GUI
+  Binary Format:  EXE
+  Bitness:        64
+  OOP support:    ENABLED
+  String Type:    WIDE
+  Mode:           RELEASE
+
+> BuildInfo is processing FireworksGPU_Shared.inc ...
+> Inc2RC is converting FireworksGPU_Shared.inc ...
+> Compiling FireworksGPU.rc resources ... (RC 10.0.10011.16384)
+> Assembling FireworksGPU.asm project ... (UASM v2.60)
+> Linking object modules to EXE-file ... (Linker 14.44.35230.0)
+= Build all succeeded   Warnings: 0   Time: 3 s
+# Build all FireworksSSE2   [$(ObjAsmDir)\Projects\X\Fireworks\Fireworks - SSE2]
+> Building FireworksSSE2 project ...
+
+  Platform:       WINDOWS
+  User Interface: GUI
+  Binary Format:  EXE
+  Bitness:        64
+  OOP support:    ENABLED
+  String Type:    WIDE
+  Mode:           RELEASE
+
+> BuildInfo is processing FireworksSSE2_Shared.inc ...
+> Inc2RC is converting FireworksSSE2_Shared.inc ...
+> Compiling FireworksSSE2.rc resources ... (RC 10.0.10011.16384)
+> Assembling FireworksSSE2.asm project ... (UASM v2.60)
+> Linking object modules to EXE-file ... (Linker 14.44.35230.0)
+= Build all succeeded   Warnings: 0   Time: 2 s
+# Build all GridViewControl   [$(ObjAsmDir)\Projects\X\GridView\GridView Control]
+> Building GridViewControl project ...
+
+  Platform:       WINDOWS
+  User Interface: GUI
+  Binary Format:  EXE
+  Bitness:        64
+  OOP support:    ENABLED
+  String Type:    WIDE
+  Mode:           RELEASE
+
+> BuildInfo is processing GridViewControl_Shared.inc ...
+> Inc2RC is converting GridViewControl_Shared.inc ...
+> Compiling GridViewControl.rc resources ... (RC 10.0.10011.16384)
+> Assembling GridViewControl.asm project ... (UASM v2.60)
+> Linking object modules to EXE-file ... (Linker 14.44.35230.0)
+= Build all succeeded   Warnings: 0   Time: 4 s
+# Build all Demo02   [$(ObjAsmDir)\Projects\X\ResGuard\ObjAsm_Leak]
+> Building Demo02 project ...
+
+> BuildInfo is processing Demo02_Shared.inc ...
+> Inc2RC is converting Demo02_Shared.inc ...
+
+> Compiling Demo02.rc resources ... (RC 10.0.10011.16384)
+Using codepage 1252 as default
+Creating Demo02.res
+
+Demo02.rc.
+Writing VERSION:1,	lang:0x409,	size 704.
+Writing 24:1,	lang:0x409,	size 2174.
+Writing ICON:1,	lang:0x0,	size 744
+Writing ICON:2,	lang:0x0,	size 296
+Writing ICON:3,	lang:0x0,	size 3752
+Writing ICON:4,	lang:0x0,	size 2216
+Writing ICON:5,	lang:0x0,	size 1384
+Writing ICON:6,	lang:0x0,	size 9640
+Writing ICON:7,	lang:0x0,	size 4264
+Writing ICON:8,	lang:0x0,	size 1128
+Writing GROUP_ICON:ICON_APP,	lang:0x0,	size 118.
+Writing BITMAP:BMP_BACKGROUND,	lang:0x0,	size 2088.
+Writing DIALOG:DIALOGABOUT,	lang:0x0,	size 220.
+Writing MENU:MENU_APP,	lang:0x0,	size 156
+
+> Assembling Demo02.asm project ... (UASM v2.60)
+OOP Support:    ENABLED
+Platform:       WINDOWS
+User Interface: GRAPHIC
+Binary Format:  EXE
+Bitness:        64
+String Type:    WIDE (UNICODE)
+Mode:           DEBUG => WND, using rbp as stackframe pointer
+RESGUARD:       ACTIVE
+Inheritance path: OA_Primer
+Inheritance path: OA_Primer,OA_DesLUT
+Inheritance path: OA_Primer,OA_Stream
+Inheritance path: OA_Primer,OA_Streamable
+Inheritance path: OA_Primer,OA_Streamable,OA_WinPrimer
+Inheritance path: OA_Primer,OA_Streamable,OA_WinPrimer,OA_Window
+Inheritance path: OA_Primer,OA_Streamable,OA_WinPrimer,OA_Button
+Inheritance path: OA_Primer,OA_Streamable,OA_WinPrimer,OA_Button,OA_Hyperlink
+Inheritance path: OA_Primer,OA_Streamable,OA_WinPrimer,OA_Window,OA_Dialog
+Inheritance path: OA_Primer,OA_Streamable,OA_WinPrimer,OA_Window,OA_Dialog,OA_DialogModal
+Inheritance path: OA_Primer,OA_Streamable,OA_WinPrimer,OA_Window,OA_Dialog,OA_DialogModal,OA_DialogAbout
+Inheritance path: OA_Primer,OA_Streamable,OA_WinPrimer,OA_Window,OA_WinApp
+Inheritance path: OA_Primer,OA_Streamable,OA_WinPrimer,OA_Window,OA_WinApp,OA_SdiApp
+Inheritance path: OA_Primer,OA_Streamable,OA_WinPrimer,OA_Window,OA_WinApp,OA_SdiApp,OA_Application
+Demo02.asm: ok
+
+> Linking object modules to EXE-file ... (Linker 14.44.35230.0)
+= Build all succeeded   Warnings: 0   Time: 3 s
+# Build all CrclMov   [$(ObjAsmDir)\Projects\X\Shaders\CrclMov]
+> Building CrclMov project ...
+
+  Platform:       WINDOWS
+  User Interface: GUI
+  Binary Format:  EXE
+  Bitness:        64
+  OOP support:    ENABLED
+  String Type:    WIDE
+  Mode:           RELEASE
+
+> BuildInfo is processing CrclMov_Shared.inc ...
+> Inc2RC is converting CrclMov_Shared.inc ...
+> Compiling CrclMov.rc resources ... (RC 10.0.10011.16384)
+> Assembling CrclMov.asm project ... (UASM v2.60)
+> Linking object modules to EXE-file ... (Linker 14.44.35230.0)
+= Build all succeeded   Warnings: 0   Time: 2 s
+# Build all Noise   [$(ObjAsmDir)\Projects\X\Shaders\Noise]
+> Building Noise project ...
+
+  Platform:       WINDOWS
+  User Interface: GUI
+  Binary Format:  EXE
+  Bitness:        64
+  OOP support:    ENABLED
+  String Type:    WIDE
+  Mode:           RELEASE
+
+> BuildInfo is processing Noise_Shared.inc ...
+> Inc2RC is converting Noise_Shared.inc ...
+> Compiling Noise.rc resources ... (RC 10.0.10011.16384)
+> Assembling Noise.asm project ... (UASM v2.60)
+> Linking object modules to EXE-file ... (Linker 14.44.35230.0)
+= Build all succeeded   Warnings: 0   Time: 3 s
+# Build all Plasma   [$(ObjAsmDir)\Projects\X\Shaders\Plasma]
+> Building Plasma project ...
+
+  Platform:       WINDOWS
+  User Interface: GUI
+  Binary Format:  EXE
+  Bitness:        64
+  OOP support:    ENABLED
+  String Type:    WIDE
+  Mode:           RELEASE
+
+> BuildInfo is processing Plasma_Shared.inc ...
+> Inc2RC is converting Plasma_Shared.inc ...
+> Compiling Plasma.rc resources ... (RC 10.0.10011.16384)
+> Assembling Plasma.asm project ... (UASM v2.60)
+> Linking object modules to EXE-file ... (Linker 14.44.35230.0)
+= Build all succeeded   Warnings: 0   Time: 3 s
+# Build all Random   [$(ObjAsmDir)\Projects\X\Shaders\Random]
+> Building Random project ...
+
+  Platform:       WINDOWS
+  User Interface: GUI
+  Binary Format:  EXE
+  Bitness:        64
+  OOP support:    ENABLED
+  String Type:    WIDE
+  Mode:           RELEASE
+
+> BuildInfo is processing Random_Shared.inc ...
+> Inc2RC is converting Random_Shared.inc ...
+> Compiling Random.rc resources ... (RC 10.0.10011.16384)
+> Assembling Random.asm project ... (UASM v2.60)
+> Linking object modules to EXE-file ... (Linker 14.44.35230.0)
+= Build all succeeded   Warnings: 0   Time: 3 s
+# Build all SeaScape   [$(ObjAsmDir)\Projects\X\Shaders\SeaScape]
+> Building SeaScape project ...
+
+  Platform:       WINDOWS
+  User Interface: GUI
+  Binary Format:  EXE
+  Bitness:        64
+  OOP support:    ENABLED
+  String Type:    WIDE
+  Mode:           RELEASE
+
+> BuildInfo is processing SeaScape_Shared.inc ...
+> Inc2RC is converting SeaScape_Shared.inc ...
+> Compiling SeaScape.rc resources ... (RC 10.0.10011.16384)
+> Assembling SeaScape.asm project ... (UASM v2.60)
+> Linking object modules to EXE-file ... (Linker 14.44.35230.0)
+= Build all succeeded   Warnings: 0   Time: 3 s
+# Build all WebCamDS   [$(ObjAsmDir)\Projects\X\WebCam\WebCam - Direct Show]
+> Building WebCamDS project ...
+
+  Platform:       WINDOWS
+  User Interface: GUI
+  Binary Format:  EXE
+  Bitness:        64
+  OOP support:    ENABLED
+  String Type:    WIDE
+  Mode:           RELEASE
+
+> BuildInfo is processing WebCamDS_Shared.inc ...
+> Inc2RC is converting WebCamDS_Shared.inc ...
+> Compiling WebCamDS.rc resources ... (RC 10.0.10011.16384)
+> Assembling WebCamDS.asm project ... (UASM v2.60)
+> Linking object modules to EXE-file ... (Linker 14.44.35230.0)
+= Build all succeeded   Warnings: 0   Time: 3 s
+= Build all, solution X Projects Solution: 113 succeeded, 0 failed, 0 skipped   Warnings: 0   Time: 656 s
 

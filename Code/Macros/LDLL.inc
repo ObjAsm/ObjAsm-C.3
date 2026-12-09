@@ -211,7 +211,7 @@ LDLL_RemoveLast macro CtlReg:req, AuxReg1:req
 endm
 
 
-??ListForEach_ID = 0
+??LDLL_ForEach_ID = 0                                   ;Nesting level of .LDLL_ForEach(Rev)
 
 ; --------------------------------------------------------------------------------------------------
 ; Macro:      .LDLL_ForEach

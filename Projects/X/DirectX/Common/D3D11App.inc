@@ -19,9 +19,12 @@
 ;               - Before this file, the demo defines szAppTitle, IDM_FILE_EXIT,
 ;                 IDM_HELP_ABOUT and optionally D3DAPP_WIDTH and D3DAPP_HEIGHT (window size).
 ;                 The menu resource is "MENU_APP", the icon "ICON_APP".
-;               - Keys: Esc = quit, Alt+Enter = windowed / full screen (DXGI), F11 = borderless
-;                 window over the whole monitor and back (ToggleFullScreen). If the demo defines
-;                 IDM_FULL_SCREEN, that menu command toggles it too and its item gets checked.
+;               - Keys: Esc = quit, F11 or Alt+Enter = borderless window over the whole monitor
+;                 and back (ToggleFullScreen). If the demo defines IDM_FULL_SCREEN, that menu
+;                 command toggles it too and its item gets checked.
+;               - Full screen is always this borderless window at the desktop resolution, also when
+;                 the setup asks for it (on the chosen monitor). The display mode is never changed,
+;                 so Explorer does not move the desktop icons of other monitors.
 ;               - CaptureMouse hides the cursor and keeps it in the client area (mouse steering).
 ;               - Help/About shows D3D11About (TextView about dialog, D3D11About.inc).
 ;               - Requires Direct3D11.inc.
@@ -60,6 +63,7 @@ Object D3D11App,, SdiApp
   VirtualMethod     ReleaseScene
   VirtualMethod     Render
   VirtualMethod     ResizeScene
+  VirtualMethod     SetFullScreen,  DWORD, HMONITOR
   VirtualMethod     ShowFps
   VirtualMethod     ToggleFullScreen
 
@@ -69,6 +73,8 @@ Object D3D11App,, SdiApp
   VirtualEvent      OnKeyDown,      WM_KEYDOWN
   VirtualEvent      OnPaint,        WM_PAINT
   VirtualEvent      OnSetCursor,    WM_SETCURSOR
+  VirtualEvent      OnSysChar,      WM_SYSCHAR
+  VirtualEvent      OnSysKeyDown,   WM_SYSKEYDOWN
   RedefineMethod    OnSize,         WPARAM, LPARAM
 
   DefineVariable    pD3D,           $ObjPtr(Direct3D11),  NULL
@@ -400,6 +406,15 @@ Method D3D11App.Recreate, uses xbx xsi, pSetup:PD3D11_SETUP
     ExitMethod
   .endif
 
+  ;Full screen choice of the setup: borderless window over the chosen monitor
+  mov xax, [xbx].$Obj(Direct3D11).hMonitor
+  .if xax != 0
+    OCall xsi.SetFullScreen, TRUE, xax
+  .elseif [xsi].bFullScreen != FALSE
+    OCall xsi.SetFullScreen, FALSE, 0
+  .endif
+  OCall xbx::Direct3D11.Resize, 0, 0                   ;Back buffer = new client size
+
   OCall xsi.CreateScene
   .if eax == FALSE
     invoke DestroyWindow, [xsi].hWnd
@@ -464,6 +479,42 @@ Method D3D11App.OnSetCursor, uses xsi, wParam:WPARAM, lParam:LPARAM
     mov eax, TRUE
   .else
     invoke DefWindowProc, [xsi].hWnd, WM_SETCURSOR, wParam, lParam
+  .endif
+MethodEnd
+
+; --------------------------------------------------------------------------------------------------
+; Method:     D3D11App.OnSysChar
+; Purpose:    Event procedure for WM_SYSCHAR: no beep for Alt+Enter.
+; Arguments:  Arg1: Character code.
+;             Arg2: Key data.
+; Return:     eax = Zero if handled.
+
+Method D3D11App.OnSysChar, uses xsi, wParam:WPARAM, lParam:LPARAM
+  SetObject xsi
+  .if wParam == VK_RETURN
+    xor eax, eax
+  .else
+    invoke DefWindowProc, [xsi].hWnd, WM_SYSCHAR, wParam, lParam
+  .endif
+MethodEnd
+
+; --------------------------------------------------------------------------------------------------
+; Method:     D3D11App.OnSysKeyDown
+; Purpose:    Event procedure for WM_SYSKEYDOWN: Alt+Enter = F11 (borderless full screen).
+; Arguments:  Arg1: Virtual key code.
+;             Arg2: Key data.
+; Return:     eax = Zero if handled.
+
+Method D3D11App.OnSysKeyDown, uses xsi, wParam:WPARAM, lParam:LPARAM
+  SetObject xsi
+  mov xax, lParam
+  .if wParam == VK_RETURN && (eax & BIT29)              ;Alt down
+    .ifBitClr eax, BIT30                                ;Not a repetition
+      OCall xsi.ToggleFullScreen
+    .endif
+    xor eax, eax
+  .else
+    invoke DefWindowProc, [xsi].hWnd, WM_SYSKEYDOWN, wParam, lParam
   .endif
 MethodEnd
 
@@ -533,43 +584,33 @@ Method D3D11App.Startup
 MethodEnd
 
 ; --------------------------------------------------------------------------------------------------
-; Method:     D3D11App.ToggleFullScreen
-; Purpose:    F11: switch between the window and a borderless window that covers the monitor.
-;             In DXGI full screen (Alt+Enter, File/Setup) it switches back to the window.
-; Arguments:  None.
+; Method:     D3D11App.SetFullScreen
+; Purpose:    Switch between the window and a borderless window that covers a monitor. The
+;             display mode is not changed.
+; Arguments:  Arg1: TRUE = full screen, FALSE = back to the window.
+;             Arg2: Monitor HANDLE or 0 for the monitor of the window.
 ; Return:     Nothing.
 
-Method D3D11App.ToggleFullScreen, uses xbx xsi
-  local Mi:MONITORINFO, hMon:HMONITOR, sdWidth:SDWORD, sdHeight:SDWORD, bState:BOOL
-  local pSwap:POINTER
+Method D3D11App.SetFullScreen, uses xbx xsi, bFull:DWORD, hMonitor:HMONITOR
+  local Mi:MONITORINFO, sdWidth:SDWORD, sdHeight:SDWORD
 
   SetObject xsi
   mov xbx, [xsi].hWnd
-  ;DXGI full screen (Alt+Enter or File/Setup): F11 only goes back to the window
-  mov xcx, [xsi].pD3D
-  mov xax, [xcx].$Obj(Direct3D11).pSwapChain
-  mov pSwap, xax
-  .if xax != NULL
-    mov bState, FALSE                                   ;32 bit: addr uses eax, so the
-    ICall pSwap::IDXGISwapChain.GetFullscreenState, addr bState, NULL  ;  interface is in a local
-    .if bState != FALSE
-      ICall pSwap::IDXGISwapChain.SetFullscreenState, FALSE, NULL
-      ExitMethod
+  .if bFull != FALSE
+    .if [xsi].bFullScreen == FALSE
+      ;Remember the window, then remove frame and menu
+      mov DWORD ptr [xsi].SavedPlacement, sizeof WINDOWPLACEMENT  ;length
+      invoke GetWindowPlacement, xbx, addr [xsi].SavedPlacement
+      invoke GetWindowLongPtr, xbx, GWL_STYLE
+      mov [xsi].xSavedStyle, xax
+      invoke GetMenu, xbx
+      mov [xsi].hSavedMenu, xax
     .endif
-  .endif
-
-  .if [xsi].bFullScreen == FALSE
-    ;Remember the window, then cover the monitor with a borderless window without menu
-    mov DWORD ptr [xsi].SavedPlacement, sizeof WINDOWPLACEMENT  ;length
-    invoke GetWindowPlacement, xbx, addr [xsi].SavedPlacement
-    invoke GetWindowLongPtr, xbx, GWL_STYLE
-    mov [xsi].xSavedStyle, xax
-    invoke GetMenu, xbx
-    mov [xsi].hSavedMenu, xax
-    invoke MonitorFromWindow, xbx, MONITOR_DEFAULTTONEAREST
-    mov hMon, xax
+    .if hMonitor == 0
+      mov hMonitor, $invoke(MonitorFromWindow, xbx, MONITOR_DEFAULTTONEAREST)
+    .endif
     mov Mi.cbSize, sizeof MONITORINFO
-    invoke GetMonitorInfo, hMon, addr Mi
+    invoke GetMonitorInfo, hMonitor, addr Mi
     mov eax, Mi.rcMonitor.right
     sub eax, Mi.rcMonitor.left
     mov sdWidth, eax
@@ -584,7 +625,7 @@ Method D3D11App.ToggleFullScreen, uses xbx xsi
     invoke SetWindowLongPtr, xbx, GWL_STYLE, xax
     invoke SetWindowPos, xbx, HWND_TOP, Mi.rcMonitor.left, Mi.rcMonitor.top, sdWidth, sdHeight, \
                          SWP_FRAMECHANGED or SWP_NOOWNERZORDER
-  .else
+  .elseif [xsi].bFullScreen != FALSE
     mov [xsi].bFullScreen, FALSE
     invoke SetWindowLongPtr, xbx, GWL_STYLE, [xsi].xSavedStyle
     invoke SetMenu, xbx, [xsi].hSavedMenu
@@ -606,4 +647,20 @@ Method D3D11App.ToggleFullScreen, uses xbx xsi
     mov [xsi].bCaptured, FALSE
     OCall xsi.CaptureMouse, TRUE
   .endif
+MethodEnd
+
+; --------------------------------------------------------------------------------------------------
+; Method:     D3D11App.ToggleFullScreen
+; Purpose:    F11, Alt+Enter: switch between the window and a borderless window that covers the
+;             monitor of the window.
+; Arguments:  None.
+; Return:     Nothing.
+
+Method D3D11App.ToggleFullScreen, uses xsi
+  SetObject xsi
+  xor eax, eax
+  .if [xsi].bFullScreen == FALSE
+    inc eax
+  .endif
+  OCall xsi.SetFullScreen, eax, 0
 MethodEnd

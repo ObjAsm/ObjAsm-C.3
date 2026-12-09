@@ -283,12 +283,14 @@ qqdiv macro
   rol edi, 1                                            ;;restore original divisor (edi:esi)
   div ebx                                               ;;compute quotient
   pop ebx                                               ;;get dividend lo-word
+  push edi                                              ;;save divisor hi-word for the correction
   mov ecx, eax                                          ;;save quotient
   imul edi, eax                                         ;;quotient * divisor hi-word (low only)
   mul esi                                               ;;quotient * divisor lo-word
   add edx, edi                                          ;;edx::eax = quotient * divisor
   sub ebx, eax                                          ;;dividend-lo - (quot.*divisor)-lo
   mov eax, ecx                                          ;;get quotient
+  pop edi                                               ;;restore divisor hi-word (flags unchanged)
   pop ecx                                               ;;restore dividend hi-word
   sbb ecx, edx                                          ;;subtract divisor * quot. from dividend
   sbb edx, edx                                          ;;0 if remainder > 0, else FFFFFFFFh

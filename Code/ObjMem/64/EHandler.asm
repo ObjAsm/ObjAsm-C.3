@@ -1,9 +1,10 @@
 ; ==================================================================================================
 ; Title:      EHandler.asm
 ; Author:     G. Friedrich
-; Version:    C.1.0
+; Version:    C.1.1
 ; Notes:      Version C.1.0, October 2017
 ;               - Initial release.
+;             Version C.1.1, December 2026: TryEnd exclusive, noncontinuable exceptions can be caught.
 ; ==================================================================================================
 
 
@@ -85,10 +86,6 @@ EHandler proc uses rsi rdi pExceptionRecord:POINTER, pEstablisherFrame:POINTER, 
   rep movsq
 
   mov rcx, pExceptionRecord
-  .ifBitSet [rcx].EXCEPTION_RECORD.ExceptionFlags, EXCEPTION_NONCONTINUABLE
-    invoke ExitProcess, -1
-  .endif
-
   .ifBitClr [rcx].EXCEPTION_RECORD.ExceptionFlags, EXCEPTION_UNWIND
     ;On 1st pass of each exception, save passed data structures for further exception reporting
     mov rsi, pExceptionRecord
@@ -129,7 +126,7 @@ EHandler proc uses rsi rdi pExceptionRecord:POINTER, pEstablisherFrame:POINTER, 
       cmp rdx, r9
       ja @F
       cmp rdx, rdi
-      jb @F
+      jbe @F                        ;TryEnd is exclusive
       mov LSH_RetValue, -1
       mov r10, pDispatcherContext
       invoke RtlUnwindEx, pEstablisherFrame, rdx, pExceptionRecord, addr LSH_RetValue, \

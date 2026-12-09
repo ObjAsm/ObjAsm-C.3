@@ -49,6 +49,8 @@ SDLL_SENTINEL struc
 SDLL_SENTINEL ends
 PSDLL_SENTINEL typedef ptr SDLL_SENTINEL
 
+??SDLL_ForEach_ID = 0                                   ;Nesting level of .SDLL_ForEach
+
 
 ; ==================================================================================================
 
@@ -294,7 +296,7 @@ endm
 ; Return:     Nothing.
 
 .SDLL_Next macro
-    if opattr(@CatStr(<??SDLL_ForEach_Pointer_>, %??SDLL_ForEach_ID)) and OAT_REGISTER
+    if (opattr(@CatStr(<??SDLL_ForEach_Pointer_>, %??SDLL_ForEach_ID))) and OAT_REGISTER
       mov xax, [@CatStr(<??SDLL_ForEach_Pointer_>, %??SDLL_ForEach_ID)].SDLL_ITEM.pNextItem
     else
       mov xax, @CatStr(<??SDLL_ForEach_Pointer_>, %??SDLL_ForEach_ID)

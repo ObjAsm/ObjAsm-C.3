@@ -589,6 +589,27 @@ COM_INTERFACE_BEG IDXGIFactory1,, <770AAE78-F26F-4DBA-A829-253C83D1B387>
   COM_MTD_STD IsCurrent
 COM_INTERFACE_END
 
+;IDXGIFactory5 (Windows 10), only to ask for DXGI_FEATURE_PRESENT_ALLOW_TEARING
+COM_INTERFACE_BEG IDXGIFactory5, IDXGIFactory1, <7632E1F5-EE65-4DCA-87FD-84CD75F8838D>
+  COM_MTD_STD IsWindowedStereoEnabled                                         ;IDXGIFactory2
+  COM_MTD_STD CreateSwapChainForHwnd,         POINTER, POINTER, POINTER, POINTER, POINTER, POINTER
+  COM_MTD_STD CreateSwapChainForCoreWindow,   POINTER, POINTER, POINTER, POINTER, POINTER
+  COM_MTD_STD GetSharedResourceAdapterLuid,   POINTER, POINTER
+  COM_MTD_STD RegisterStereoStatusWindow,     POINTER, DWORD, POINTER
+  COM_MTD_STD RegisterStereoStatusEvent,      POINTER, POINTER
+  COM_MTD_STD UnregisterStereoStatus,         DWORD
+  COM_MTD_STD RegisterOcclusionStatusWindow,  POINTER, DWORD, POINTER
+  COM_MTD_STD RegisterOcclusionStatusEvent,   POINTER, POINTER
+  COM_MTD_STD UnregisterOcclusionStatus,      DWORD
+  COM_MTD_STD CreateSwapChainForComposition,  POINTER, POINTER, POINTER, POINTER
+  COM_MTD_STD GetCreationFlags                                                ;IDXGIFactory3
+  COM_MTD_STD EnumAdapterByLuid,              QWORD, POINTER, POINTER         ;IDXGIFactory4
+  COM_MTD_STD EnumWarpAdapter,                POINTER, POINTER
+  COM_MTD_STD CheckFeatureSupport,            DWORD, POINTER, DWORD           ;IDXGIFactory5
+COM_INTERFACE_END
+
+DXGI_FEATURE_PRESENT_ALLOW_TEARING               equ 0
+
 COM_INTERFACE_BEG IDXGIAdapter1,, <29038F61-3839-4626-91FD-086879011A05>
   COM_MTD_STD QueryInterface,           POINTER, POINTER
   COM_MTD_STD AddRef

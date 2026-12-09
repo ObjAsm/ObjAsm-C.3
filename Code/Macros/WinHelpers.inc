@@ -345,7 +345,7 @@ endm
 $MakeLangID macro PL:req, SL:req
   local aVal, aOut
 
-  %aVal equ (SL shl 10) or PL
+  %aVal equ ((SL) shl 10) or (PL)
   aOut textequ %aVal
   exitm <&aOut>
 endm
@@ -359,7 +359,7 @@ endm
 $PrimaryLangID MACRO LangID:REQ
   local aVal, aOut
 
-  %aVal equ (LangID and 03FFh)
+  %aVal equ ((LangID) and 03FFh)
   aOut textequ %aVal
   exitm <&aOut>
 endm
@@ -373,7 +373,7 @@ endm
 $SubLangID MACRO LangID:REQ
   local aVal, aOut
 
-  %aVal equ (LangID shr 10)
+  %aVal equ ((LangID) shr 10)
   aOut textequ %aVal
   exitm <&aOut>
 endm

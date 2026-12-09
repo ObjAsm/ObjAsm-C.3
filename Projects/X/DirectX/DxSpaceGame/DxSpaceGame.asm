@@ -9,11 +9,13 @@
 ;               - New demo, not part of the ObjAsm32 DirectX samples.
 ;               - The player flies the starship Kestrel through an asteroid field and fights waves
 ;                 of Vorr raiders and heavy Vorr bastions with lasers and homing torpedoes.
-;               - The ships are DirectX .x files (Kestrel.x, VorrRaider.x, VorrBastion.x), made by
+;               - The ships are DirectX .x files (Ship.x, VorrRaider.x, VorrBastion.x), made by
 ;                 DxSpaceGame_Ships.py and read at startup with XFile.inc, from the folder of the
 ;                 EXE or, if they are not there, from ObjAsm\Resources\X. A copy of each is
 ;                 embedded in the EXE (RCDATA) and used when neither file exists, so the EXE also
-;                 runs alone.
+;                 runs alone. The player ship is Ship.x; the embedded copy is Kestrel.x, so
+;                 without a Ship.x the player flies the Kestrel (copy Merlin.x as Ship.x
+;                 to fly the Merlin).
 ;                 Everything else is generated: the asteroids are spheres displaced by noise in
 ;                 the vertex shader, the stars and the space dust come from the instance number,
 ;                 the nebula, the sun and the planet are computed per pixel.
@@ -318,7 +320,7 @@ SpriteLayout D3D11_INPUT_ELEMENT_DESC \
 ;The power of a material is the material w of the vertices: < 2 = gloss, 2..10 = light,
 ;>= 10 = engine (glows with the throttle).
 CStr szShipDir,   "..\..\..\..\Resources\X\"
-CStr szKestrelX,  "Kestrel.x"
+CStr szKestrelX,  "Ship.x"                     ;Player ship; embedded copy = Kestrel.x
 CStr szRaiderX,   "VorrRaider.x"
 CStr szBastionX,  "VorrBastion.x"
 
@@ -2001,9 +2003,10 @@ UpdatePlayer proc uses xbx xdi r4Dt:REAL4
   .if [xbx].SHIP.dType != SHIP_PLAYER
     ret
   .endif
-  ;Turn rates follow the input smoothly: rate += (input * max - rate) * min(1, 5 dt)
+  ;Turn rates follow the input smoothly: rate += (input * max - rate) * min(1, 12 dt),
+  ;time constant 0.08 s (it was 0.2 s, the pad felt slow)
   movss xmm0, r4Dt
-  mulss xmm0, $CReal4(5.0)
+  mulss xmm0, $CReal4(12.0)
   minss xmm0, $CReal4(1.0)
   movss r4Step, xmm0
   RATE macro Rate, Input, Max

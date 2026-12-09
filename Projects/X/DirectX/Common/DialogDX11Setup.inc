@@ -8,6 +8,9 @@
 ;                 outputs and their display modes, and from a temporary device: feature level,
 ;                 supported back buffer and depth formats and the multisampling levels.
 ;               - The DirectSound part of the old dialog is gone (the demos never used it).
+;               - Full screen (Windowed unchecked) is a borderless window over the chosen monitor at
+;                 its desktop resolution. The resolution and refresh rate lists stay disabled; the
+;                 display mode is never changed (see Direct3D11.inc).
 ;               - Dialog template DIALOGDX11SETUP in Res\DX11Setup.rc.
 ;               - Requires D3D11.inc, D3D11Setup.inc, comdlg32 and a WIDE_STRING build (adapter and
 ;                 monitor names are UTF-16).
@@ -238,14 +241,15 @@ Method DialogDX11Setup.CtlsSet, uses xbx xsi
   OCall xsi.UpdateDepthFormats
   OCall xsi.UpdateSampleCounts
   OCall xsi.UpdateSampleQualities
-  ;The full screen settings are disabled in windowed mode
+  ;Full screen is a borderless window over the chosen monitor at its desktop resolution, so
+  ;only the monitor matters. Resolution and refresh rate only show the modes of the monitor.
   xor ebx, ebx
   .if [xsi].Setup.bWindowed == FALSE
     inc ebx
   .endif
   OCall xsi.EnableCtl, IDC_DX11_OUTPUTS, ebx
-  OCall xsi.EnableCtl, IDC_DX11_RESOLUTIONS, ebx
-  OCall xsi.EnableCtl, IDC_DX11_REFRESH_RATES, ebx
+  OCall xsi.EnableCtl, IDC_DX11_RESOLUTIONS, FALSE
+  OCall xsi.EnableCtl, IDC_DX11_REFRESH_RATES, FALSE
   mov [xsi].bUpdating, FALSE
 MethodEnd
 

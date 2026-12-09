@@ -43,7 +43,7 @@ endm
 DIALOGEX macro sName:req, wXPos:=<0>, wYPos:=<0>, wWidth:=<1>, wHeight:=<1>, \
                dHelpID:=<0>, wItems:=<0>, dStyle:=<0>, dExStyle:=<0>, \
                wMenuID:=<0>, sWndClass:=<>, sTitle:=<>, \
-               sFont:=<Lucida Console>, wPts:=<8>, wWeight:=<FW_NORMAL>, \
+               sFont:=<"Lucida Console">, wPts:=<8>, wWeight:=<FW_NORMAL>, \
                bItalic:=<FALSE>, sCharset:=<DEFAULT_CHARSET>
 align 4
 sName WORD 01h                                  ;Dialog version
@@ -56,7 +56,15 @@ sName WORD 01h                                  ;Dialog version
       WORD wYPos                                ;Y position
       WORD wWidth                               ;Width
       WORD wHeight                              ;Height
-      WORD wMenuID                              ;Menu ID
+      if @InStr(1, <wMenuID>, <!">) eq 0
+        if (wMenuID) eq 0
+          WORD 0000h                            ;No menu
+        else
+          WORD 0FFFFh, wMenuID                  ;Menu ID (ordinal)
+        endif
+      else
+        FlexArg wMenuID                         ;Menu name
+      endif
       FlexArg sWndClass                         ;Dialog class
       FlexArg sTitle                            ;Dialog title
       WORD wPts                                 ;Font size

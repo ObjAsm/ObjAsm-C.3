@@ -216,7 +216,8 @@ $JBStr macro QuotedText:vararg
 
   jmp Lbl
   align @WordSize
-  ??StrLocation = $
+  ??StrLocation label DWORD                             ;;A label: "= $" in the code segment
+                                                        ;;  gets a wrong RIP relative address
   BString <>, <QuotedText>
   Lbl:
   exitm <??StrLocation + 4>
@@ -265,11 +266,13 @@ $OfsJBStr macro QuotedText:vararg
   local ??StrLocation
   local Lbl
 
-  .code
+  .SegCode
   jmp Lbl
   align @WordSize
-  ??StrLocation = $
+  ??StrLocation label DWORD                             ;;A label: "= $" in the code segment
+                                                        ;;  gets a wrong RIP relative address
   BString <>, <QuotedText>
   Lbl:
+  .SegRestore
   exitm <offset ??StrLocation + 4>
 endm

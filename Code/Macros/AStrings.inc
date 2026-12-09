@@ -48,9 +48,9 @@ endm
 
 
 ExtendStringA macro QuotedText:vararg                   ;;Extends a Str definition, overcoming the line length limit
-  org $ - sizeof(CHR)                                   ;;Overwrite the last ZTC
-  ??LastStrSize = ??StrSize - sizeof(CHR)               ;;Preserve previous values
-  ??LastStrLength = ??StrLength - 1
+  org $ - sizeof(CHRA)                                  ;;Overwrite the last ZTC
+  ??LastStrSize = ??StrSize - sizeof(CHRA)              ;;Preserve previous values
+  ??LastStrLength = ??StrLength                         ;;Length without ZTC
   StringA, QuotedText                                   ;;Define string continuation
   ??StrSize = ??StrSize + ??LastStrSize                 ;;??StrSize includes the ZTC
   ??StrLength = ??StrLength + ??LastStrLength           ;;??StrLength = character length without ZTC
@@ -100,7 +100,7 @@ $CStrA macro QuotedText:vararg
   .SegConst
     align @WordSize
     ??StrLocation = $
-    StringA <TextReference>, <QuotedText>
+    StringA <>, <QuotedText>
   .SegRestore
   exitm <??StrLocation>
 endm
@@ -111,7 +111,7 @@ $TStrA macro QuotedText:vararg
   SEG_TEXT segment
     align @WordSize
     ??StrLocation = $
-    StringA <TextReference>, <QuotedText>
+    StringA <>, <QuotedText>
   SEG_TEXT ends
   exitm <??StrLocation>
 endm
@@ -122,7 +122,7 @@ $DStrA macro QuotedText:vararg
   .SegData
     align @WordSize
     ??StrLocation = $
-    StringA <TextReference>, <QuotedText>
+    StringA <>, <QuotedText>
   .SegRestore
   exitm <??StrLocation>
 endm
@@ -135,8 +135,9 @@ $JStrA macro QuotedText:vararg
   .code
   jmp Lbl
   align @WordSize
-  ??StrLocation = $
-  StringA <TextReference>, <QuotedText>
+  ??StrLocation label CHRA                              ;;A label: "= $" in the code segment
+                                                        ;;  gets a wrong RIP relative address
+  StringA <>, <QuotedText>
   Lbl:
   exitm <??StrLocation>
 endm

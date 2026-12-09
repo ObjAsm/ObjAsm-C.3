@@ -48,7 +48,7 @@ LSLL_CONTROL struc
   pFirstMember  PLSLL_ITEM    ?                         ;-> First member
 LSLL_CONTROL ends
 
-??ListForEach_ID = 0
+??LSLL_ForEach_ID = 0                                   ;Nesting level of .LSLL_ForEach
 
 ; ==================================================================================================
 
@@ -107,10 +107,10 @@ endm
 
 .LSLL_Next macro
     if opattr(@CatStr(<??LSLL_ForEach_Pointer_>, %??LSLL_ForEach_ID)) & OAT_REGISTER
-      mov xax, [@CatStr(<??LSLL_ForEach_Pointer_>, %??LSLL_ForEach_ID)].LDLL_MEMBER.pLinkFwrd
+      mov xax, [@CatStr(<??LSLL_ForEach_Pointer_>, %??LSLL_ForEach_ID)].LSLL_ITEM.pLinkFwrd
     else
       mov xax, @CatStr(<??LSLL_ForEach_Pointer_>, %??LSLL_ForEach_ID)
-      mov xax, [xax].LDLL_MEMBER.pLinkFwrd
+      mov xax, [xax].LSLL_ITEM.pLinkFwrd
     endif
   .endw
   ??LSLL_ForEach_ID = ??LSLL_ForEach_ID - 1

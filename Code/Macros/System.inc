@@ -545,11 +545,23 @@ m2m macro DstMem:req, SrcMem:req, AuxReg
     if ((opattr SrcMem) and OAT_REGISTER) and ($$DstSize eq $$SrcSize)
       mov DstMem, SrcMem                                ;;Use mov
     elseif ((opattr SrcMem) and (OAT_IMMEDIATE or OAT_REFERENCE)) and ($$DstSize le 4)
-      mov DstMem, SrcMem                                ;;Immediate fits in the instruction
+      if type(DstMem) eq 0
+        mov DWORD ptr DstMem, SrcMem                    ;;Untyped memory: DWORD, never a BYTE
+      else
+        mov DstMem, SrcMem                              ;;Immediate fits in the instruction
+      endif
     else
       ifb <AuxReg>
         if TARGET_BITNESS eq 64
-          .err <m2m - Not supported in 64-bit mode without an auxiliary register>
+          if ((opattr SrcMem) and OAT_IMMEDIATE) and ($$DstSize eq 8)
+            if ((SrcMem) ge -80000000h) and ((SrcMem) le 7FFFFFFFh)
+              mov QWORD ptr DstMem, SrcMem              ;;Sign extended imm32
+            else
+              .err <m2m - 64-bit immediate needs an auxiliary register>
+            endif
+          else
+            .err <m2m - Not supported in 64-bit mode without an auxiliary register>
+          endif
         else
           if ($$SrcSize eq @WordSize) and ($$DstSize eq @WordSize)
             push DWORD ptr SrcMem
@@ -1339,6 +1351,7 @@ endif
 ;             Arg3: Optional character table.
 ; Return:     Flags. Zero indicates that the character is NOT of the char type.
 ;             On return, al contains the tested character.
+; Note:       Uses eax. In 64-bit also rdx.
 ; Example:    IsCharTypeA? [myString+5], CharTypeText
 ;             .if $IsCharTypeA?([myString+5], CharTypeText)
 
@@ -1384,8 +1397,8 @@ IsCharTypeA? macro CHARA:req, CharType:req
     test CHRA ptr [CharLookupTableA + eax], CharType
   else
     movzx eax, CHARA
-    mov xdx, offset CharLookupTableA
-    test CHRA ptr [xdx + xax], CharType
+    lea rdx, CharLookupTableA
+    test CHRA ptr [rdx + rax], CharType
   endif
 endm
 
@@ -2039,10 +2052,10 @@ endm
 ; Return:     Nothing.
 
 PushArgsFor macro ProcName:req, ArgList:vararg
-  $$Arg = (opattr ProcName) and OAT_LANGUAGE            ;;$$Arg = Calling convention
-  if $$Arg eq 0
+  $$ArgLang = (opattr ProcName) and OAT_LANGUAGE        ;;$$ArgLang = Calling convention
+  if $$ArgLang eq 0
     .err <Unknown procedure>
-  elseif ($$Arg and OAT_LANG_PASCAL)                    ;;Pascal, Fortran, Basic (bit 10) => push L->R
+  elseif ($$ArgLang and OAT_LANG_PASCAL)                ;;Pascal, Fortran, Basic (bit 10) => push L->R
     PushAll ArgList
   else                                                  ;;C, SYSCALL, STDCALL 0> push from R->L
     PushAllRev ArgList
@@ -2593,8 +2606,15 @@ endm
 ;             - Call it before anything else is pushed. The USES registers are saved below the
 ;               locals and must not be zeroed, so their number has to be passed.
 ;             - Uses xax, xcx and xdx.
+;             - 32-bit only. The 64-bit procedures have no xbp frame: locals, saved registers and
+;               the shadow space for calls are all addressed from rsp and the layout depends on the
+;               UASM prologue. It cannot be cleared reliably, so 64-bit raises an error.
 
 ClearLocals macro UsesCount:=<0>
+  if TARGET_BITNESS eq 64
+    .err <ClearLocals - not supported in 64-bit (no xbp frame)>
+    exitm
+  endif
   mov xdx, xdi                                          ;;Preserve xdi
   lea xdi, [xsp + (UsesCount)*@WordSize]                ;;Skip the saved USES registers
   mov xcx, xbp                                          ;;Size of the local area
@@ -3149,9 +3169,10 @@ endm
 
 $Log2 macro Number:req
   $$Text textequ <>
+  $$Log2Num = Number                                    ;;Evaluate with the current radix
   pushcontext radix
   .radix 2
-  $$Text textequ %Number
+  $$Text textequ %$$Log2Num
   popcontext radix
   if Number ne 0
     exitm @CatStr(%(@SizeStr(%$$Text)-1))
@@ -3338,33 +3359,46 @@ endm
 ; Use:        %echo $Hex32(%Number)
 
 $Hex32 macro Num32
+  ??HexNum = Num32                                      ;;Evaluate with the current radix
   pushcontext radix
   .radix 16
-  ??HexStr catstr %Num32, <h>
+  ??HexStr catstr %??HexNum, <h>
   popcontext radix
   exitm ??HexStr
 endm
 
 $Hex64 macro Num64
+  ??HexLo = LOW32 (Num64)                               ;;Evaluate with the current radix
+  ??HexHi = HIGH32 (Num64)
   pushcontext radix
   .radix 16
-  ??HexStr catstr %HIGH32 Num64, %LOW32 Num64, <h>
+  ??HexStr catstr %??HexLo
+  if ??HexHi
+    ??HexLen sizestr ??HexStr
+    repeat 8 - ??HexLen                                 ;;Pad the low DWORD to 8 digits
+      ??HexStr catstr <0>, ??HexStr
+    endm
+    ??HexStr catstr %??HexHi, ??HexStr
+  endif
+  ??HexStr catstr ??HexStr, <h>
   popcontext radix
   exitm ??HexStr
 endm
 
 $Hex64Lo macro Num64
+  ??HexLo = LOW32 (Num64)                               ;;Evaluate with the current radix
   pushcontext radix
   .radix 16
-  ??HexStr catstr %LOW32 Num64, <h>
+  ??HexStr catstr %??HexLo, <h>
   popcontext radix
   exitm ??HexStr
 endm
 
 $Hex64Hi macro Num64
+  ??HexHi = HIGH32 (Num64)                              ;;Evaluate with the current radix
   pushcontext radix
   .radix 16
-  ??HexStr catstr %HIGH32 Num64, <h>
+  ??HexStr catstr %??HexHi, <h>
   popcontext radix
   exitm ??HexStr
 endm

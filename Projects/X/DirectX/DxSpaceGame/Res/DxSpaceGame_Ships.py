@@ -3,7 +3,7 @@
 # Author:     G. Friedrich
 # Version:    See DxSpaceGame.asm
 # Purpose:    Generator of the ship models of DxSpaceGame ("Kestrel").
-#             Writes Kestrel.x, VorrRaider.x and VorrBastion.x (DirectX text format) into
+#             Writes Kestrel.x, Merlin.x, VorrRaider.x and VorrBastion.x (DirectX text format) into
 #             ObjAsm\Resources\X, where the game loads them at startup, and with the argument
 #             "preview" a PNG with four views of each ship (pure Python, no packages).
 # Usage:      python DxSpaceGame_Ships.py [preview [file.png]]
@@ -370,6 +370,151 @@ def bastion():
     return s
 
 
+def merlin():
+    # Second player fighter: a worn out frontier fighter. Long slim nose, framed canopy, split
+    # wings (forward swept upper pair, back swept lower pair), open engine pods with bare turbine
+    # rings between the wings, cannons on all four wing tips. Sand paint over olive, rust
+    # red squadron bands, soot and bare metal where the paint is worn off.
+    s = Ship("Merlin")
+    sand = s.mat(0.70, 0.64, 0.50, 0.35)
+    olive = s.mat(0.30, 0.33, 0.27, 0.30)
+    rust = s.mat(0.58, 0.20, 0.10, 0.40)
+    dark = s.mat(0.07, 0.07, 0.08, 0.40)
+    soot = s.mat(0.15, 0.13, 0.11, 0.20)
+    metal = s.mat(0.50, 0.50, 0.53, 1.2)
+    glass = s.mat(0.05, 0.10, 0.14, 1.7)
+    engine = s.mat(1.00, 0.50, 0.22, 13.0)
+    red = s.mat(1.00, 0.25, 0.12, 4.0)
+    amber = s.mat(1.00, 0.65, 0.20, 3.0)
+    worn = s.mat(0.58, 0.55, 0.48, 0.9)                   # Paint worn down to the primer
+
+    # Fuselage: dark sensor tip, rust squadron band behind it, olive spine and belly
+    secs = [(4.6, 0, -0.04, 0.12, 0.10), (4.0, 0, -0.02, 0.20, 0.16), (3.6, 0, 0.00, 0.25, 0.20),
+            (3.0, 0, 0.02, 0.31, 0.25), (2.0, 0, 0.06, 0.40, 0.32), (1.0, 0, 0.08, 0.50, 0.40),
+            (0.0, 0, 0.08, 0.56, 0.44), (-1.0, 0, 0.08, 0.56, 0.44), (-1.9, 0, 0.06, 0.50, 0.40),
+            (-2.4, 0, 0.04, 0.40, 0.32)]
+
+    def fmat(seg, f):
+        if seg == 0:
+            return dark
+        if seg == 2:
+            return rust
+        if seg == len(secs) - 2:
+            return soot
+        if f >= 5 or (f == 0 and seg >= 3):
+            return olive
+        return sand
+    s.loft(secs, HULL2, fmat, nose=(0, -0.05, 4.95), nosemat=dark, tail=(0, 0.04, -2.75), tailmat=soot)
+    # Weathering on the last loft: worn paint, soot, patched panels, a red warning light
+    s.decal(1, 2, 0.2, 0.8, 0.2, 0.7, worn)
+    s.decal(3, 3, 0.1, 0.9, 0.55, 0.95, worn)
+    s.decal(4, 2, 0.15, 0.55, 0.15, 0.45, olive)
+    s.decal(4, 3, 0.10, 0.90, 0.10, 0.30, dark, 0.008)
+    s.decal(5, 3, 0.20, 0.80, 0.25, 0.80, worn)
+    s.decal(6, 2, 0.30, 0.90, 0.10, 0.50, olive)
+    s.decal(6, 3, 0.15, 0.85, 0.60, 0.90, soot)
+    s.decal(7, 3, 0.05, 0.95, 0.05, 0.95, soot)
+    s.decal(7, 2, 0.20, 0.60, 0.30, 0.90, worn)
+    s.decal(3, 4, 0.2, 0.8, 0.3, 0.6, red)
+    for seg in (4, 5, 6, 7):                              # Belly panels
+        s.decal(seg, 5, 0.15, 0.85, 0.15, 0.85, dark, 0.008)
+    for k in range(3):                                    # Kill marks under the canopy
+        s.decal(5, 2, 0.15, 0.40, 0.10 + k * 0.12, 0.17 + k * 0.12, rust)
+
+    # Framed canopy with an olive spine behind it
+    csecs = [(2.30, 0, 0.30, 0.10, 0.05), (1.90, 0, 0.36, 0.22, 0.16), (1.60, 0, 0.40, 0.26, 0.20),
+             (1.20, 0, 0.43, 0.28, 0.22), (1.05, 0, 0.43, 0.28, 0.22), (0.60, 0, 0.44, 0.27, 0.21),
+             (0.45, 0, 0.44, 0.27, 0.21), (-0.20, 0, 0.42, 0.22, 0.14), (-1.20, 0, 0.36, 0.12, 0.07)]
+
+    def cmat(seg, f):
+        if seg == 0:
+            return sand
+        if seg in (3, 5):
+            return olive
+        if seg >= 6:
+            return olive
+        return glass
+    s.loft(csecs, CANOPY, cmat, nose=(0, 0.27, 2.55), nosemat=sand, tail=(0, 0.33, -1.5), tailmat=olive)
+    # Dorsal fin with a rust tip and a whip antenna
+    s.plate([(0, 0.44, -1.0), (0, 0.40, -2.25), (0, 0.98, -2.55), (0, 1.0, -2.05)], olive, mirror=False)
+    s.plate([(0, 0.98, -2.05), (0, 0.96, -2.55), (0, 1.12, -2.68), (0, 1.14, -2.3)], rust, mirror=False)
+    s.tube(0, 0.40, -0.3, -0.25, 0.012, 0.012, metal, sides=4, mirror=False)
+    s.plate([(0, 0.44, -0.30), (0, 0.44, -0.26), (0, 1.05, -0.55)], metal, mirror=False)
+
+    # Upper wings: forward swept, rising; sand with a rust band near the tip, olive below
+    def up(x):
+        t = (x - 0.35) / 2.55
+        return ((x, 0.22 + 0.68 * t, 0.30 + 0.45 * t), (x, 0.22 + 0.68 * t, -1.70 + 1.15 * t),
+                0.10 - 0.05 * t)
+    s.wing([up(0.35), up(1.5), up(2.2), up(2.45), up(2.9)],
+           [sand, worn, rust, sand], [olive, olive, olive, olive], tipmat=dark)
+
+    # Lower wings: back swept, falling; carry the cannons
+    def lo(x):
+        t = (x - 0.35) / 2.95
+        return ((x, -0.20 - 0.60 * t, 0.70 - 1.30 * t), (x, -0.20 - 0.60 * t, -1.50 - 0.10 * t),
+                0.10 - 0.05 * t)
+    s.wing([lo(0.35), lo(1.5), lo(2.5), lo(2.75), lo(3.3)],
+           [sand, sand, rust, olive], [olive, olive, olive, olive], tipmat=dark)
+    # Flaps: dark lines along the trailing edges
+    s.plate([(1.8, 0.62, -0.97), (2.6, 0.83, -0.61), (2.6, 0.83, -0.68), (1.8, 0.62, -1.04)], dark)
+    s.plate([(1.8, -0.50, -1.55), (2.9, -0.72, -1.59), (2.9, -0.72, -1.50), (1.8, -0.50, -1.46)], dark)
+
+    # Open engine pods between the wings: intake lip, cowling, rust band, bare turbine rings,
+    # heat stained tail cone
+    EX, EY = 1.5, 0.04
+    nsecs = [(1.30, EX, EY, 0.26, 0.26), (1.20, EX, EY, 0.30, 0.30), (0.60, EX, EY, 0.31, 0.31),
+             (0.40, EX, EY, 0.31, 0.31), (0.10, EX, EY, 0.31, 0.31), (-0.05, EX, EY, 0.26, 0.26),
+             (-0.25, EX, EY, 0.31, 0.31), (-0.40, EX, EY, 0.26, 0.26), (-0.60, EX, EY, 0.31, 0.31),
+             (-0.75, EX, EY, 0.26, 0.26), (-0.95, EX, EY, 0.31, 0.31), (-1.75, EX, EY, 0.31, 0.31),
+             (-2.10, EX, EY, 0.29, 0.29)]
+
+    def nmat(seg, f):
+        if seg == 0:
+            return dark
+        if seg == 2:
+            return rust
+        if 4 <= seg <= 9:
+            return metal if seg % 2 else dark
+        if seg == 11:
+            return soot
+        return olive if f in (5, 6, 7) else sand
+    s.loft(nsecs, POD12, nmat, half=False)
+    s.decal(1, 1, 0.1, 0.9, 0.2, 0.6, worn)
+    s.decal(10, 2, 0.0, 1.0, 0.2, 0.9, soot)
+    s.decal(10, 0, 0.2, 0.8, 0.3, 0.7, worn)
+    s.tube(EX, EY, 1.24, 1.23, 0.27, 0.0, dark, sides=12)             # Fan face
+    s.tube(EX, EY, 1.24, 1.50, 0.09, 0.0, metal, sides=8)             # Spinner
+    s.tube(EX, EY, -2.10, -2.45, 0.29, 0.25, metal, sides=12)         # Nozzle
+    s.tube(EX, EY, -2.44, -2.44, 0.25, 0.17, dark, sides=12)          # Inner rim
+    s.tube(EX, EY, -2.44, -2.18, 0.17, 0.0, engine, sides=12)         # Hot core
+    # Pylons to the wings
+    s.plate([(EX, 0.33, 0.60), (EX, 0.33, -1.20), (EX, 0.54, -1.10), (EX, 0.54, 0.45)], olive)
+    s.plate([(EX, -0.25, 0.15), (EX, -0.25, -1.45), (EX, -0.45, -1.50), (EX, -0.45, 0.10)], olive)
+
+    # Cannons on the lower wing tips: housing, cooling rings, barrel, flash hider
+    GX, GY = 3.3, -0.80
+    s.tube(GX, GY, -1.75, 0.05, 0.12, 0.11, olive, sides=8, capmat=dark)
+    s.tube(GX, GY, -1.85, -1.75, 0.10, 0.12, dark, sides=8)
+    for z in (-0.55, -0.25, 0.05):
+        s.tube(GX, GY, z, z + 0.12, 0.135, 0.135, dark, sides=8)
+    s.tube(GX, GY, 0.05, 1.90, 0.045, 0.045, metal, sides=6)
+    s.tube(GX, GY, 1.85, 2.15, 0.075, 0.07, dark, sides=6, capmat=dark)
+    s.tube(GX, GY, 0.10, 0.35, 0.07, 0.07, soot, sides=6)
+
+    # Cannons on the upper wing tips too (four guns), lighter, with a red light at the back
+    UX, UY = 2.95, 0.90
+    s.tube(UX, UY, -1.05, 0.60, 0.10, 0.09, olive, sides=8, capmat=dark)
+    s.tube(UX, UY, -1.15, -1.05, 0.07, 0.10, dark, sides=8)
+    s.tube(UX, UY, -1.15, -1.22, 0.05, 0.0, red, sides=6)
+    for z in (-0.35, -0.05):
+        s.tube(UX, UY, z, z + 0.10, 0.115, 0.115, dark, sides=8)
+    s.tube(UX, UY, 0.60, 2.05, 0.04, 0.04, metal, sides=6)
+    s.tube(UX, UY, 2.00, 2.28, 0.065, 0.06, dark, sides=6, capmat=dark)
+    s.tube(UX, UY, 0.62, 0.85, 0.06, 0.06, soot, sides=6)
+    return s
+
+
 # Output --------------------------------------------------------------------------------------------
 
 def write_x(s, path):
@@ -532,12 +677,12 @@ def preview(ships, path):
 
 if __name__ == "__main__":
     here = os.path.dirname(os.path.abspath(__file__))
-    ships = [kestrel(), raider(), bastion()]
+    ships = [kestrel(), raider(), bastion(), merlin()]
     for s in ships:
         if len(s.points) > 65535:
             raise SystemExit(s.name + ": too many points")
-    res = os.path.join(here, "..", "..", "..", "..", "Resources", "X")
-    for s, file in zip(ships, ("Kestrel.x", "VorrRaider.x", "VorrBastion.x")):
+    res = os.path.join(here, "..", "..", "..", "..", "..", "Resources", "X")   # From DxSpaceGame\Res
+    for s, file in zip(ships, ("Kestrel.x", "VorrRaider.x", "VorrBastion.x", "Merlin.x")):
         nv, nf = write_x(s, os.path.join(res, file))
         print("%-14s %5u vertices %5u triangles" % (file, nv, nf))
     if len(sys.argv) > 1:

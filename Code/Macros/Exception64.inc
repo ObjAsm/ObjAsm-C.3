@@ -71,7 +71,7 @@ SEG_EXCEP_DATA ends
 
 ??ExceptNesting = 0
 ??ExceptCounter = 0
-??ExceptDecl = FALSE
+??ExceptId = 0
 
 ; --------------------------------------------------------------------------------------------------
 ; Macro:      .try
@@ -81,7 +81,9 @@ SEG_EXCEP_DATA ends
 
 .try macro HandlerName
   .code                                                 ;;Required to generate correct addresses
+  ??ExceptNesting = ??ExceptNesting + 1                 ;;Each nesting level has its own symbols
   @CatStr(<??TryBeg_>, %??ExceptNesting) = $
+  @CatStr(<??ExceptId_>, %??ExceptNesting) = 0          ;;0 = no .catch (yet)
 endm
 
 ; --------------------------------------------------------------------------------------------------
@@ -89,12 +91,12 @@ endm
 ; Purpose:    Finalizes a protected area. The following code is executed in case of an exception.
 ; Arguments:  None.
 ; Return:     Nothing.
-; Note:       This macro can be ommited.
+; Note:       This macro can be omitted.
 
 .catch macro HandlerName
   .code                                                 ;;Required to generate correct addresses
-  ??ExceptDecl = TRUE                                   ;;.catch was not omitted
   ??ExceptCounter = ??ExceptCounter + 1                 ;;Incremental number for unique labeling
+  @CatStr(<??ExceptId_>, %??ExceptNesting) = ??ExceptCounter
   %jmp @CatStr(<??Finally_>, %??ExceptCounter)
   @CatStr(<??TryEnd_>, %??ExceptNesting) = $
 endm
@@ -104,7 +106,7 @@ endm
 ; Purpose:    32-bit compatibility macro.
 ; Arguments:  None.
 ; Return:     Nothing.
-; Note:       This macro can be ommited.
+; Note:       This macro can be omitted.
 
 .endcatch macro HandlerName
 endm
@@ -118,10 +120,11 @@ endm
 
 .finally macro HandlerName
   .code                                                 ;;Required to generate correct addresses
-  if ??ExceptDecl eq TRUE
-    @CatStr(<??Finally_>, %??ExceptCounter):            ;;Define jump label
-    ??ExceptDecl = FALSE                                ;;Reset flag
+  ??ExceptId = @CatStr(<??ExceptId_>, %??ExceptNesting)
+  if ??ExceptId ne 0
+    @CatStr(<??Finally_>, %??ExceptId):                 ;;Define jump label
   else
+    nop                                                 ;;Keeps a final call inside the block
     @CatStr(<??TryEnd_>, %??ExceptNesting) = $
   endif
 
@@ -132,6 +135,7 @@ endm
     QWORD EXCEPDATA_END_MARKER
     org $ - sizeof(QWORD)                               ;;Overwrite, if more TRY_INFO structs come
   SEG_EXCEP_DATA ends
+  ??ExceptNesting = ??ExceptNesting - 1
 endm
 
 ; --------------------------------------------------------------------------------------------------

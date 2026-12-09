@@ -9,8 +9,21 @@
 ;                 keeps the render target and depth/stencil views in step with the window size.
 ;               - The render state tracking of the D3D9 object (RS/SS/TSS tables) is gone: D3D11
 ;                 uses immutable state objects that the demos create once.
-;               - Full screen: the swap chain is created windowed and then switched with
-;                 SetFullscreenState on the chosen output. Alt+Enter is handled by DXGI.
+;               - Full screen is a borderless window over the chosen monitor at its desktop
+;                 resolution (D3D11App.SetFullScreen). The display mode is never changed: no
+;                 DXGI exclusive full screen, no DXGI_SWAP_CHAIN_FLAG_ALLOW_MODE_SWITCH, and
+;                 DXGI's own Alt+Enter is switched off (MakeWindowAssociation). A display mode
+;                 change makes Explorer move the desktop icons of the other monitors.
+;               - hMonitor is the monitor of the chosen output when the setup asks for full
+;                 screen, otherwise 0.
+;               - Flip model swap chain (DXGI_SWAP_EFFECT_FLIP_DISCARD, 2 buffers; FLIP_SEQUENTIAL
+;                 and then the old DISCARD are the fallbacks). Windows can show the buffer without
+;                 copying it into the desktop, also in the borderless full screen window.
+;               - Flip model buffers cannot be multisampled or sRGB: with multisampling, pRTV is a
+;                 separate multisampled texture that Present resolves into the back buffer. An
+;                 sRGB setup format gets a UNORM back buffer with an sRGB render target view.
+;               - Without vsync, Present allows tearing if the system supports it
+;                 (DXGI_FEATURE_PRESENT_ALLOW_TEARING), so the frame rate is not capped.
 ;               - Shaders are compiled at runtime by D3DCompile (d3dcompiler_47.dll, part of
 ;                 Windows) with row major matrix packing, so DXMath matrices go to the GPU as they
 ;                 are.
@@ -30,8 +43,14 @@ endif
 ifndef IID_IDXGIFactory
   DefGUID IID_IDXGIFactory, %sIID_IDXGIFactory
 endif
+ifndef IID_IDXGIFactory5
+  DefGUID IID_IDXGIFactory5, %sIID_IDXGIFactory5
+endif
 ifndef IID_IDXGIDevice
   DefGUID IID_IDXGIDevice, %sIID_IDXGIDevice
+endif
+ifndef IID_IDXGIDevice1
+  DefGUID IID_IDXGIDevice1, %sIID_IDXGIDevice1
 endif
 ifndef IID_ID3D11Texture2D
   DefGUID IID_ID3D11Texture2D, %sIID_ID3D11Texture2D
@@ -64,6 +83,13 @@ Object Direct3D11,, Primer
   DefineVariable    dHeight,        DWORD,        0
   DefineVariable    Viewport,       D3D11_VIEWPORT, {}
   DefineVariable    Setup,          D3D11_SETUP,  {}
+  DefineVariable    hMonitor,       HMONITOR,     0         ;Full screen monitor or 0
+  DefineVariable    pBackBuffer,    POINTER,      NULL      ;ID3D11Texture2D, buffer 0
+  DefineVariable    pMsaaTarget,    POINTER,      NULL      ;ID3D11Texture2D or NULL
+  DefineVariable    dSwapEffect,    DWORD,        DXGI_SWAP_EFFECT_FLIP_DISCARD
+  DefineVariable    dSwapFormat,    DWORD,        0         ;Back buffer format
+  DefineVariable    dSwapFlags,     DWORD,        0         ;DXGI_SWAP_CHAIN_FLAG_xxx
+  DefineVariable    bTearing,       DWORD,        FALSE     ;Present may tear (no vsync)
 ObjectEnd
 
 
@@ -226,7 +252,8 @@ MethodEnd
 
 ; --------------------------------------------------------------------------------------------------
 ; Method:     Direct3D11.Done
-; Purpose:    Release all interfaces. A full screen swap chain is switched back first.
+; Purpose:    Release all interfaces. A full screen swap chain is switched back first (only
+;             for safety, the demos never use DXGI full screen).
 ; Arguments:  None.
 ; Return:     Nothing.
 
@@ -241,6 +268,8 @@ Method Direct3D11.Done, uses xsi
   SAFE_RELEASE_AND_NULLIFY [xsi].pDSV
   SAFE_RELEASE_AND_NULLIFY [xsi].pDepthBuffer
   SAFE_RELEASE_AND_NULLIFY [xsi].pRTV
+  SAFE_RELEASE_AND_NULLIFY [xsi].pMsaaTarget
+  SAFE_RELEASE_AND_NULLIFY [xsi].pBackBuffer
   SAFE_RELEASE_AND_NULLIFY [xsi].pSwapChain
   SAFE_RELEASE_AND_NULLIFY [xsi].pContext
   SAFE_RELEASE_AND_NULLIFY [xsi].pDevice
@@ -257,8 +286,10 @@ MethodEnd
 
 Method Direct3D11.Init, uses xbx xdi xsi, pOwner:POINTER, hWnd:HWND, pSetup:PD3D11_SETUP
   local pFactory:POINTER, pAdapter:POINTER, pDXGIDevice:POINTER, pOutput:POINTER
+  local pDXGIDevice1:POINTER
   local dDriverType:DWORD, dFeatureLevel:DWORD, Rct:RECT
-  local SCD:DXGI_SWAP_CHAIN_DESC, Mode:DXGI_MODE_DESC
+  local SCD:DXGI_SWAP_CHAIN_DESC, OutDesc:DXGI_OUTPUT_DESC
+  local pFactory5:POINTER, bAllow:DWORD
 
   SetObject xsi
   ACall xsi.Init, pOwner
@@ -299,6 +330,14 @@ Method Direct3D11.Init, uses xbx xdi xsi, pOwner:POINTER, hWnd:HWND, pSetup:PD3D
   mov xcx, pSetup
   mov [xcx].D3D11_SETUP.dFeatureLevel, eax
 
+  ;At most 1 frame queued: the input of a frame is seen at the next vertical blank
+  ;(the default of 3 frames adds up to 50 ms of lag at 60 Hz)
+  ICall [xsi].pDevice::ID3D11Device.QueryInterface, offset IID_IDXGIDevice1, addr pDXGIDevice1
+  .if SUCCEEDED(eax)
+    ICall pDXGIDevice1::IDXGIDevice1.SetMaximumFrameLatency, 1
+    ICall pDXGIDevice1::IDXGIDevice1.Release
+  .endif
+
   ;The swap chain must come from the factory that created the device
   ICall [xsi].pDevice::ID3D11Device.QueryInterface, offset IID_IDXGIDevice, addr pDXGIDevice
   mov ebx, eax
@@ -322,45 +361,85 @@ Method Direct3D11.Init, uses xbx xdi xsi, pOwner:POINTER, hWnd:HWND, pSetup:PD3D
   m2m SCD.BufferDesc.Height, Rct.bottom, eax
   m2m SCD.BufferDesc.RefreshRate.Numerator, [xsi].Setup.dRefreshNum, eax
   m2m SCD.BufferDesc.RefreshRate.Denominator, [xsi].Setup.dRefreshDen, eax
-  m2m SCD.BufferDesc.Format, [xsi].Setup.dFormat, eax
-  m2m SCD.SampleDesc.Count, [xsi].Setup.dSampleCount, eax
-  m2m SCD.SampleDesc.Quality, [xsi].Setup.dSampleQuality, eax
-  .if SCD.SampleDesc.Count == 0
-    mov SCD.SampleDesc.Count, 1
+  .if [xsi].Setup.dSampleCount == 0
+    mov [xsi].Setup.dSampleCount, 1
   .endif
+
+  ;Flip model: no sRGB back buffer (the render target view is sRGB) and no multisampling
+  ;(a separate multisampled target is resolved in Present)
+  mov eax, [xsi].Setup.dFormat
+  .if eax == DXGI_FORMAT_R8G8B8A8_UNORM_SRGB
+    mov eax, DXGI_FORMAT_R8G8B8A8_UNORM
+  .elseif eax == DXGI_FORMAT_B8G8R8A8_UNORM_SRGB
+    mov eax, DXGI_FORMAT_B8G8R8A8_UNORM
+  .endif
+  mov [xsi].dSwapFormat, eax
+  m2m SCD.BufferDesc.Format, [xsi].dSwapFormat, eax
+  mov SCD.SampleDesc.Count, 1
+  mov SCD.SampleDesc.Quality, 0
   mov SCD.BufferUsage, DXGI_USAGE_RENDER_TARGET_OUTPUT
-  mov SCD.BufferCount, 1
+  mov SCD.BufferCount, 2
   m2m SCD.OutputWindow, hWnd, xax
-  mov SCD.Windowed, TRUE
-  mov SCD.SwapEffect, DXGI_SWAP_EFFECT_DISCARD
-  mov SCD.Flags, DXGI_SWAP_CHAIN_FLAG_ALLOW_MODE_SWITCH
-  ICall pFactory::IDXGIFactory.CreateSwapChain, [xsi].pDevice, addr SCD, addr [xsi].pSwapChain
-  mov ebx, eax
-  .if FAILED(eax)
-    mov [xsi].pSwapChain, NULL
-    jmp @@Exit
+  mov SCD.Windowed, TRUE                                ;Never DXGI exclusive full screen
+
+  ;Tearing (variable refresh, no frame cap without vsync)
+  mov [xsi].bTearing, FALSE
+  mov [xsi].dSwapFlags, 0
+  ICall pFactory::IDXGIFactory.QueryInterface, offset IID_IDXGIFactory5, addr pFactory5
+  .if SUCCEEDED(eax)
+    mov bAllow, FALSE
+    ICall pFactory5::IDXGIFactory5.CheckFeatureSupport, DXGI_FEATURE_PRESENT_ALLOW_TEARING, \
+                                                        addr bAllow, sizeof(DWORD)
+    .if SUCCEEDED(eax) && bAllow != FALSE
+      mov [xsi].bTearing, TRUE
+      mov [xsi].dSwapFlags, DXGI_SWAP_CHAIN_FLAG_ALLOW_TEARING
+    .endif
+    ICall pFactory5::IDXGIFactory5.Release
   .endif
+
+  ;Flip discard (Windows 10), flip sequential (Windows 8), discard (Windows 7)
+  mov [xsi].dSwapEffect, DXGI_SWAP_EFFECT_FLIP_DISCARD
+  .while TRUE
+    m2m SCD.SwapEffect, [xsi].dSwapEffect, eax
+    m2m SCD.Flags, [xsi].dSwapFlags, eax
+    ICall pFactory::IDXGIFactory.CreateSwapChain, [xsi].pDevice, addr SCD, addr [xsi].pSwapChain
+    mov ebx, eax
+    .break .if SUCCEEDED(eax)
+    mov [xsi].pSwapChain, NULL
+    .if [xsi].dSwapEffect == DXGI_SWAP_EFFECT_FLIP_DISCARD
+      mov [xsi].dSwapEffect, DXGI_SWAP_EFFECT_FLIP_SEQUENTIAL
+    .elseif [xsi].dSwapEffect == DXGI_SWAP_EFFECT_FLIP_SEQUENTIAL
+      ;Old blt model: one buffer, any format, no tearing
+      mov [xsi].dSwapEffect, DXGI_SWAP_EFFECT_DISCARD
+      mov [xsi].bTearing, FALSE
+      mov [xsi].dSwapFlags, 0
+      mov SCD.BufferCount, 1
+      m2m [xsi].dSwapFormat, [xsi].Setup.dFormat, eax
+      m2m SCD.BufferDesc.Format, [xsi].dSwapFormat, eax
+    .else
+      jmp @@Exit
+    .endif
+  .endw
+
+  ;No DXGI exclusive full screen: Alt+Enter is handled by D3D11App (borderless window)
+  ICall pFactory::IDXGIFactory.MakeWindowAssociation, hWnd, DXGI_MWA_NO_ALT_ENTER
 
   OCall xsi.Resize, 0, 0
 
-  ;Full screen on the chosen output with the chosen mode
+  ;Full screen: remember the monitor of the chosen output, D3D11App covers it with the window
   .if [xsi].Setup.bWindowed == FALSE
     ICall pAdapter::IDXGIAdapter.EnumOutputs, [xsi].Setup.dOutput, addr pOutput
-    .if FAILED(eax)
+    .if SUCCEEDED(eax)
+      ICall pOutput::IDXGIOutput.GetDesc, addr OutDesc
+      .if SUCCEEDED(eax)
+        m2m [xsi].hMonitor, OutDesc.Monitor_, xax
+      .endif
+    .else
       mov pOutput, NULL
     .endif
-    invoke MemClone, addr Mode, addr SCD.BufferDesc, sizeof Mode
-    m2m Mode.Width_, [xsi].Setup.dWidth, eax
-    m2m Mode.Height, [xsi].Setup.dHeight, eax
-    ICall [xsi].pSwapChain::IDXGISwapChain.ResizeTarget, addr Mode
-    ICall [xsi].pSwapChain::IDXGISwapChain.SetFullscreenState, TRUE, pOutput
-    .if SUCCEEDED(eax)
-      ;Set the refresh rate again (see "DXGI best practices")
-      mov Mode.RefreshRate.Numerator, 0
-      mov Mode.RefreshRate.Denominator, 0
-      ICall [xsi].pSwapChain::IDXGISwapChain.ResizeTarget, addr Mode
+    .if [xsi].hMonitor == 0                             ;Output gone: monitor of the window
+      mov [xsi].hMonitor, $invoke(MonitorFromWindow, hWnd, MONITOR_DEFAULTTONEAREST)
     .endif
-    OCall xsi.Resize, [xsi].Setup.dWidth, [xsi].Setup.dHeight
   .endif
   xor ebx, ebx                                          ;S_OK
 
@@ -469,13 +548,23 @@ MethodEnd
 ; Return:     eax = HRESULT.
 
 Method Direct3D11.Present, uses xsi
+  local dSync:DWORD, dFlags:DWORD
+
   SetObject xsi
   .if [xsi].pSwapChain != NULL
-    mov eax, [xsi].Setup.bVSync
-    .if eax != FALSE
-      mov eax, 1
+    .if [xsi].pMsaaTarget != NULL
+      ICall [xsi].pContext::ID3D11DeviceContext.ResolveSubresource, [xsi].pBackBuffer, 0, \
+                                                  [xsi].pMsaaTarget, 0, [xsi].dSwapFormat
     .endif
-    ICall [xsi].pSwapChain::IDXGISwapChain.Present, eax, 0
+    ;Sync interval 1 with vsync, otherwise 0 and tearing if allowed
+    mov dSync, 0
+    mov dFlags, 0
+    .if [xsi].Setup.bVSync != FALSE
+      mov dSync, 1
+    .elseif [xsi].bTearing != FALSE
+      mov dFlags, DXGI_PRESENT_ALLOW_TEARING
+    .endif
+    ICall [xsi].pSwapChain::IDXGISwapChain.Present, dSync, dFlags
   .else
     mov eax, E_POINTER
   .endif
@@ -489,7 +578,7 @@ MethodEnd
 ; Return:     eax = HRESULT.
 
 Method Direct3D11.Resize, uses xbx xsi, dWidth:DWORD, dHeight:DWORD
-  local pBackBuffer:POINTER, Rct:RECT, TD:D3D11_TEXTURE2D_DESC
+  local Rct:RECT, TD:D3D11_TEXTURE2D_DESC, RTVD:D3D11_RENDER_TARGET_VIEW_DESC
 
   SetObject xsi
   .if [xsi].pSwapChain == NULL
@@ -513,29 +602,69 @@ Method Direct3D11.Resize, uses xbx xsi, dWidth:DWORD, dHeight:DWORD
   SAFE_RELEASE_AND_NULLIFY [xsi].pDSV
   SAFE_RELEASE_AND_NULLIFY [xsi].pDepthBuffer
   SAFE_RELEASE_AND_NULLIFY [xsi].pRTV
+  SAFE_RELEASE_AND_NULLIFY [xsi].pMsaaTarget
+  SAFE_RELEASE_AND_NULLIFY [xsi].pBackBuffer
   ICall [xsi].pSwapChain::IDXGISwapChain.ResizeBuffers, 0, dWidth, dHeight, DXGI_FORMAT_UNKNOWN, \
-                                                        DXGI_SWAP_CHAIN_FLAG_ALLOW_MODE_SWITCH
+                                                        [xsi].dSwapFlags
   mov ebx, eax
   .if FAILED(eax)
     ExitMethod
   .endif
 
-  ;Render target view
-  ICall [xsi].pSwapChain::IDXGISwapChain.GetBuffer, 0, offset IID_ID3D11Texture2D, addr pBackBuffer
+  ;Back buffer, kept for the resolve in Present (with flip discard, buffer 0 is always the
+  ;current back buffer)
+  ICall [xsi].pSwapChain::IDXGISwapChain.GetBuffer, 0, offset IID_ID3D11Texture2D, \
+                                                    addr [xsi].pBackBuffer
   mov ebx, eax
   .if FAILED(eax)
+    mov [xsi].pBackBuffer, NULL
     ExitMethod
   .endif
-  ICall [xsi].pDevice::ID3D11Device.CreateRenderTargetView, pBackBuffer, NULL, addr [xsi].pRTV
+
+  ;Render target view in the setup format (it may be sRGB while the back buffer is UNORM)
+  invoke MemZero, addr RTVD, sizeof RTVD
+  m2m RTVD.Format, [xsi].Setup.dFormat, eax
+  .if [xsi].Setup.dSampleCount > 1
+    ;Separate multisampled target. With an sRGB view it must be typeless, so that it can be
+    ;resolved into the UNORM back buffer.
+    invoke MemZero, addr TD, sizeof TD
+    m2m TD.Width_, dWidth, eax
+    m2m TD.Height, dHeight, eax
+    mov TD.MipLevels, 1
+    mov TD.ArraySize, 1
+    mov eax, [xsi].Setup.dFormat
+    .if eax == DXGI_FORMAT_R8G8B8A8_UNORM_SRGB
+      mov eax, DXGI_FORMAT_R8G8B8A8_TYPELESS
+    .elseif eax == DXGI_FORMAT_B8G8R8A8_UNORM_SRGB
+      mov eax, DXGI_FORMAT_B8G8R8A8_TYPELESS
+    .endif
+    mov TD.Format, eax
+    m2m TD.SampleDesc.Count, [xsi].Setup.dSampleCount, eax
+    m2m TD.SampleDesc.Quality, [xsi].Setup.dSampleQuality, eax
+    mov TD.Usage, D3D11_USAGE_DEFAULT
+    mov TD.BindFlags, D3D11_BIND_RENDER_TARGET
+    ICall [xsi].pDevice::ID3D11Device.CreateTexture2D, addr TD, NULL, addr [xsi].pMsaaTarget
+    mov ebx, eax
+    .if FAILED(eax)
+      mov [xsi].pMsaaTarget, NULL
+      ExitMethod
+    .endif
+    mov RTVD.ViewDimension, D3D11_RTV_DIMENSION_TEXTURE2DMS
+    ICall [xsi].pDevice::ID3D11Device.CreateRenderTargetView, [xsi].pMsaaTarget, addr RTVD, \
+                                                              addr [xsi].pRTV
+  .else
+    mov RTVD.ViewDimension, D3D11_RTV_DIMENSION_TEXTURE2D
+    ICall [xsi].pDevice::ID3D11Device.CreateRenderTargetView, [xsi].pBackBuffer, addr RTVD, \
+                                                              addr [xsi].pRTV
+  .endif
   mov ebx, eax
-  ICall pBackBuffer::ID3D11Texture2D.Release
   .if FAILED(ebx)
     mov [xsi].pRTV, NULL
     mov eax, ebx
     ExitMethod
   .endif
 
-  ;Depth/stencil buffer with the same multisampling as the back buffer
+  ;Depth/stencil buffer with the same multisampling as the render target
   .if [xsi].Setup.dDepthFormat != DXGI_FORMAT_UNKNOWN
     invoke MemZero, addr TD, sizeof TD
     m2m TD.Width_, dWidth, eax

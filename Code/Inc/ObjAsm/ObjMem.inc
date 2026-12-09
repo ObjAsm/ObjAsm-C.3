@@ -1989,7 +1989,7 @@ MemBlockClone proto :POINTER
 ;A managed string points to a MemBlock payload, so it is freed like a MemBlock (NULL accepted).
 MStrFree textequ <MemBlockFree>
 
-;Managed string (MStr) procedures. The MStr layout and macros are defined in MStrProcs.inc.
+;Managed string (MStr) procedures. The MStr layout and macros are defined in MStr.inc.
 MStrNewFromMem proto :DWORD, :POINTER, :DWORD
 MStrNew proto :DWORD, :PSTRING
 MStrSize proto :PSTRING

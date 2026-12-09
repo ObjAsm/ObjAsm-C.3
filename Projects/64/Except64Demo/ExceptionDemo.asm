@@ -51,7 +51,6 @@ proc2_1 PROC uses rsi xmm15
   movaps xmm15, XMMWORD ptr Real8ToXmm(1.0, -1.0) ;Change xmm15 as well.
   mov rcx, 0          ;cause divide by zero exception
   div rcx
-  movaps xmm15, [rbp-10h]
   ret
 proc2_1 endp
 
@@ -59,9 +58,7 @@ proc2_0 PROC FRAME:EHandler uses rsi xmm15
   .try
     mov rsi, 10h      ;It will change in the callee.
     movaps xmm15, XMMWORD ptr Real8ToXmm(50.0, 60.0) ;It in the callee will change as well.
-    sub rsp, 20h
     call proc2_1
-    add rsp, 20h
   .catch
     DbgWarning "Exception in proc2_0"
     DbgHex QWORD ptr [rax]
@@ -91,9 +88,8 @@ proc3_1 PROC uses rdi rsi
 proc3_1 endp
 
 proc3_0 PROC FRAME:EHandler uses rdi rsi
-  ;When the frame pointer is RSP, it must be static throughtout the procedure
-  ;So, we allocate here space for the shadow space of the function calls
-  ;and for 2 non-volatile registers we will be using.
+  ;When the frame pointer is RSP, it must be static throughout the procedure.
+  ;Never change RSP in the body; the prologue already reserves the shadow space.
   .try
     mov rsi, 15h      ;It will change in the callee.
     mov rdi, 25h      ;In the callee it will change as well.
@@ -122,7 +118,7 @@ proc4 PROC FRAME:EHandler
   .try
     .try
       .try
-        db 0FFh       ;A third nested exception (Invalid Opcode).
+        db 0FFh       ;Innermost nested exception (Invalid Opcode).
         db 0FFh
       .catch
         DbgWarning "Exception in proc4 (A)"
@@ -160,10 +156,9 @@ proc4 endp
 ;Case 5 - Multiple (non-nested) exceptions in the same procedure
 proc5 PROC FRAME:EHandler
   .try
-    ;Make stack unaligned for a vector instruction.
-    ;We can modify the stack because we have a frame pointer.
-    sub rsp, 18h
-    movaps xmm0, XMMWORD ptr [rsp]
+    ;Use an unaligned address for a vector instruction.
+    ;An odd offset is misaligned in DEBUG and RELEASE builds and RSP is not modified.
+    movaps xmm0, XMMWORD ptr [rsp+1]
   .catch
     DbgWarning "Exception in proc5 (A)"
     DbgHex QWORD ptr [rax]
@@ -192,7 +187,7 @@ proc5 endp
 ;the exception will be passed to caller's parent, which in this case
 ;is start and the program will terminate normally.
 proc6_1 PROC
-  hlt                 ;Prileged instruction.
+  hlt                 ;Privileged instruction.
   ret
 proc6_1 endp
 
