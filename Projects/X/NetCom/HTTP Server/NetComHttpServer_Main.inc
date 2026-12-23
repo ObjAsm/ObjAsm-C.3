@@ -316,6 +316,14 @@ Method Application.CreateCertificate, uses xbx xsi
   local dExitCode:DWORD
 
   SetObject xsi
+  .if Settings.cCertName != 0
+    invoke MessageBox, [xsi].hWnd, \
+           $OfsCStr("The server uses the certificate for a domain name. To use a test certificate, ", \
+                    "clear the domain name in the settings first."), \
+           offset szAppTitle, MB_OK or MB_ICONINFORMATION
+    ExitMethod
+  .endif
+
   OCall [xsi].Https::HttpsProtocol.HasCertificate
   .if eax != FALSE
     OCall xsi.TrustCertificate
@@ -460,6 +468,7 @@ Method Application.Done, uses xbx xsi
   OCall xsi.StopServer
   OCall xsi.LogDrain, FALSE                             ;Free what the GUI did not consume
   invoke DeleteCriticalSection, addr [xsi].Shared.LogCS
+  invoke DeleteCriticalSection, addr [xsi].Shared.Login.LoginCS
   invoke DeleteObject, [xsi].hFontTitle
   invoke DeleteObject, [xsi].hFontSub
   invoke DeleteObject, [xsi].hFontCaption
@@ -622,6 +631,7 @@ Method Application.Init, uses xbx xsi
   SetObject xsi
   ACall xsi.Init
   invoke InitializeCriticalSection, addr [xsi].Shared.LogCS
+  invoke InitializeCriticalSection, addr [xsi].Shared.Login.LoginCS
   invoke SettingsLoad
 
   ;DPI dependent metrics
@@ -674,7 +684,8 @@ MethodEnd
 ; Return:    Nothing. dHttpState and dHttpsState show the result.
 
 Method Application.StartServer, uses xbx xsi
-  local cFolder[MAX_PATH]:CHR
+  local cFolder[MAX_PATH]:CHR, cText[128]:CHR, CertEnd:SYSTEMTIME
+  local dYear:DWORD, dMonth:DWORD, dDay:DWORD
 
   SetObject xsi
   .if [xsi].bRunning != FALSE
@@ -692,6 +703,19 @@ Method Application.StartServer, uses xbx xsi
     OCall xsi.SetStatus, $OfsCStr("The web folder doesn't exist, see Server/Settings")
     OCall xsi.UpdateState
     ExitMethod
+  .endif
+
+  ;Login and certificate
+  invoke LoginSet, addr [xsi].Shared.Login, Settings.bLogin, offset Settings.cLogin
+  .if eax == FALSE
+    OCall xsi.SetStatus, $OfsCStr("The login needs a password, see Server/Settings")
+    OCall xsi.UpdateState
+    ExitMethod
+  .endif
+  mov [xsi].Shared.pCertName, NULL
+  .if Settings.cCertName != 0
+    lea xax, Settings.cCertName
+    mov [xsi].Shared.pCertName, xax
   .endif
 
   ;New counters
@@ -743,12 +767,32 @@ endif
     .if eax == FALSE
       mov [xsi].dHttpsState, PORT_NOCERT
       .if [xsi].dHttpState != PORT_FAILED
-        OCall xsi.SetStatus, $OfsCStr("HTTPS needs a certificate, see Server/Create test certificate")
+        .if Settings.cCertName == 0
+          OCall xsi.SetStatus, $OfsCStr("HTTPS needs a certificate, see Server/Create test certificate")
+        .else
+          invoke wsprintf, addr cText, $OfsCStr("There is no valid certificate for %s"), \
+                           addr Settings.cCertName
+          OCall xsi.SetStatus, addr cText
+        .endif
       .endif
     .else
       lea xax, [xsi].Https
       OCall xsi.StartPort, xax, Settings.dHttpsPort
       mov [xsi].dHttpsState, eax
+      .if eax == PORT_RUNNING && Settings.cCertName != 0 && [xsi].dHttpState != PORT_FAILED
+        OCall [xsi].Https::HttpsProtocol.GetCertEnd, addr CertEnd
+        .if eax != FALSE
+          movzx eax, CertEnd.wYear
+          mov dYear, eax
+          movzx eax, CertEnd.wMonth
+          mov dMonth, eax
+          movzx eax, CertEnd.wDay
+          mov dDay, eax
+          invoke wsprintf, addr cText, $OfsCStr("The certificate is valid until %lu-%02lu-%02lu"), \
+                           dYear, dMonth, dDay
+          OCall xsi.SetStatus, addr cText
+        .endif
+      .endif
     .endif
   .endif
 
@@ -843,6 +887,9 @@ Method Application.UpdateState, uses xbx xdi xsi
       invoke wsprintf, addr [xsi].cHttpUrl, $OfsCStr("http://%s:%lu/"), addr cHost, Settings.dHttpPort
     .endif
     .if [xsi].dHttpsState == PORT_RUNNING
+      .if Settings.cCertName != 0                       ;Browsers accept only this name
+        invoke StrCopy, addr cHost, offset Settings.cCertName
+      .endif
       invoke wsprintf, addr [xsi].cHttpsUrl, $OfsCStr("https://%s:%lu/"), addr cHost, Settings.dHttpsPort
     .endif
   .endif

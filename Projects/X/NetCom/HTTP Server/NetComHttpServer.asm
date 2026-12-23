@@ -51,6 +51,7 @@ SysSetup OOP, WIN64, WIDE_STRING;, DEBUG(WND)           ;Load OOP files and OS r
 % include &IncPath&Windows\ws2ipdef.inc
 % include &IncPath&Windows\ws2tcpip.inc
 % include &IncPath&Windows\wincrypt.inc
+% include &IncPath&Windows\bcrypt.inc
 % include &IncPath&Windows\ShellApi.inc
 % include &IncPath&Windows\richedit.inc
 % include &IncPath&Windows\iimgctx.inc
@@ -72,6 +73,7 @@ SysSetup OOP, WIN64, WIDE_STRING;, DEBUG(WND)           ;Load OOP files and OS r
 % includelib &LibPath&Windows\schannel.lib
 % includelib &LibPath&Windows\crypt32.lib               ;Certificate store functions
 % includelib &LibPath&Windows\ncrypt.lib
+% includelib &LibPath&Windows\bcrypt.lib                ;Password hash
 
 
 if INTERNET_PROTOCOL_VERSION eq 4
@@ -104,6 +106,7 @@ MakeObjects TLS_SChannelContext
 
 .code
 include NetComHttpServer_Globals.inc                    ;Includes application globals
+include NetComHttpServer_Login.inc                      ;Includes the check of user and password
 include NetComHttpServer_Protocol.inc                   ;Includes the HTTP and HTTPS protocols
 include NetComHttpServer_Settings.inc                   ;Includes the settings and their dialog
 include NetComHttpServer_AboutDlg.inc                   ;Includes About dialog object

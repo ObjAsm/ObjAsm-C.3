@@ -7,6 +7,8 @@
 ; ==================================================================================================
 
 
+SET_MAX_NAME          equ   65                          ;CHRs incl. ZTC (limit of a common name)
+
 SETTINGS struct
   bHttp               DWORD       ?                     ;HTTP enabled
   dHttpPort           DWORD       ?
@@ -15,7 +17,11 @@ SETTINGS struct
   bLocalOnly          DWORD       ?                     ;Only this PC can connect
   dTimeout            DWORD       ?                     ;Close idle connections after n seconds
   bAutoStart          DWORD       ?                     ;Start the server with the application
+  bLogin              DWORD       ?                     ;Login required
   cFolder             CHR         MAX_PATH dup(?)       ;Relative to the executable or absolute
+  cCertName           CHR         SET_MAX_NAME dup(?)   ;Certificate for this name, "" = test certificate
+  cUser               CHR         LOGIN_USER_LEN dup(?)
+  cLogin              CHR         LOGIN_TEXT_LEN dup(?) ;Salt and hash, see LoginCreate. "" = none
 SETTINGS ends
 PSETTINGS typedef ptr SETTINGS
 
@@ -28,6 +34,7 @@ Object SettingsDlg,, DialogModal
   RedefineMethod    OnCommand,        WPARAM, LPARAM
   StaticMethod      CtlsRead
   StaticMethod      PickFolder
+  StaticMethod      ReadLogin
 
   DefineVariable    Work,             SETTINGS,     {}      ;Working copy
   DefineVariable    bAccepted,        DWORD,        FALSE   ;Closed with OK
@@ -45,12 +52,24 @@ if IMPLEMENT
 
 .const
   CStr szIniSection, "Settings"
+  CStrW wCueTestCert, "(test certificate)"              ;EM_SETCUEBANNER needs WIDE strings
+  CStrW wCueUnchanged, "(not changed)"
 
 .code
 
 IniRead macro Field:req, Key:req
   invoke GetPrivateProfileInt, offset szIniSection, $OfsCStr(Key), Settings.Field, offset cIniFile
   mov Settings.Field, eax
+endm
+
+IniReadText macro Field:req, Key:req, Default:req
+  invoke GetPrivateProfileString, offset szIniSection, $OfsCStr(Key), $OfsCStr(Default), \
+                                  offset Settings.Field, lengthof SETTINGS.Field, offset cIniFile
+endm
+
+IniWriteText macro Field:req, Key:req
+  invoke WritePrivateProfileString, offset szIniSection, $OfsCStr(Key), offset Settings.Field, \
+                                    offset cIniFile
 endm
 
 IniWrite macro Field:req, Key:req
@@ -77,6 +96,7 @@ SettingsLoad proc
   mov Settings.bLocalOnly, TRUE
   mov Settings.dTimeout, 30
   mov Settings.bAutoStart, TRUE
+  mov Settings.bLogin, FALSE
   IniRead bHttp,      "HTTP"
   IniRead dHttpPort,  "HTTPPort"
   IniRead bHttps,     "HTTPS"
@@ -84,8 +104,11 @@ SettingsLoad proc
   IniRead bLocalOnly, "LocalOnly"
   IniRead dTimeout,   "IdleTimeout"
   IniRead bAutoStart, "AutoStart"
-  invoke GetPrivateProfileString, offset szIniSection, $OfsCStr("Folder"), $OfsCStr("www"), \
-                                  offset Settings.cFolder, MAX_PATH, offset cIniFile
+  IniRead bLogin,     "Login"
+  IniReadText cFolder,   "Folder", "www"
+  IniReadText cCertName, "CertificateName", ""
+  IniReadText cUser,     "User", ""
+  IniReadText cLogin,    "PasswordHash", ""
 
   .if Settings.dTimeout < SET_MIN_TIMEOUT
     mov Settings.dTimeout, SET_MIN_TIMEOUT
@@ -111,8 +134,11 @@ SettingsSave proc
   IniWrite bLocalOnly, "LocalOnly"
   IniWrite dTimeout,   "IdleTimeout"
   IniWrite bAutoStart, "AutoStart"
-  invoke WritePrivateProfileString, offset szIniSection, $OfsCStr("Folder"), \
-                                    offset Settings.cFolder, offset cIniFile
+  IniWrite bLogin,     "Login"
+  IniWriteText cFolder,   "Folder"
+  IniWriteText cCertName, "CertificateName"
+  IniWriteText cUser,     "User"
+  IniWriteText cLogin,    "PasswordHash"
   ret
 SettingsSave endp
 
@@ -176,6 +202,18 @@ Method SettingsDlg.CtlsSet, uses xsi
   invoke CheckDlgButton, [xsi].hWnd, IDC_SET_LOCAL, [xsi].Work.bLocalOnly
   invoke SetDlgItemInt, [xsi].hWnd, IDC_SET_TIMEOUT, [xsi].Work.dTimeout, FALSE
   invoke CheckDlgButton, [xsi].hWnd, IDC_SET_AUTOSTART, [xsi].Work.bAutoStart
+  invoke SetDlgItemText, [xsi].hWnd, IDC_SET_CERTNAME, addr [xsi].Work.cCertName
+  invoke CheckDlgButton, [xsi].hWnd, IDC_SET_LOGIN, [xsi].Work.bLogin
+  invoke SetDlgItemText, [xsi].hWnd, IDC_SET_USER, addr [xsi].Work.cUser
+  invoke SendDlgItemMessage, [xsi].hWnd, IDC_SET_CERTNAME, EM_SETLIMITTEXT, SET_MAX_NAME - 1, 0
+  invoke SendDlgItemMessage, [xsi].hWnd, IDC_SET_USER, EM_SETLIMITTEXT, LOGIN_USER_LEN - 1, 0
+  invoke SendDlgItemMessage, [xsi].hWnd, IDC_SET_PASSWORD, EM_SETLIMITTEXT, LOGIN_PASS_LEN - 1, 0
+  invoke SendDlgItemMessage, [xsi].hWnd, IDC_SET_CERTNAME, EM_SETCUEBANNER, TRUE, \
+                             offset wCueTestCert
+  .if [xsi].Work.cLogin != 0
+    invoke SendDlgItemMessage, [xsi].hWnd, IDC_SET_PASSWORD, EM_SETCUEBANNER, TRUE, \
+                               offset wCueUnchanged
+  .endif
   invoke SendDlgItemMessage, [xsi].hWnd, IDC_SET_FOLDER, EM_SETLIMITTEXT, MAX_PATH - 1, 0
   invoke SendDlgItemMessage, [xsi].hWnd, IDC_SET_HTTPPORT, EM_SETLIMITTEXT, 5, 0
   invoke SendDlgItemMessage, [xsi].hWnd, IDC_SET_HTTPSPORT, EM_SETLIMITTEXT, 5, 0
@@ -200,7 +238,10 @@ Method SettingsDlg.CtlsRead, uses xbx xsi
   mov [xsi].Work.dHttpPort, $32($invoke(GetDlgItemInt, [xsi].hWnd, IDC_SET_HTTPPORT, NULL, FALSE))
   mov [xsi].Work.dHttpsPort, $32($invoke(GetDlgItemInt, [xsi].hWnd, IDC_SET_HTTPSPORT, NULL, FALSE))
   mov [xsi].Work.dTimeout, $32($invoke(GetDlgItemInt, [xsi].hWnd, IDC_SET_TIMEOUT, NULL, FALSE))
+  mov [xsi].Work.bLogin, $32($invoke(IsDlgButtonChecked, [xsi].hWnd, IDC_SET_LOGIN))
   invoke GetDlgItemText, [xsi].hWnd, IDC_SET_FOLDER, addr [xsi].Work.cFolder, MAX_PATH
+  invoke GetDlgItemText, [xsi].hWnd, IDC_SET_CERTNAME, addr [xsi].Work.cCertName, SET_MAX_NAME
+  invoke GetDlgItemText, [xsi].hWnd, IDC_SET_USER, addr [xsi].Work.cUser, LOGIN_USER_LEN
 
   xor ebx, ebx                                          ;ebx = ID of the wrong control
   mov eax, [xsi].Work.dHttpPort
@@ -235,14 +276,77 @@ Method SettingsDlg.CtlsRead, uses xbx xsi
     .endif
   .endif
 
+  .if ebx == 0
+    OCall xsi.ReadLogin
+    mov ebx, eax
+    mov pText, xdx
+  .endif
+
   mov bValid, TRUE
-  .if ebx != 0
+  .if ebx == 0
+    .if [xsi].Work.bLocalOnly == FALSE && [xsi].Work.bLogin == FALSE
+      invoke MessageBox, [xsi].hWnd, \
+             $OfsCStr("Everybody who can reach this PC over the network can read the web folder, ", \
+                      "because no login is required. Continue?"), \
+             offset szAppTitle, MB_YESNO or MB_ICONEXCLAMATION or MB_DEFBUTTON2
+      .if eax != IDYES
+        mov bValid, FALSE
+      .endif
+    .endif
+  .else
     mov bValid, FALSE
     invoke MessageBox, [xsi].hWnd, pText, offset szAppTitle, MB_OK or MB_ICONEXCLAMATION
     invoke GetDlgItem, [xsi].hWnd, ebx
     invoke SetFocus, xax
   .endif
   mov eax, bValid
+MethodEnd
+
+; --------------------------------------------------------------------------------------------------
+; Method:     SettingsDlg.ReadLogin
+; Purpose:    Checks user and password. A new password is stored as hash in Work.cLogin.
+; Arguments:  None.
+; Return:     eax = 0 if succeeded, otherwise the ID of the control with the wrong value.
+;             xdx -> Message.
+
+Method SettingsDlg.ReadLogin, uses xbx xdi xsi
+  local cPassword[LOGIN_PASS_LEN]:CHR
+
+  SetObject xsi
+  xor edi, edi
+  xor ebx, ebx                                          ;xbx -> message
+  invoke StrComp, addr [xsi].Work.cUser, offset Settings.cUser
+  .if eax != 0
+    mov [xsi].Work.cLogin, 0                            ;The hash includes the user
+  .endif
+
+  invoke GetDlgItemText, [xsi].hWnd, IDC_SET_PASSWORD, addr cPassword, LOGIN_PASS_LEN
+  .if [xsi].Work.bLogin != FALSE || cPassword != 0
+    invoke StrLScan, addr [xsi].Work.cUser, ':'
+    .if [xsi].Work.cUser == 0 || xax != NULL
+      mov edi, IDC_SET_USER
+      lea xbx, $CStr("The login needs a user name without colon.")
+    .elseif cPassword != 0
+      invoke StrLength, addr cPassword
+      .if eax < LOGIN_MIN_PASS
+        mov edi, IDC_SET_PASSWORD
+        lea xbx, $CStr("The password needs at least 12 characters.")
+      .else
+        invoke LoginCreate, addr [xsi].Work.cLogin, addr [xsi].Work.cUser, addr cPassword
+        .if eax == FALSE
+          mov [xsi].Work.cLogin, 0
+          mov edi, IDC_SET_PASSWORD
+          lea xbx, $CStr("The password can't be stored.")
+        .endif
+      .endif
+    .elseif [xsi].Work.cLogin == 0
+      mov edi, IDC_SET_PASSWORD
+      lea xbx, $CStr("Enter the password of this user.")
+    .endif
+  .endif
+  invoke MemZero, addr cPassword, sizeof cPassword
+  mov xdx, xbx
+  mov eax, edi
 MethodEnd
 
 ; --------------------------------------------------------------------------------------------------

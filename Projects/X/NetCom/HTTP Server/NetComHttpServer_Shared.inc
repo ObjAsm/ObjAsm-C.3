@@ -48,3 +48,7 @@ IDC_SET_BROWSE                equ       3106
 IDC_SET_LOCAL                 equ       3107
 IDC_SET_TIMEOUT               equ       3108
 IDC_SET_AUTOSTART             equ       3109
+IDC_SET_CERTNAME              equ       3110
+IDC_SET_LOGIN                 equ       3111
+IDC_SET_USER                  equ       3112
+IDC_SET_PASSWORD              equ       3113

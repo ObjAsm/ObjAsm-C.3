@@ -388,6 +388,12 @@
       "Group":8
     },
     {
+      "DispName":"NetComHttpServer_Login.inc",
+      "FileName":".\\NetComHttpServer_Login.inc",
+      "Type":2,
+      "Group":8
+    },
+    {
       "DispName":"NetComHttpServer_Main.inc",
       "FileName":".\\NetComHttpServer_Main.inc",
       "Type":2,
@@ -432,6 +438,12 @@
     {
       "DispName":"README.md",
       "FileName":".\\README.md",
+      "Type":2,
+      "Group":10
+    },
+    {
+      "DispName":"GetCertificate.ps1",
+      "FileName":".\\GetCertificate.ps1",
       "Type":2,
       "Group":10
     },

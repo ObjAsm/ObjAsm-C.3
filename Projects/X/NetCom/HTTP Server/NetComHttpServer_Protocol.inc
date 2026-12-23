@@ -14,6 +14,7 @@
 ;               ProcessRequests looks for a complete request (header + body), as often as there is
 ;                               one. A request can arrive in many parts, and one part can contain
 ;                               several requests (pipelining).
+;               CheckLogin      refuses it, if a login is required and missing or wrong.
 ;               OnRequest       answers it. Redefine this method to add own addresses.
 ;               SendPage, SendFile, SendError  queue the response.
 ;               OnSendQueueLow  everything queued so far was sent: sends the next part of a file
@@ -39,6 +40,8 @@ HTTP_SND_SIZE         equ   16*1024                     ;Send buffer per connect
 HTTP_SND_BLOCKS       equ   8                           ;Max. blocks of a file queued at once
 HTTP_HEAD_RESERVE     equ   2*1024                      ;Part of the send buffer for the header
 HTTP_MAX_PAGE         equ   HTTP_SND_SIZE - HTTP_HEAD_RESERVE ;Max. size of a generated page
+HTTP_MAX_CONN         equ   256                         ;Max. open connections per port
+HTTP_MAX_WAIT         equ   60*1000                     ;Max. time for a request to arrive [ms]
 HTTP_IOJOB_SIZE       equ   17*1024                     ;IOJob buffer: a full TLS record fits
 
 HTTP_METHOD_OTHER     equ   0
@@ -72,6 +75,7 @@ HTTP_SHARED struct                                      ;Shared by the applicati
   hWnd                HWND        ?                     ;Receives WM_APP_LOG
   pEngine             POINTER     ?                     ;-> NetComEngine, for /status
   qStartTick          QWORD       ?                     ;GetTickCount64 when the server was started
+  pCertName           POINTER     ?                     ;-> host name of the certificate, NULL = test
   dConnHttp           DWORD       ?                     ;Open HTTP connections
   dConnHttps          DWORD       ?                     ;Open HTTPS connections
   dRequests           DWORD       ?                     ;All requests
@@ -80,6 +84,7 @@ HTTP_SHARED struct                                      ;Shared by the applicati
   LogCS               CRITICAL_SECTION <>               ;Guards pLogHead and dLogCount
   pLogHead            POINTER     ?                     ;Queued HTTP_LOGs, newest first
   dLogCount           DWORD       ?
+  Login               HTTP_LOGIN  <>                    ;See LoginSet
   dRootLen            DWORD       ?                     ;Characters of wRoot
   wRoot               CHRW        HTTP_MAX_PATH dup(?)  ;Web folder "\\?\C:\...", see HttpSetRoot
 HTTP_SHARED ends
@@ -89,6 +94,7 @@ HTTP_CONN struct                                        ;Protocol data of a conn
   ;Receive buffer
   pRcvBuf             POINTER     ?                     ;HTTP_RCV_SIZE BYTEs
   dRcvUsed            DWORD       ?
+  dWaitTick           DWORD       ?                     ;The next request began to arrive
   ;Current request. The pointers refer to the receive buffer and are valid in OnRequest
   dHeadSize           DWORD       ?                     ;0 = header not complete
   dBodySize           DWORD       ?
@@ -96,6 +102,7 @@ HTTP_CONN struct                                        ;Protocol data of a conn
   pPath               POINTER     ?                     ;-> path, still percent-encoded
   pQuery              POINTER     ?                     ;-> text after the '?' or NULL
   pContentType        POINTER     ?                     ;-> value of Content-Type or NULL
+  pAuthorization      POINTER     ?                     ;-> value of Authorization or NULL
   bKeepAlive          DWORD       ?                     ;Keep the connection for more requests
   bExpect             DWORD       ?                     ;The client waits for "100 Continue"
   ;Current response
@@ -151,6 +158,7 @@ Object HttpProtocol,, NetComProtocol
   ;Internal
   StaticMethod      AbortConnection,    $ObjPtr(NetComConnection)
   StaticMethod      BuildHead,          $ObjPtr(NetComConnection), DWORD, PSTRINGA, POINTER, PSTRINGA
+  StaticMethod      CheckLogin,         $ObjPtr(NetComConnection)
   StaticMethod      CloseConnection,    $ObjPtr(NetComConnection)
   StaticMethod      LogBegin,           $ObjPtr(NetComConnection), PSTRINGA
   StaticMethod      LogEnd,             $ObjPtr(NetComConnection), DWORD
@@ -165,8 +173,22 @@ ObjectEnd
 
 
 ; --------------------------------------------------------------------------------------------------
+; Object:     HttpCertProvider
+; Purpose:    Finds the certificate for a host name. The names are compared like in a browser: with
+;             the "subject alternative names". The subject itself can be empty.
+
+Object HttpCertProvider,, TLS_DefaultServerCertProvider
+  RedefineMethod    IsCertUsable,       POINTER
+
+  DefineVariable    pHostName,          PSTRING,        NULL  ;NULL = all names
+ObjectEnd
+
+
+; --------------------------------------------------------------------------------------------------
 ; Object:     HttpsProtocol
-; Purpose:    HttpProtocol over TLS. The certificate comes from the store CurrentUser\MY.
+; Purpose:    HttpProtocol over TLS. The certificate comes from the store CurrentUser\MY. If there
+;             are several with the right name, the one that is valid longest is used. The store is
+;             read again every 10 minutes, so a renewed certificate is used without a restart.
 
 Object HttpsProtocol,, HttpProtocol
   RedefineMethod    Allocate,           $ObjPtr(NetComConnection)
@@ -177,12 +199,13 @@ Object HttpsProtocol,, HttpProtocol
   RedefineMethod    OnHandshakeFailed,  $ObjPtr(NetComConnection), DWORD
   RedefineMethod    Release,            $ObjPtr(NetComConnection)
 
+  StaticMethod      GetCertEnd,         POINTER
   StaticMethod      HasCertificate                      ;Is there a usable certificate?
   StaticMethod      TrustCertificate                      ;Browsers accept it then
 
   RedefineVariable  dDefaultProto,      HTTP_PROTO_TLS
   DefineVariable    pTLSConfig,         POINTER,        NULL  ;-> TLS_Connection_Config
-  DefineVariable    pCertProvider,      POINTER,        NULL  ;-> TLS_DefaultServerCertProvider
+  DefineVariable    pCertProvider,      POINTER,        NULL  ;-> HttpCertProvider
 ObjectEnd
 
 
@@ -192,6 +215,7 @@ if IMPLEMENT
 
 .const
   CStr  szHttpCertStore,  "MY"
+  CStr  szHttpCertAll,    ""                            ;Is a part of each subject
   %CStr szHttpCertSubject, "&HTTP_CERT_SUBJECT"
 
   szContinue      db "HTTP/1.1 100 Continue", 13, 10, 13, 10
@@ -283,6 +307,8 @@ HttpReason proc dStatus:DWORD
     lea xax, $CStrA("Moved Permanently")
   .elseif eax == 400
     lea xax, $CStrA("Bad Request")
+  .elseif eax == 401
+    lea xax, $CStrA("Unauthorized")
   .elseif eax == 403
     lea xax, $CStrA("Forbidden")
   .elseif eax == 404
@@ -295,6 +321,8 @@ HttpReason proc dStatus:DWORD
     lea xax, $CStrA("URI Too Long")
   .elseif eax == 415
     lea xax, $CStrA("Unsupported Media Type")
+  .elseif eax == 429
+    lea xax, $CStrA("Too Many Requests")
   .elseif eax == 431
     lea xax, $CStrA("Request Header Fields Too Large")
   .elseif eax == 501
@@ -794,10 +822,20 @@ MethodEnd
 ; Return:     Nothing.
 
 Method HttpProtocol.OnAccepted, uses xbx xdi xsi, pConnection:$ObjPtr(NetComConnection)
+  local dOpen:DWORD
+
   SetObject xsi
   mov xbx, pConnection
   mov xdi, [xbx].$Obj(NetComConnection).pData
-  .if $OCall(xsi.IsBlackListed?, addr [xbx].$Obj(NetComConnection).RemoteAddr) == FALSE
+  mov xax, [xsi].pShared
+  .if [xsi].dDefaultProto == HTTP_PROTO_HTTP
+    mov eax, [xax].HTTP_SHARED.dConnHttp
+  .else
+    mov eax, [xax].HTTP_SHARED.dConnHttps
+  .endif
+  mov dOpen, eax
+  .if $OCall(xsi.IsBlackListed?, addr [xbx].$Obj(NetComConnection).RemoteAddr) == FALSE && \
+      dOpen < HTTP_MAX_CONN
     MemAlloc HTTP_RCV_SIZE + HTTP_SND_SIZE
     .if xax != NULL
       mov [xdi].HTTP_CONN.pRcvBuf, xax
@@ -853,6 +891,12 @@ Method HttpProtocol.ProcessData, uses xbx xdi xsi, pConnection:$ObjPtr(NetComCon
     .if eax > HTTP_RCV_SIZE
       OCall xsi.AbortConnection, xbx
     .else
+      .if [xdi].HTTP_CONN.dRcvUsed == 0
+        invoke GetTickCount
+        mov [xdi].HTTP_CONN.dWaitTick, eax
+        mov eax, dSize
+        add eax, [xdi].HTTP_CONN.dRcvUsed
+      .endif
       mov ecx, eax
       mov eax, [xdi].HTTP_CONN.dRcvUsed
       mov [xdi].HTTP_CONN.dRcvUsed, ecx
@@ -866,6 +910,16 @@ Method HttpProtocol.ProcessData, uses xbx xdi xsi, pConnection:$ObjPtr(NetComCon
       ;IOJobs: NetCom may have received them already.
       .if [xdi].HTTP_CONN.dRcvUsed > HTTP_RCV_PAUSE && [xdi].HTTP_CONN.bClosing == FALSE
         OCall xbx::NetComConnection.PauseReceive
+      .endif
+
+      ;A client that sends a request BYTE by BYTE is never idle, but occupies the connection
+      .if [xdi].HTTP_CONN.dRcvUsed != 0 && [xdi].HTTP_CONN.bBusy == FALSE && \
+          [xdi].HTTP_CONN.bClosing == FALSE
+        invoke GetTickCount
+        sub eax, [xdi].HTTP_CONN.dWaitTick
+        .if eax > HTTP_MAX_WAIT
+          OCall xsi.AbortConnection, xbx
+        .endif
       .endif
     .endif
   .endif
@@ -938,7 +992,10 @@ Method HttpProtocol.ProcessRequests, uses xbx xdi xsi, pConnection:$ObjPtr(NetCo
     mov dTaken, eax
     invoke GetTickCount
     mov [xdi].HTTP_CONN.dStartTick, eax
-    OCall xsi.OnRequest, xbx
+    OCall xsi.CheckLogin, xbx
+    .if eax != FALSE
+      OCall xsi.OnRequest, xbx
+    .endif
     mov [xdi].HTTP_CONN.dHeadSize, 0
 
   @@Remove:
@@ -967,6 +1024,7 @@ Method HttpProtocol.ParseHead, uses xbx xdi xsi, pConnection:$ObjPtr(NetComConne
   mov [xdi].HTTP_CONN.dBodySize, 0
   mov [xdi].HTTP_CONN.pQuery, NULL
   mov [xdi].HTTP_CONN.pContentType, NULL
+  mov [xdi].HTTP_CONN.pAuthorization, NULL
   mov [xdi].HTTP_CONN.bExpect, FALSE
   mov dHosts, 0
   mov bLength, FALSE
@@ -1122,6 +1180,11 @@ Method HttpProtocol.ParseHead, uses xbx xdi xsi, pConnection:$ObjPtr(NetComConne
       m2m [xdi].HTTP_CONN.pContentType, pValue, xax
     .endif
 
+    invoke StrICompA, pLine, $OfsCStrA("Authorization")
+    .if eax == 0
+      m2m [xdi].HTTP_CONN.pAuthorization, pValue, xax
+    .endif
+
     invoke StrICompA, pLine, $OfsCStrA("Expect")
     .if eax == 0
       invoke StrICompA, pValue, $OfsCStrA("100-continue")
@@ -1170,6 +1233,44 @@ Method HttpProtocol.ParseHead, uses xbx xdi xsi, pConnection:$ObjPtr(NetComConne
   .else
     xor eax, eax
   .endif
+MethodEnd
+
+; --------------------------------------------------------------------------------------------------
+; Method:     HttpProtocol.CheckLogin
+; Purpose:    Checks user and password, if a login is required. A refused request is answered here.
+;             Without encryption everybody on the way could read the password. Other PCs must use
+;             HTTPS therefore.
+; Arguments:  Arg1: -> NetComConnection.
+; Return:     eax = TRUE if the request can be processed, otherwise FALSE.
+
+Method HttpProtocol.CheckLogin, uses xbx xdi xsi, pConnection:$ObjPtr(NetComConnection)
+  local dAddress:DWORD
+
+  SetObject xsi
+  mov xbx, pConnection
+  mov xdi, [xbx].$Obj(NetComConnection).pData
+  m2m dAddress, DWORD ptr [xbx].$Obj(NetComConnection).RemoteAddr.Address, eax
+  mov xcx, [xsi].pShared
+  .if [xcx].HTTP_SHARED.Login.bRequired != FALSE
+    .if [xsi].dDefaultProto == HTTP_PROTO_HTTP && BYTE ptr dAddress != 127
+      OCall xsi.SendError, xbx, 403, NULL
+      xor eax, eax
+      ExitMethod
+    .endif
+    invoke LoginCheck, addr [xcx].HTTP_SHARED.Login, [xdi].HTTP_CONN.pAuthorization, dAddress
+    .if eax == 401
+      OCall xsi.SendError, xbx, 401, \
+            $OfsCStrA("WWW-Authenticate: Basic realm=", 22h, "NetCom HTTP Server", 22h, \
+                      ", charset=", 22h, "UTF-8", 22h, 13, 10)
+      xor eax, eax
+      ExitMethod
+    .elseif eax != 0
+      OCall xsi.SendError, xbx, eax, $OfsCStrA("Retry-After: 60", 13, 10)
+      xor eax, eax
+      ExitMethod
+    .endif
+  .endif
+  mov eax, TRUE
 MethodEnd
 
 ; --------------------------------------------------------------------------------------------------
@@ -1756,6 +1857,8 @@ Method HttpProtocol.OnSendQueueLow, uses xbx xdi xsi, pConnection:$ObjPtr(NetCom
     .if [xdi].HTTP_CONN.bBusy != FALSE
       ; --- Response complete ---
       mov [xdi].HTTP_CONN.bBusy, FALSE
+      invoke GetTickCount
+      mov [xdi].HTTP_CONN.dWaitTick, eax
       OCall xsi.LogEnd, xbx, FALSE
       .if [xdi].HTTP_CONN.bKeepAlive == FALSE
         OCall xsi.CloseConnection, xbx
@@ -1945,6 +2048,49 @@ MethodEnd
 
 
 ; ==================================================================================================
+;    HttpCertProvider implementation
+; ==================================================================================================
+
+; --------------------------------------------------------------------------------------------------
+; Method:     HttpCertProvider.IsCertUsable
+; Purpose:    Checks if a certificate is valid, has the right usage and belongs to pHostName.
+;             "*.example.com" stands for one more name, e.g. "www.example.com".
+; Arguments:  Arg1: -> CERT_CONTEXT.
+; Return:     eax = TRUE if usable, otherwise FALSE.
+
+Method HttpCertProvider.IsCertUsable, uses xbx xdi xsi, pCertContext:POINTER
+  local cNames[512]:CHR                                 ;ZTCs one after the other, "" = end
+
+  SetObject xsi
+  ACall xsi.IsCertUsable, pCertContext
+  .if eax != FALSE && [xsi].pHostName != NULL
+    invoke MemZero, addr cNames, sizeof cNames
+    invoke CertGetNameString, pCertContext, CERT_NAME_DNS_TYPE, CERT_NAME_SEARCH_ALL_NAMES_FLAG, NULL, \
+                              addr cNames, lengthof cNames - 1
+    xor edi, edi
+    lea xbx, cNames
+    .while CHR ptr [xbx] != 0
+      mov xax, [xsi].pHostName
+      .if CHR ptr [xbx] == '*'
+        invoke StrLScan, xax, '.'
+        add xbx, sizeof(CHR)
+      .endif
+      .if xax != NULL
+        invoke StrIComp, xbx, xax
+        .if eax == 0
+          mov edi, TRUE
+          .break
+        .endif
+      .endif
+      invoke StrEnd, xbx
+      lea xbx, [xax + sizeof(CHR)]
+    .endw
+    mov eax, edi
+  .endif
+MethodEnd
+
+
+; ==================================================================================================
 ;    HttpsProtocol implementation
 ; ==================================================================================================
 
@@ -1956,20 +2102,31 @@ MethodEnd
 ; Return:     eax = Zero if succeeded, otherwise an error code.
 
 Method HttpsProtocol.Init, uses xsi, pOwner:POINTER
+  local pName:POINTER
+
   SetObject xsi
   ACall xsi.Init, pOwner
 
-  New TLS_DefaultServerCertProvider
+  New HttpCertProvider
   .if xax == NULL
     mov eax, WSA_NOT_ENOUGH_MEMORY
     ExitMethod
   .endif
   mov [xsi].pCertProvider, xax
-  OCall [xsi].pCertProvider::TLS_DefaultServerCertProvider.Init, xsi
-  OCall [xsi].pCertProvider::TLS_DefaultServerCertProvider.SetStoreScope, CERT_SYSTEM_STORE_CURRENT_USER
-  OCall [xsi].pCertProvider::TLS_DefaultServerCertProvider.SetStoreName, offset szHttpCertStore
-  OCall [xsi].pCertProvider::TLS_DefaultServerCertProvider.SetSearchCriteria, TLS_SEARCH_BY_SUBJECT, \
-                                                                              offset szHttpCertSubject
+  OCall [xsi].pCertProvider::HttpCertProvider.Init, xsi
+  OCall [xsi].pCertProvider::HttpCertProvider.SetStoreScope, CERT_SYSTEM_STORE_CURRENT_USER
+  OCall [xsi].pCertProvider::HttpCertProvider.SetStoreName, offset szHttpCertStore
+  mov xax, [xsi].pShared
+  mov xax, [xax].HTTP_SHARED.pCertName
+  mov xcx, [xsi].pCertProvider
+  mov [xcx].$Obj(HttpCertProvider).pHostName, xax
+  .if xax == NULL
+    lea xax, szHttpCertSubject
+  .else
+    lea xax, szHttpCertAll                              ;IsCertUsable compares the names
+  .endif
+  mov pName, xax
+  OCall [xsi].pCertProvider::HttpCertProvider.SetSearchCriteria, TLS_SEARCH_BY_SUBJECT, pName
 
   New TLS_Connection_Config
   .if xax == NULL
@@ -2011,12 +2168,36 @@ MethodEnd
 
 Method HttpsProtocol.HasCertificate, uses xsi
   SetObject xsi
-  OCall [xsi].pCertProvider::TLS_DefaultServerCertProvider.ClearCertCache
-  OCall [xsi].pCertProvider::TLS_DefaultServerCertProvider.FindCert
+  OCall [xsi].pCertProvider::HttpCertProvider.ClearCertCache
+  OCall [xsi].pCertProvider::HttpCertProvider.FindCert
   .if xax != NULL
     invoke CertFreeCertificateContext, xax
     mov eax, TRUE
   .endif
+MethodEnd
+
+; --------------------------------------------------------------------------------------------------
+; Method:     HttpsProtocol.GetCertEnd
+; Purpose:    Returns the last day of the certificate.
+; Arguments:  Arg1: -> SYSTEMTIME (local time).
+; Return:     eax = TRUE if succeeded, FALSE if there is no certificate.
+
+Method HttpsProtocol.GetCertEnd, uses xbx xdi xsi, pTime:POINTER
+  local LocalTime:FILETIME
+
+  SetObject xsi
+  xor edi, edi
+  OCall [xsi].pCertProvider::HttpCertProvider.FindCert
+  .if xax != NULL
+    mov xbx, xax                                        ;xbx -> CERT_CONTEXT
+    mov xax, [xbx].CERT_CONTEXT.pCertInfo
+    lea xcx, [xax].CERT_INFO.NotAfter
+    invoke FileTimeToLocalFileTime, xcx, addr LocalTime
+    invoke FileTimeToSystemTime, addr LocalTime, pTime
+    mov edi, eax
+    invoke CertFreeCertificateContext, xbx
+  .endif
+  mov eax, edi
 MethodEnd
 
 ; --------------------------------------------------------------------------------------------------
@@ -2032,8 +2213,8 @@ Method HttpsProtocol.TrustCertificate, uses xbx xdi xsi
 
   SetObject xsi
   mov dResult, FALSE
-  OCall [xsi].pCertProvider::TLS_DefaultServerCertProvider.ClearCertCache
-  OCall [xsi].pCertProvider::TLS_DefaultServerCertProvider.FindCert
+  OCall [xsi].pCertProvider::HttpCertProvider.ClearCertCache
+  OCall [xsi].pCertProvider::HttpCertProvider.FindCert
   .if xax != NULL
     mov xbx, xax                                        ;xbx -> CERT_CONTEXT
     invoke CertOpenStore, CERT_STORE_PROV_SYSTEM, 0, 0, CERT_SYSTEM_STORE_CURRENT_USER, \
