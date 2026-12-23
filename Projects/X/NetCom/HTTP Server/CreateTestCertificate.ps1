@@ -6,7 +6,9 @@
 #             rights are needed.
 # Notes:      - The subject must contain HTTP_CERT_SUBJECT (NetComHttpServer.asm).
 #             - Only for tests. Browsers show a warning, because no authority vouches for it.
-#             - To remove it: certmgr.msc, Personal\Certificates, "ObjAsm HTTP Server".
+#               NetComHttpServer offers to trust it (menu Server/Create test certificate).
+#             - The private key can't be exported, so nobody can use the certificate elsewhere.
+#             - To remove it: see README.md.
 # ==================================================================================================
 
 $ErrorActionPreference = 'Stop'
@@ -21,6 +23,7 @@ try {
     -Subject 'CN=ObjAsm HTTP Server' `
     -FriendlyName 'ObjAsm HTTP Server' `
     -CertStoreLocation 'Cert:\CurrentUser\My' `
+    -KeyExportPolicy NonExportable `
     -KeyAlgorithm RSA -KeyLength 2048 -HashAlgorithm SHA256 `
     -KeyUsage DigitalSignature, KeyEncipherment `
     -NotAfter (Get-Date).AddYears(1) `

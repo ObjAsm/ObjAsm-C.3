@@ -178,6 +178,7 @@ Object HttpsProtocol,, HttpProtocol
   RedefineMethod    Release,            $ObjPtr(NetComConnection)
 
   StaticMethod      HasCertificate                      ;Is there a usable certificate?
+  StaticMethod      TrustCertificate                      ;Browsers accept it then
 
   RedefineVariable  dDefaultProto,      HTTP_PROTO_TLS
   DefineVariable    pTLSConfig,         POINTER,        NULL  ;-> TLS_Connection_Config
@@ -1928,13 +1929,15 @@ Method HttpProtocol.LogEnd, uses xbx xdi xsi, pConnection:$ObjPtr(NetComConnecti
     sub eax, [xdi].HTTP_CONN.dStartTick
     mov [xbx].HTTP_LOG.dDuration, eax
 
-    mov xcx, [xsi].pShared
-    lock inc [xcx].HTTP_SHARED.dRequests
-    mov eax, [xbx].HTTP_LOG.dStatus
-    .if eax >= 200 && eax < 400 && bAborted == FALSE
-      lock inc [xcx].HTTP_SHARED.dRequestsOK
-    .else
-      lock inc [xcx].HTTP_SHARED.dRequestsFailed
+    .if [xbx].HTTP_LOG.dProto != HTTP_PROTO_TLS         ;A failed handshake is not a request
+      mov xcx, [xsi].pShared
+      lock inc [xcx].HTTP_SHARED.dRequests
+      mov eax, [xbx].HTTP_LOG.dStatus
+      .if eax >= 200 && eax < 400 && bAborted == FALSE
+        lock inc [xcx].HTTP_SHARED.dRequestsOK
+      .else
+        lock inc [xcx].HTTP_SHARED.dRequestsFailed
+      .endif
     .endif
     invoke HttpLogPush, [xsi].pShared, xbx
   .endif
@@ -2017,6 +2020,39 @@ Method HttpsProtocol.HasCertificate, uses xsi
 MethodEnd
 
 ; --------------------------------------------------------------------------------------------------
+; Method:     HttpsProtocol.TrustCertificate
+; Purpose:    Adds the certificate of the server to the trusted root certificates of the current
+;             user, so browsers accept it. Windows asks the user for permission. Only the
+;             certificate is copied, not the private key.
+; Arguments:  None.
+; Return:     eax = TRUE if the certificate is trusted now, otherwise FALSE.
+
+Method HttpsProtocol.TrustCertificate, uses xbx xdi xsi
+  local dResult:DWORD
+
+  SetObject xsi
+  mov dResult, FALSE
+  OCall [xsi].pCertProvider::TLS_DefaultServerCertProvider.ClearCertCache
+  OCall [xsi].pCertProvider::TLS_DefaultServerCertProvider.FindCert
+  .if xax != NULL
+    mov xbx, xax                                        ;xbx -> CERT_CONTEXT
+    invoke CertOpenStore, CERT_STORE_PROV_SYSTEM, 0, 0, CERT_SYSTEM_STORE_CURRENT_USER, \
+                          $OfsCStr("Root")
+    .if xax != NULL
+      mov xdi, xax                                      ;xdi = Store handle
+      invoke CertAddEncodedCertificateToStore, xdi, X509_ASN_ENCODING, \
+                                               [xbx].CERT_CONTEXT.pbCertEncoded, \
+                                               [xbx].CERT_CONTEXT.cbCertEncoded, \
+                                               CERT_STORE_ADD_USE_EXISTING, NULL
+      mov dResult, eax
+      invoke CertCloseStore, xdi, 0
+    .endif
+    invoke CertFreeCertificateContext, xbx
+  .endif
+  mov eax, dResult
+MethodEnd
+
+; --------------------------------------------------------------------------------------------------
 ; Method:     HttpsProtocol.Allocate
 ; Purpose:    Adds a TLS context to the connection. Without it the connection would not be
 ;             encrypted, so a failure must be reported.
@@ -2090,8 +2126,10 @@ MethodEnd
 ; Method:     HttpsProtocol.OnHandshakeFailed
 ; Purpose:    The client doesn't speak TLS, wants another TLS version or refuses the certificate.
 ;             Closes the connection without a reset, so the client still gets the TLS alert.
+;             If the certificate is not trusted, browsers refuse it on all connections they open in
+;             parallel, except on those of a page whose warning the user accepted.
 ; Arguments:  Arg1: -> NetComConnection.
-;             Arg2: Error code (not used).
+;             Arg2: Error code.
 ; Return:     Nothing.
 
 Method HttpsProtocol.OnHandshakeFailed, uses xbx xdi xsi, pConnection:$ObjPtr(NetComConnection), dError:DWORD
@@ -2099,7 +2137,12 @@ Method HttpsProtocol.OnHandshakeFailed, uses xbx xdi xsi, pConnection:$ObjPtr(Ne
   mov xbx, pConnection
   mov xdi, [xbx].$Obj(NetComConnection).pData
   mov [xdi].HTTP_CONN.bClosing, TRUE
-  OCall xsi.LogBegin, xbx, $OfsCStrA("(TLS handshake failed)")
+  mov eax, dError
+  .if eax == SEC_E_CERT_UNKNOWN || eax == SEC_E_UNTRUSTED_ROOT || eax == SEC_E_CERT_EXPIRED
+    OCall xsi.LogBegin, xbx, $OfsCStrA("(client does not trust the certificate)")
+  .else
+    OCall xsi.LogBegin, xbx, $OfsCStrA("(TLS handshake failed)")
+  .endif
   OCall xsi.LogEnd, xbx, TRUE
   OCall xbx::NetComConnection.QueueDestroy
   OCall xbx::NetComConnection.Close, FALSE

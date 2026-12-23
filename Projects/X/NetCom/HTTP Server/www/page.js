@@ -25,6 +25,7 @@ async function refresh() {
     const status = await (await fetch('/status')).json();
     rows.forEach(([, value], i) => cells[i].textContent = value(status));
   } catch {
+    cells.forEach(cell => cell.textContent = '-');
     document.getElementById('time').textContent = 'The server does not answer';
   }
 }

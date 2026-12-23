@@ -85,6 +85,7 @@ Object Application, ApplicationID, SdiApp               ;Single Document Interfa
   StaticMethod      AddColumn,        DWORD, DWORD, DWORD, PSTRING
   StaticMethod      CopyUrl
   StaticMethod      CreateCertificate
+  StaticMethod      TrustCertificate
   StaticMethod      CreateControls
   StaticMethod      DrawLabel,        HDC, PSTRING, PRECT, DWORD, HFONT, DWORD
   StaticMethod      EditSettings
@@ -227,7 +228,9 @@ GetStatusText proc uses xbx pBuffer:PSTRING, pEntry:POINTER
 
   mov xbx, pEntry
   .if [xbx].HTTP_LOG.bAborted != FALSE
-    .if [xbx].HTTP_LOG.dStatus == 0
+    .if [xbx].HTTP_LOG.dProto == HTTP_PROTO_TLS
+      invoke StrCopy, pBuffer, $OfsCStr("No connection")
+    .elseif [xbx].HTTP_LOG.dStatus == 0
       invoke StrCopy, pBuffer, $OfsCStr("No response")
     .else
       invoke wsprintf, pBuffer, $OfsCStr("%lu, aborted"), [xbx].HTTP_LOG.dStatus
@@ -303,7 +306,8 @@ MethodEnd
 
 ; --------------------------------------------------------------------------------------------------
 ; Method:    Application.CreateCertificate
-; Purpose:   Creates a self-signed certificate for HTTPS with a PowerShell script.
+; Purpose:   Creates a self-signed certificate for HTTPS with a PowerShell script, if there is none,
+;            and offers to trust it.
 ; Arguments: None.
 ; Return:    Nothing.
 
@@ -312,10 +316,14 @@ Method Application.CreateCertificate, uses xbx xsi
   local dExitCode:DWORD
 
   SetObject xsi
+  OCall [xsi].Https::HttpsProtocol.HasCertificate
+  .if eax != FALSE
+    OCall xsi.TrustCertificate
+    ExitMethod
+  .endif
+
   invoke MessageBox, [xsi].hWnd, \
-         $OfsCStr("Create a test certificate for HTTPS in your personal certificate store?", \
-                  13, 10, 13, 10, \
-                  "Browsers will show a warning, because no authority vouches for this certificate."), \
+         $OfsCStr("Create a test certificate for HTTPS in your personal certificate store?"), \
          offset szAppTitle, MB_YESNO or MB_ICONQUESTION
   .if eax == IDYES
     invoke SetCursor, $invoke(LoadCursor, NULL, IDC_WAIT)
@@ -345,6 +353,7 @@ Method Application.CreateCertificate, uses xbx xsi
         OCall xsi.StartServer
       .endif
       OCall xsi.SetStatus, $OfsCStr("Test certificate created")
+      OCall xsi.TrustCertificate
     .else
       invoke MessageBox, [xsi].hWnd, \
              $OfsCStr("The certificate could not be created. ", \
@@ -352,6 +361,37 @@ Method Application.CreateCertificate, uses xbx xsi
              offset szAppTitle, MB_OK or MB_ICONERROR
     .endif
     invoke SetCursor, $invoke(LoadCursor, NULL, IDC_ARROW)
+  .endif
+MethodEnd
+
+; --------------------------------------------------------------------------------------------------
+; Method:    Application.TrustCertificate
+; Purpose:   Asks if the test certificate should be trusted. If not, everything works too, but
+;            browsers show a warning and refuse the certificate on additional connections.
+; Arguments: None.
+; Return:    Nothing.
+
+Method Application.TrustCertificate, uses xsi
+  local dTrusted:DWORD
+
+  SetObject xsi
+  invoke MessageBox, [xsi].hWnd, \
+         $OfsCStr("The test certificate is ready. Should Windows trust it for your user account?", \
+                  13, 10, 13, 10, \
+                  "Yes: Browsers show no warning. Windows asks for your permission next.", 13, 10, \
+                  "No: HTTPS works too, but browsers show a warning."), \
+         offset szAppTitle, MB_YESNO or MB_ICONQUESTION
+  .if eax == IDYES
+    invoke EnableWindow, [xsi].hWnd, FALSE              ;Windows shows its question without owner
+    OCall [xsi].Https::HttpsProtocol.TrustCertificate
+    mov dTrusted, eax
+    invoke EnableWindow, [xsi].hWnd, TRUE
+    invoke SetForegroundWindow, [xsi].hWnd
+    .if dTrusted != FALSE
+      OCall xsi.SetStatus, $OfsCStr("The test certificate is trusted. Restart the browser")
+    .else
+      OCall xsi.SetStatus, $OfsCStr("The test certificate is not trusted")
+    .endif
   .endif
 MethodEnd
 
